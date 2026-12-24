@@ -19,7 +19,8 @@ BB.games.tell = {
     const num = (k) => tall(k, !biler);                 // «ett eple», men «en kasse»
     const thingArt = () => (biler ? art.box() : art.food('apple'));
 
-    let n = 2, round = 0, phase = 'idle', clean = true, checkNo = 0, L = null;
+    // Nivået huskes fra forrige økt, så barnet begynner der det slapp.
+    let n = Math.max(1, Math.min(MAXN, BB.settings.tellN || 2)), round = 0, phase = 'idle', clean = true, checkNo = 0, L = null;
     const holder = biler ? art.truck('#e3342f') : art.friend('bear', { pw: 2.1, perRow: 5 });
     const holders = [holder];
     const bubble = el('div', 'bubble'); layer.append(bubble);
@@ -185,9 +186,11 @@ BB.games.tell = {
       await wait(1400);
 
       round++;
-      if (round >= ROUNDS) { BB.finish(); return; }
       // Tilpasning: ett mer når barnet traff uten hjelp, ett mindre når det ble for mange.
       n = clean ? Math.min(MAXN, n + 1) : Math.max(1, n - 1);
+      // Neste økt starter ett under det barnet sist ble spurt om, så den begynner med noe barnet får til.
+      BB.settings.tellN = Math.max(1, n - 1); BB.save();
+      if (round >= ROUNDS) { BB.finish(); return; }
       on.length = 0;
       things.forEach((t) => { t.classList.remove('gone', 'drive'); t.classList.add('hide'); const pt = homeOf(t); jump(t, pt.x, pt.y); });
       if (biler) { jump(holder.el, -S.W * 0.5, holder.y); later(() => place(holder.el, holder.x, holder.y), 60); await wait(1250); }

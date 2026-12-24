@@ -10,7 +10,7 @@ Systemet har fire deler:
 | **1 Mentorkurs** | `mentor.html` | Åtte korte moduler som lærer den voksne å være lærer for de minste |
 | **2 Barnets lek** | `lek.html` | Fem korte leker på skjerm, laget for at barn og voksen sitter sammen |
 | **3 Tingene** | `ting.html` | Hva man kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert |
-| **4 Slik bruker du tingene** | `bruk.html` | Seks regler og 28 aktiviteter steg for steg |
+| **4 Slik bruker du tingene** | `bruk.html` | Seks regler og 29 aktiviteter steg for steg |
 
 I tillegg kommer ark til utskrift (`utskrift.html`) og et samlet instruksjonshefte
 (`hefte.html`). Forsiden er `index.html`.
@@ -51,7 +51,8 @@ mønster, dele og del–hel, og å legge til og ta bort.
 | Stor og liten | 2 år | Sammenligne og ordne etter størrelse, først to, så tre. |
 | Del likt | 3 år | Dele en mengde rettferdig. Like mange til hver er halvparten. |
 
-Ingen tekst for barnet, ingen poeng eller stjerner. Alt som kan dras, kan også
+Ingen tekst for barnet, ingen poeng eller stjerner. «Gi så mange» husker nivået
+til neste gang. Alt som kan dras, kan også
 trykkes på (trykkhjelpen kan slås av i voksenveiledningen). Barnet kan velge mellom
 dyr og mat eller biler. Matematikken er den samme.
 
@@ -86,8 +87,9 @@ js/art.js           tegninger (SVG i koden)
 js/app.js           meny, voksenveiledning, avslutning av økter
 js/games/*.js       én fil per lek
 
-utskrift/*.pdf      ferdige PDF-er: åtte ark, instruksjonshefte og mentorkurs
+utskrift/*.pdf      ferdige PDF-er: ni ark, instruksjonshefte og mentorkurs
 tools/lag-pdf.js    lager PDF-ene på nytt fra sidene
+tools/lag-forskning.sh  lager forskning*.html fra rapportene i docs/
 fonts/              Nunito (SIL Open Font License)
 docs/               forskningsrapportene
 ```
@@ -113,5 +115,5 @@ forskningsgjennomgangen, men selve opplegget er ikke evaluert.
 - Innspilt, varm stemme i stedet for talesyntese, og mer realistiske tegninger for
   de yngste.
 - Korte filmer som viser presentasjonene i mentorkurset.
-- En anbefalt rekkefølge gjennom lekene, og lagring av nivå mellom økter.
+- En anbefalt rekkefølge gjennom lekene.
 - Flere aktiviteter på trinn 1, og et materiellsett som kan bestilles.

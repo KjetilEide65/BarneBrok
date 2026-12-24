@@ -25,6 +25,7 @@ window.BB = (() => {
     if (saved.theme === 'dyr' || saved.theme === 'biler') settings.theme = saved.theme;
     if (saved.subs === 'on' || saved.subs === 'off' || saved.subs === 'auto') settings.subs = saved.subs;
     if (saved.tap === false) settings.tap = false;
+    if (saved.tellN >= 1 && saved.tellN <= 5) settings.tellN = saved.tellN;
   } catch (e) { /* uten lagring fungerer alt likevel */ }
   function save() {
     try { localStorage.setItem('barnebrok', JSON.stringify(settings)); } catch (e) { /* ok */ }
