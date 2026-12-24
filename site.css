@@ -262,3 +262,7 @@ body[data-ett]:not([data-ett=""]) #arkene { padding: 0 20px; }
 }
 
 b, strong { font-weight: 800; }
+
+.arkkort .mini { display: block; }
+.tilbake { max-width: 1000px; margin: 0 auto 14px; }
+[hidden] { display: none !important; }

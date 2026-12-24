@@ -27,6 +27,16 @@ BBS.aktiviteter = [
     lettere: 'Hold deg til én og to i mange uker. Det er nok.',
     vanskeligere: 'Tre, så fire. Be om antallet fra et annet rom, så barnet må huske det.' },
 
+  { id: 'tallboka', navn: 'Tallboka', spor: 'antall', trinn: ['t1', 't2'], tid: '5–10 min', ting: ['tallbok'],
+    maal: 'Å høre tallordet sammen med en liten mengde barnet ser, mange ganger.',
+    trenger: ['Tallboka med en til tre, eller den med fire til seks', 'Et rolig sted å sitte sammen'],
+    slik: ['Slå opp en side. Si antallet: «Se, to gulrøtter.»', 'Pek på én om gangen og tell: «En, to.»', 'Gjør en ring rundt alle med fingeren. «To gulrøtter.»', 'Bla om. Les boka to ganger hvis barnet vil.'],
+    si: ['to gulrøtter', 'en, to', 'hvor mange', 'en til'],
+    spm: ['«Kan du peke på dem?»', '«Hvor er det flest?»'],
+    se: ['Peker barnet på én ting for hvert tallord?', 'Sier det antallet før du gjør det?'],
+    lettere: 'Bare sidene med en og to.',
+    vanskeligere: 'Boka med fire til seks. Finn så mange ekte ting som på siden.' },
+
   { id: 'gi-meg-tre', navn: 'Gi bamsen så mange', spor: 'antall', trinn: ['t2', 't3'], tid: '5 min', ting: ['tellebrikker', 'servise'], lek: 'tell',
     maal: 'Å lage en mengde på bestilling. Dette er den sikreste måten å se hva barnet forstår av tall.',
     trenger: ['Ti like tellebrikker i en skål', 'En tallerken', 'En bamse'],
@@ -58,7 +68,7 @@ BBS.aktiviteter = [
     vanskeligere: 'Vis kartongen i tre sekunder og dekk til. «Hvor mange var det? Hvor mange tomme?»' },
 
   { id: 'tall-og-mengde', navn: 'Tall og mengde', spor: 'antall', trinn: ['t3', 't4'], tid: '10 min', ting: ['tallkort', 'tellebrikker', 'folekort'],
-    maal: 'Tallet er et tegn for en mengde. Barnet legger riktig antall til hvert tall.',
+    maal: 'Tallet er et tegn for en mengde. Barnet legger riktig antall til hvert tall. Aktiviteten bygger på «tall og brikker» fra Montessori.',
     trenger: ['Tallkort fra 1 til 5, senere til 10', 'Femtifem like brikker til hele rekka, femten til de første fem'],
     slik: ['Legg kortene på rekke fra 1 til 5. Si navnene mens du legger.', 'Pek på 1. Legg én brikke under. Pek på 2. Legg to brikker under, ved siden av hverandre.', 'La barnet fortsette. Brikkene legges to og to nedover.', 'Se på rekka sammen. Noen tall har en brikke som står alene nederst.'],
     si: ['dette er tre', 'tre brikker', 'en mer enn', 'par', 'en som står alene'],
@@ -192,7 +202,7 @@ BBS.aktiviteter = [
     vanskeligere: 'Åtte eller ti. Eller sju: «En til overs. Hva gjør vi med den?»',
     trygt: 'Del druer på langs og unngå nøtter til de minste.' },
 
-  { id: 'hel-halv-kvart', navn: 'Hel, halv og kvart', spor: 'dele', trinn: ['t3', 't4'], tid: '10 min', ting: ['eple', 'broksirkler', 'broksett-tre', 'barnekniv'],
+  { id: 'hel-halv-kvart', navn: 'Hel, halv og kvart', spor: 'dele', trinn: ['t4'], tid: '10 min', ting: ['eple', 'broksirkler', 'broksett-tre', 'barnekniv'],
     maal: 'En halv delt i to blir to kvarte. Jo flere like deler, jo mindre blir hver del.',
     trenger: ['To skiver brød eller to pannekaker', 'En kniv', 'Brøksirklene'],
     slik: ['Del den ene skiva i to like deler. «To halve.»', 'Del den andre i to, og hver del i to igjen. «Fire like deler. Hver del er en kvart.»', 'Legg en halv ved siden av en kvart. «Hvilken er størst?»', 'Legg to kvarte oppå en halv. «To kvarte er like mye som en halv.»', 'Gjør det samme med brøksirklene.'],

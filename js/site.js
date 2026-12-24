@@ -228,7 +228,7 @@
         $('#liste').innerHTML = D.kilder.filter((k) => !v.kilde || k.id === v.kilde).map((k) => {
           const ting = D.ting.filter((t) => t.kilde === k.id && (!v.trinn || t.trinn.includes(v.trinn)));
           n += ting.length;
-          return ting.length ? `<section class="stack"><div class="gruppe-tittel"><h2>${esc(k.navn)}</h2><small>${esc(k.kort)}</small></div>${ting.map((t) => tingPost(t)).join('')}</section>` : '';
+          return ting.length ? `<section class="stack"><div class="gruppe-tittel"><h2>${esc(k.navn)}</h2><small>${esc(k.kort)}</small></div>${k.merk ? `<div class="spec">${esc(k.merk)}</div>` : ''}${ting.map((t) => tingPost(t)).join('')}</section>` : '';
         }).join('');
         $('#antall').textContent = `${n} ting`;
         aapneFraAdresse();
@@ -269,7 +269,7 @@
           <p class="ikke-utskrift"><button class="knapp hoved" id="skriv">Skriv ut heftet</button></p></section>
         <section class="stack ny-side"><h2>Fire trinn</h2><div class="rute fire">${D.trinn.map((t) => `<div class="kort trinnkort stack"><div><span class="tnr">Trinn ${t.nr} · ${esc(t.alder)}</span><h3>${esc(t.navn)}</h3></div><p>${esc(t.kort)}</p>${ul(t.tegn)}<p><b>Videre når:</b> ${esc(t.videre)}</p></div>`).join('')}</div></section>
         <section class="stack"><h2>Seks regler for bruk av tingene</h2><div class="regler">${D.regler.map((r) => `<div class="regel"><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div>`).join('')}</div></section>
-        ${D.kilder.map((k) => `<section class="stack ny-side"><div class="gruppe-tittel"><h2>Tingene: ${esc(k.navn.toLowerCase())}</h2><small>${esc(k.kort)}</small></div>${D.ting.filter((t) => t.kilde === k.id).map((t) => tingPost(t, true)).join('')}</section>`).join('')}
+        ${D.kilder.map((k) => `<section class="stack ny-side"><div class="gruppe-tittel"><h2>Tingene: ${esc(k.navn.toLowerCase())}</h2><small>${esc(k.kort)}</small></div>${k.merk ? `<div class="spec">${esc(k.merk)}</div>` : ''}${D.ting.filter((t) => t.kilde === k.id).map((t) => tingPost(t, true)).join('')}</section>`).join('')}
         ${D.spor.map((s) => `<section class="stack ny-side"><div class="gruppe-tittel"><h2>Aktiviteter: ${esc(s.navn.toLowerCase())}</h2><small>${esc(s.kort)}</small></div>${D.aktiviteter.filter((a) => a.spor === s.id).map((a) => aktPost(a, true)).join('')}</section>`).join('')}
       </div>`;
       const b = $('#skriv'); if (b) b.addEventListener('click', () => { try { window.print(); } catch (e) { /* ok */ } });

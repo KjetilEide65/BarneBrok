@@ -22,6 +22,7 @@ BBS.kurs = [
         'Dele: en til deg og en til meg. En hel som blir to halve.',
         'Språket: ordene for alt dette, brukt mange ganger i ekte situasjoner.',
       ] },
+      { h: 'Det som er best dokumentert for de yngste', p: 'For barn mellom to og fire år er det ikke et program eller en app som har best støtte i forskningen. Det er små ting en voksen gjør sammen med barnet: å telle en liten mengde dere ser og si hvor mange det ble, å lese en bok med få ting på hver side, og å legge tellingen inn i noe som har en grunn, som å gi bamsen mat.' },
       { h: 'Korte stunder, ofte', p: 'Fem gode minutter ved kjøkkenbenken hver dag gir mer enn en lang økt i uka. Slutt mens det ennå er gøy.' },
     ],
     prov: 'Legg merke til én situasjon i dag der barnet møter mengde eller størrelse helt av seg selv: ved bordet, i gangen eller i badekaret. Si det du ser høyt: «Du har to sko. En til hver fot.»',
@@ -98,8 +99,8 @@ BBS.kurs = [
       { p: 'Vent minst fem sekunder etter et spørsmål. Det kjennes lenge. Det er så lang tid små barn trenger.' },
       { h: 'La tingene vise feilen', p: 'Gode aktiviteter retter seg selv. Blir det en gulrot til overs, eller en bamse uten, ser barnet det. Da trenger ikke du å si «feil». Si heller det du ser: «Bamsen har tre. Kaninen har en.» Og vent.' },
       { h: 'Når du ikke retter', p: 'Får ikke barnet det til, er oppgaven for vanskelig akkurat nå. Gjør den lettere, eller vis den på nytt en annen dag. Å rette og forklare hjelper sjelden et barn under fem.' },
-      { h: 'Ros det barnet gjør, ikke det barnet er', p: '«Du prøvde en gang til» og «du telte hver eneste en» gir mer enn «så flink du er». Barn som roses for innsats og framgangsmåte, velger oftere vanskelige oppgaver senere.' },
-      { h: 'Din egen mattefølelse', p: 'Si aldri «jeg var aldri noe god i matte» når barnet hører det. Voksnes uro for matematikk smitter, særlig når de hjelper til. Du trenger ikke å kunne mer enn dette opplegget krever: å telle til ti, dele et eple og sammenligne to hauger. Og husk at gutter og jenter skal ha like mye tallprat. Forskning viser at gutter ofte får mer.' },
+      { h: 'Ros det barnet gjør, ikke det barnet er', p: '«Du prøvde en gang til» og «du telte hver eneste en» gir mer enn «så flink du er». Barn som roses for innsats og framgangsmåte, ser ut til å velge vanskeligere oppgaver senere.' },
+      { h: 'Din egen mattefølelse', p: 'Si aldri «jeg var aldri noe god i matte» når barnet hører det. Voksnes uro for matematikk kan smitte over på barna. Du trenger ikke å kunne mer enn dette opplegget krever: å telle til ti, dele et eple og sammenligne to hauger. Og gi gutter og jenter like mye tallprat.' },
     ],
     prov: 'Bytt ut «hvor mange?» med «kan du gi meg …?» i dag. Legg merke til hva barnet gjør.',
     sjekk: [
@@ -183,7 +184,7 @@ BBS.kurs = [
         'Samle kongler og dele dem likt.',
         'Finne den lengste pinnen og den korteste.',
       ] },
-      { h: 'En fast liten stund', p: 'Velg ett tidspunkt som finnes hver dag, for eksempel mens middagen lages. Fem minutter med ett brett. Når det er blitt en vane, trenger ingen å huske på det.' },
+      { h: 'En fast liten stund', p: 'Velg ett tidspunkt som finnes hver dag, for eksempel mens middagen lages. Fem minutter med ett brett. Tre slike stunder i uka er nok til å begynne med. Når det er blitt en vane, trenger ingen å huske på det.' },
     ],
     prov: 'Bestem deg for én fast hverdagssituasjon denne uka, og hva du vil si høyt i den. Skriv det på en lapp på kjøleskapet.',
     sjekk: [

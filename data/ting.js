@@ -36,7 +36,8 @@ BBS.kilder = [
   { id: 'hjem',     navn: 'Bruk det du har',  kort: 'Ting de fleste har hjemme eller i barnehagen' },
   { id: 'utskrift', navn: 'Skriv ut',         kort: 'Ark du skriver ut og klipper til' },
   { id: 'kjop',     navn: 'Kjøp inn',         kort: 'Rimelige ting som er verdt å kjøpe' },
-  { id: 'produser', navn: 'Få produsert',     kort: 'Forslag til et eget materiellsett' },
+  { id: 'produser', navn: 'Få produsert',     kort: 'Forslag til et eget materiellsett',
+    merk: 'Et materiellsett som barn skal bruke, regnes mest sannsynlig som leketøy etter leketøyforskriften. Den som får det produsert og gir det ut i eget navn, er da produsent, og har ansvar for sikkerhetsvurdering, teknisk dokumentasjon, samsvarserklæring og CE-merking. Dette gjelder også når settet deles ut gratis. Avklar med Direktoratet for samfunnssikkerhet og beredskap (DSB) før produksjon, og lag gjerne ett sett for 2–3 år og ett for 3–6 år, siden ting til barn under tre år har strengere krav. Dette er en orientering, ikke juridisk rådgivning.' },
 ];
 
 /* Seks regler som gjelder alle tingene. */
@@ -194,6 +195,17 @@ BBS.ting = [
     akt: ['en-til-deg', 'monsterrekka', 'stor-og-liten'] },
 
   /* ----------------------------- Skriv ut ----------------------------- */
+  { id: 'tallbok', navn: 'Tallbok med få ting på hver side', kilde: 'utskrift', ark: 'tallbok', trinn: ['t1', 't2', 't3'], spor: ['antall'],
+    hva: 'Sider med én, to og tre like ting, og en egen bok med fire, fem og seks. Å lese en slik bok sammen noen ganger i uka er noe av det som har best støtte i forskning for barn mellom to og fire år.',
+    skaff: 'Skriv ut arket «Tallbok», klipp på midten og stift sammen. Dere kan også lage egne sider med klistremerker eller tegninger.',
+    bruk: [
+      'Velg boka som passer: en til tre for barn som ennå ikke henter tre sikkert, fire til seks for dem som gjør det.',
+      'Pek på én ting om gangen. Si antallet før og etter: «Tre jordbær. En, to, tre. Tre jordbær.»',
+      'Ti minutter, fire ganger i uka i en måned ga framgang i forsøket boka bygger på.',
+      'La barnet peke og telle selv når det vil. Ikke press.',
+    ],
+    akt: ['tallboka'] },
+
   { id: 'prikkekort', navn: 'Prikkekort', kilde: 'utskrift', ark: 'prikkekort', trinn: ['t2', 't3', 't4'], spor: ['antall', 'regne'],
     hva: 'Kort med én til seks prikker i terningmønster, og kort der fem er delt i to farger. De øver barnet i å se et antall uten å telle.',
     skaff: 'Skriv ut arket «Prikkekort» på tykt papir og klipp ut. To sett gir et spill.',
@@ -261,7 +273,7 @@ BBS.ting = [
 
   { id: 'tallstaver', navn: 'Tallstaver av papir', kilde: 'utskrift', ark: 'tallstaver', trinn: ['t3', 't4'], spor: ['storrelse', 'antall', 'regne'],
     hva: 'Ti strimler fra én til ti ruter lange, med annenhver rute rød og blå. De viser tall som lengder: seks er én rute lengre enn fem.',
-    skaff: 'Skriv ut arket «Tallstaver», lim på kartong og klipp ut. Staver i tre er bedre fordi barnet kjenner lengden og tyngden, men papir viser det samme mønsteret.',
+    skaff: 'Skriv ut arket «Tallstaver», lim på kartong og klipp ut. Stavene bygger på Montessoris tellestaver. I tre er de bedre fordi barnet kjenner lengden og tyngden, men papir viser det samme mønsteret.',
     bruk: [
       'Bygg trappa: kortest øverst, lengst nederst, alle kant i kant til venstre.',
       'Tell rutene med fingeren fra venstre.',
@@ -292,9 +304,9 @@ BBS.ting = [
 
   { id: 'barnekniv', navn: 'Barnekniv', kilde: 'kjop', trinn: ['t1', 't2', 't3', 't4'], spor: ['dele'],
     hva: 'En kniv med butt egg som skjærer myk mat. Den lar barnet dele selv, og det barnet deler selv, husker det.',
-    skaff: 'Barnekniv i nylon eller tre, eller en bølgekutter med håndtak. En vanlig smørkniv fungerer også på banan. Rundt 50–200 kroner.',
+    skaff: 'Barnekniv i nylon eller tre, eller en bølgekutter med håndtak. En vanlig smørkniv fungerer også på banan. En eggedeler er et godt første redskap. Rundt 50–200 kroner.',
     bruk: [
-      'Start med banan. Gå videre til kokt potet, agurk og jordbær.',
+      'Start med eggedeler på kokt potet eller banan. Gå videre til barnekniv på myk frukt.',
       'Vis grepet: én hånd holder maten, den andre skjærer. Fingrene på holdehånden krummes.',
       'Sitt ved siden av hele tiden.',
     ],
@@ -332,10 +344,10 @@ BBS.ting = [
     akt: ['taarnet'] },
 
   /* --------------------------- Få produsert --------------------------- */
-  { id: 'tallstenger-tre', navn: 'Tallstenger i tre', kilde: 'produser', trinn: ['t3', 't4'], spor: ['storrelse', 'antall', 'regne'],
-    hva: 'Ti staver fra 10 til 100 cm, med røde og blå felt på 10 cm. Dette er Montessoris tallstenger. I tre kjenner barnet lengden med hele armen, og bærer «ti» med begge hender.',
-    skaff: 'Kvadratisk list på 2,5 × 2,5 cm i bøk eller bjørk, kappet i ti lengder og lakkert i to farger. Et bordsett i fjerdedels størrelse, fra 2,5 til 25 cm, er billigere og får plass på et brett.',
-    spec: 'Bøk eller bjørk, slipte kanter, vannbasert lakk godkjent for leketøy. Bordsettet har ingen smådeler når korteste stav er minst 5 cm lang og 2,5 cm tykk.',
+  { id: 'tallstenger-tre', navn: 'Tellestaver i tre', kilde: 'produser', trinn: ['t3', 't4'], spor: ['storrelse', 'antall', 'regne'],
+    hva: 'Ti staver fra 10 til 100 cm, med røde og blå felt på 10 cm. Dette er tellestavene fra Montessori-pedagogikken. I tre kjenner barnet lengden med hele armen, og bærer «ti» med begge hender.',
+    skaff: 'Kvadratisk list på 2,5 × 2,5 cm i bøk eller bjørk, kappet i ti lengder og lakkert i to farger. Et bordsett i halv størrelse, fra 5 til 50 cm, er billigere og får plass på et brett.',
+    spec: 'Bøk eller bjørk, slipte kanter, maling og lakk som oppfyller kravene til leketøy. Den korteste staven må være for stor til å gå ned i smådelssylinderen (31,7 mm i diameter) hvis settet skal kunne brukes av barn under tre år.',
     bruk: [
       'Bær én stav om gangen med begge hender.',
       'Bygg trappa med røde ender på linje til venstre.',
@@ -347,7 +359,7 @@ BBS.ting = [
   { id: 'broksett-tre', navn: 'Brøksirkler i tre', kilde: 'produser', trinn: ['t3', 't4'], spor: ['dele'],
     hva: 'Tre sirkler i hver sin ramme: hel, to halve og fire kvarte. Delene har en liten knott og passer bare på plass når de ligger riktig.',
     skaff: 'Laserskåret kryssfiner, 6 mm, sirkel på 10 cm i en ramme på 14 × 14 cm. Én farge på alle delene.',
-    spec: 'Bjørkekryssfiner, avrundede kanter, knott som er limt og skrudd. Kvartdelen av en sirkel på 10 cm er stor nok til ikke å regnes som smådel, men knotten må sitte fast og testes.',
+    spec: 'Bjørkekryssfiner, avrundede kanter, knott som er limt og skrudd. Knotten er det kritiske punktet: den må tåle trekk og vridning uten å løsne, og det må testes.',
     bruk: [
       'La barnet ta ut og legge i delene som et puslespill først.',
       'Gi delene navn med tre-trinns navnelek: hel, halv, kvart.',
@@ -368,7 +380,7 @@ BBS.ting = [
 
   { id: 'kortsett', navn: 'Trykte kort og spillbrett', kilde: 'produser', trinn: ['t2', 't3', 't4'], spor: ['antall', 'dele', 'regne'],
     hva: 'Prikkekort, tallkort, tiramme, tallsti og delematter i holdbar utgave, samlet i en eske sammen med aktivitetskortene.',
-    skaff: 'Trykkeri eller kortspillprodusent. Kort i 300–350 grams kartong med matt laminat og runde hjørner. Brett i 2 mm gråpapp.',
+    skaff: 'Kortspilltjenester på nett trykker enkeltsett uten minstekvantum, fra rundt hundre kroner per kortstokk og langt mindre per stokk ved noen hundre. Spillfabrikker starter gjerne på 500–1000 sett. Kort i 300–350 grams kartong med matt laminat og runde hjørner, brett i 2 mm gråpapp. Innhent tilbud. Prisene her er omtrentlige.',
     spec: 'Samme motiver som arkene til utskrift. Kortstørrelse 9 × 9 cm for prikkekort og 7 × 10 cm for tallkort. Eske med skillerom per aktivitet.',
     bruk: [
       'Ta ut ett kortsett om gangen, og legg resten bort.',

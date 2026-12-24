@@ -134,6 +134,47 @@
     return [svg(210, 297, b + fot(210, 297, 'Tallstaver 1–10. Lim på kartong og klipp ut hver stav'))];
   }
 
+  /* Tallbok: to boksider per ark. Få, like ting på hver side, og replikken den voksne sier. */
+  function tallbok() {
+    const A = window.BB && BB.art;
+    if (!A) return [];
+    const TING = {
+      eple: [A.food('apple'), 'ett eple', 'epler'], gulrot: [A.carrot(), 'en gulrot', 'gulrøtter'],
+      jordbaer: [A.strawberry(), 'ett jordbær', 'jordbær'], bil: [A.car('#1f6fb0'), 'en bil', 'biler'],
+    };
+    const ORD = ['', 'En', 'To', 'Tre', 'Fire', 'Fem', 'Seks'];
+    const halv = (y, n, hva) => {
+      const [tegning, en, flere] = TING[hva];
+      const bred = hva === 'bil' ? 38 : 30, hoy = hva === 'bil' ? 22 : 30;
+      const perRad = n <= 3 ? n : n === 4 ? 2 : 3, rader = Math.ceil(n / perRad);
+      let b = `<rect x="12" y="${y + 8}" width="186" height="132" rx="6" fill="#fff" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>`;
+      for (let i = 0; i < n; i++) {
+        const r = Math.floor(i / perRad), k = i % perRad, iRad = Math.min(perRad, n - r * perRad);
+        const x = 105 + (k - (iRad - 1) / 2) * (bred + 16) - bred / 2;
+        const yy = y + (rader === 1 ? 46 : 28 + r * (hoy + 12));
+        b += A.nest(tegning, x, yy, bred, hoy);
+      }
+      const navn = n === 1 ? en : `${ORD[n].toLowerCase()} ${flere}`;
+      const telling = ORD.slice(1, n + 1).join(', ').toLowerCase();
+      const Navn = navn.charAt(0).toUpperCase() + navn.slice(1);
+      const replikk = n === 1 ? `${Navn}.` : `${Navn}. ${telling.charAt(0).toUpperCase() + telling.slice(1)}. ${Navn}.`;
+      b += tekst(105, y + 118, [replikk], n >= 5 ? 6.2 : 7, BLEKK, 800, 'middle');
+      return b;
+    };
+    const forside = (y, t, u) => `<rect x="12" y="${y + 8}" width="186" height="132" rx="6" fill="${LYS}" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>`
+      + `<text x="105" y="${y + 70}" text-anchor="middle" font-family="${TALL}" font-weight="900" font-size="17" fill="${BLEKK}">${t}</text>`
+      + tekst(105, y + 88, u, 4.6, '#556b7d', 500, 'middle');
+    const klipp = `<line x1="0" y1="148.5" x2="210" y2="148.5" stroke="${GRA}" stroke-width=".3" stroke-dasharray="1.5 1.5"/>`;
+    const side = (a, b, t) => svg(210, 297, a + b + klipp + fot(210, 297, t));
+    const tips = ['Pek på én om gangen. Si antallet før og etter.', 'Ti minutter, noen ganger i uka.'];
+    return [
+      side(forside(0, 'En, to, tre', tips), halv(148.5, 1, 'eple'), 'Tallbok 1–3. Klipp på midten og stift sammen'),
+      side(halv(0, 2, 'gulrot'), halv(148.5, 3, 'jordbaer'), 'Tallbok 1–3'),
+      side(forside(0, 'Fire, fem, seks', tips), halv(148.5, 4, 'bil'), 'Tallbok 4–6. Klipp på midten og stift sammen'),
+      side(halv(0, 5, 'eple'), halv(148.5, 6, 'jordbaer'), 'Tallbok 4–6'),
+    ];
+  }
+
   function observasjon() {
     let b = tittel(15, 20, 'Dette ser jeg', 8);
     b += tekst(15, 28, ['Skriv dato når du har sett det to ganger, i to ulike situasjoner. Arket er til deg, ikke til barnet.'], 3.6, '#556b7d');
@@ -155,6 +196,7 @@
   }
 
   D.ark = [
+    { id: 'tallbok',     navn: 'Tallbok',              liggende: false, sider: tallbok(),     tekst: 'To små bøker med få, like ting på hver side: en til tre, og fire til seks.' },
     { id: 'prikkekort',  navn: 'Prikkekort',           liggende: false, sider: prikkekort(),  tekst: 'Seks kort med terningmønster, og seks kort der antallet er delt i to farger.' },
     { id: 'tallkort',    navn: 'Tallkort',             liggende: false, sider: tallkort(),    tekst: 'Tallene fra 0 til 10. Brukes sammen med tellebrikker.' },
     { id: 'tiramme',     navn: 'Femramme og tiramme',  liggende: false, sider: tiramme(),     tekst: 'Ruter store nok til flaskekorker. Viser tall som fem og noen til.' },
@@ -173,13 +215,23 @@
       <div class="sidehode"><span class="del-nr">Materiell</span><h1>Ark til utskrift</h1>
         <p class="ingress">Skriv ut på vanlig A4, gjerne tykt papir. Velg 100 % størrelse i utskriftsdialogen. Kort og brøksirkler varer lenger når de limes på kartong.</p></div>
       <div class="arkliste">${D.ark.map((a) => `<div class="arkkort">
-        <div class="mini">${a.sider[0]}</div>
+        <a class="mini" href="#${a.id}" aria-label="Se ${a.navn} i full størrelse">${a.sider[0]}</a>
         <h3>${a.navn}</h3><p>${a.tekst}</p>
         <div class="rad"><a class="knapp" href="utskrift/${a.id}.pdf">Åpne PDF</a><button class="knapp hoved" data-skriv="${a.id}">Skriv ut</button></div>
         <span class="antall">${a.sider.length} ${a.sider.length === 1 ? 'side' : 'sider'} · ${a.liggende ? 'liggende' : 'stående'}</span></div>`).join('')}</div>
       <p><a class="knapp" href="utskrift/BarneBrok-alle-ark.pdf">Alle arkene i én PDF</a> <button class="knapp" data-skriv="">Skriv ut alle</button></p>
     </div>
-    <div id="arkene">${D.ark.map(sideHtml).join('')}</div>`;
+    <div id="arkene"><p class="ikke-utskrift tilbake"><a class="knapp" href="#">Tilbake til alle arkene</a></p>${D.ark.map(sideHtml).join('')}</div>`;
+
+  /* Ligger siden et sted der PDF-ene eller utskrift ikke er med, skjules knappene som ikke virker. */
+  if (/^https?:$/.test(location.protocol)) {
+    fetch('utskrift/prikkekort.pdf', { method: 'HEAD' }).then((r) => { if (!r.ok) throw new Error(); }).catch(() => {
+      document.querySelectorAll('a[href$=".pdf"]').forEach((a) => { a.hidden = true; });
+      const p = document.createElement('p'); p.className = 'antall';
+      p.textContent = 'PDF-ene følger ikke med i denne forhåndsvisningen. Trykk på et ark for å se det i full størrelse.';
+      document.querySelector('#oversikt .sidehode').append(p);
+    });
+  }
 
   /* #prikkekort i adressen viser bare det arket (brukes også når PDF-ene lages). */
   function velg() {
