@@ -136,7 +136,7 @@ BBS.aktiviteter = [
     spm: ['«Hvilket har mest?»', '«Hvordan får vi like mye i begge?»'],
     se: ['Stopper barnet ved strikken?', 'Bruker det «halv» om nivået?'],
     lettere: 'Bare full og tom. Hell tørr ris i stedet for vann.',
-    vanskeligere: 'Hell et halvfullt glass over i et høyt og smalt. «Er det like mye nå?» Lytt til svaret uten å rette.' },
+    vanskeligere: 'Hell et halvfullt glass over i et høyt og smalt. «Er det like mye nå?» Lytt til svaret uten å rette. Fra fem år: bland saft i to like glass, ett med mye saft og ett med lite. «Hvilket smaker sterkest?»' },
 
   { id: 'tallstavene', navn: 'Tallstavene', spor: 'storrelse', trinn: ['t3', 't4'], tid: '10 min', ting: ['tallstaver', 'tallstenger-tre', 'hyssing'],
     maal: 'Tall som lengder. Hvert tall er én lengre enn det forrige.',
