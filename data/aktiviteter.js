@@ -43,7 +43,7 @@ BBS.aktiviteter = [
     slik: ['Sett bamsen ved tallerkenen. «Bamsen er sulten. Han vil ha to.»', 'La barnet legge på tallerkenen. Ikke hjelp.', 'Når barnet er ferdig, pek og tell sammen: «En, to. To til bamsen.»', 'Ble det for mange, si det du ser: «Nå har han fire. Han ville ha to.» La barnet ta bort.', 'La bamsen «spise», og be om et nytt antall.'],
     si: ['hvor mange', 'akkurat så mange', 'for mange', 'en til'],
     spm: ['«Har bamsen fått to nå?»', '«Hvordan kan vi sjekke?»'],
-    se: ['Stopper barnet selv når antallet er nådd?', 'Teller det én brikke for hvert tallord?', 'Høyeste antall barnet treffer to ganger: det er der dere jobber.'],
+    se: ['Stopper barnet selv når antallet er nådd?', 'Teller det én brikke for hvert tallord?', 'Høyeste antall barnet treffer to ganger, kan det. Neste tall er det dere jobber med.'],
     lettere: 'Legg fram bare fem brikker, og be om én og to.',
     vanskeligere: 'Be om fire og fem. La barnet være bamsen og bestille av deg, og gi feil med vilje en gang.' },
 
@@ -171,7 +171,7 @@ BBS.aktiviteter = [
 
   { id: 'monsterrekka', navn: 'Mønsterrekka', spor: 'form', trinn: ['t2', 't3', 't4'], tid: '5 min', ting: ['klosser', 'natur'],
     maal: 'Å se regelen i et mønster og fortsette det. Barn som er gode på mønster i barnehagen, gjør det ofte godt i matematikk senere.',
-    trenger: ['Ti klosser, klesklyper eller ting fra naturen i to slag'],
+    trenger: ['Ti klosser eller store ting fra naturen i to slag'],
     slik: ['Legg en rekke: rød, blå, rød, blå, rød, blå.', 'Pek og si rekka høyt, i rytme.', '«Hva kommer nå?»', 'La barnet legge videre.'],
     si: ['mønster', 'om igjen og om igjen', 'hva kommer nå', 'den samme biten'],
     spm: ['«Hva kommer nå?»', '«Hvilken bit er det som gjentar seg?»'],
@@ -180,8 +180,8 @@ BBS.aktiviteter = [
     vanskeligere: 'Rød, rød, blå. Eller lag samme mønster med andre ting: «Stein, stein, kongle er det samme mønsteret.»' },
 
   /* --------------------------- Dele, del og hel --------------------------- */
-  { id: 'eplet-i-to', navn: 'Eplet i to', spor: 'dele', trinn: ['t1', 't2'], tid: '5 min', ting: ['eple', 'barnekniv'], lek: 'halv',
-    maal: 'En hel kan deles i to like store deler. Hver del er en halv, og to halve blir en hel.',
+  { id: 'eplet-i-to', navn: 'Eplet i to', spor: 'dele', trinn: ['t1', 't2', 't3'], tid: '5 min', ting: ['eple', 'barnekniv'], lek: 'halv',
+    maal: 'Å oppleve at en hel blir to deler som kan settes sammen igjen, og høre ordene hel og halv. At en halv er én av to like store deler, forstår de fleste rundt fire–fem år.',
     trenger: ['Et eple', 'En kniv til deg og et skjærebrett', 'To tallerkener'],
     slik: ['Hold eplet fram. «Et helt eple.»', 'Del det midt på. Hold fram delene. «Halv. Og halv.»', 'Sett delene sammen. «Helt.» Ta dem fra hverandre. «To halve.»', 'La barnet sette sammen og ta fra hverandre.', '«En halv til deg, og en halv til meg.» Spis.'],
     si: ['hel', 'halv', 'to halve', 'like store', 'en til hver'],
@@ -189,18 +189,18 @@ BBS.aktiviteter = [
     se: ['Setter barnet delene sammen til en hel?', 'Bruker det ordet «halv» selv?'],
     lettere: 'La barnet bare dele ut de to delene.',
     vanskeligere: 'Del skjevt neste gang. «Ble det rettferdig?» La barnet dele en banan selv med smørkniv.',
-    trygt: 'Du deler eplet. Skjær eplet i tynne skiver før barn under tre år spiser det.' },
+    trygt: 'Du deler eplet. Skjær eplet i tynne skiver før barn under tre år spiser det, og la barnet sitte. Spør om allergier.' },
 
   { id: 'en-til-deg', navn: 'En til deg, en til meg', spor: 'dele', trinn: ['t2', 't3'], tid: '5 min', ting: ['delematte', 'servise', 'tellebrikker', 'natur'], lek: 'delelikt',
     maal: 'Å dele en mengde likt mellom to ved å dele ut én om gangen.',
-    trenger: ['Seks like ting: bær, kjeks eller korker', 'To tallerkener eller delematta', 'To bamser'],
+    trenger: ['Seks like ting: bær, kjeks eller klosser', 'To tallerkener eller delematta', 'To bamser'],
     slik: ['Sett en bamse ved hver tallerken. «De vil ha like mange.»', 'Vis de to første: «En til deg. En til deg.»', 'La barnet dele ut resten.', 'Tell hver tallerken: «En, to, tre. En, to, tre. Tre og tre. Like mange.»'],
     si: ['dele likt', 'en til deg, en til deg', 'like mange', 'rettferdig'],
     spm: ['«Ble det rettferdig?»', '«Hvordan kan vi sjekke?»'],
     se: ['Deler barnet ut én om gangen, eller en neve til hver?', 'Sjekker det selv ved å telle eller sammenligne?'],
     lettere: 'To eller fire ting.',
     vanskeligere: 'Åtte eller ti. Eller sju: «En til overs. Hva gjør vi med den?»',
-    trygt: 'Del druer på langs og unngå nøtter til de minste.' },
+    trygt: 'Del druer i fire, unngå nøtter til de minste, og la barnet sitte når det spiser. Spør om allergier, eller bruk klosser.' },
 
   { id: 'hel-halv-kvart', navn: 'Hel, halv og kvart', spor: 'dele', trinn: ['t4'], tid: '10 min', ting: ['eple', 'broksirkler', 'broksett-tre', 'barnekniv'],
     maal: 'En halv delt i to blir to kvarte. Jo flere like deler, jo mindre blir hver del.',

@@ -7,7 +7,7 @@ window.BBS = window.BBS || {};
 
 BBS.trinn = [
   { id: 't1', nr: 1, navn: 'Oppdage', alder: 'rundt 2–3 år',
-    kort: 'Sortere, pare, en til hver. Stor og liten. En og to.',
+    kort: 'Sortere, pare, en til hver. Stor og liten. En og to. Dele en ting mellom to.',
     tegn: ['Deler ut én til hver når du viser det', 'Peker ut den store og den lille', 'Henter én, og etter hvert to, når du ber om det', 'Sier tallramsa, men teller ikke ennå'],
     videre: 'Barnet henter to ting sikkert, og deler ut én til hver uten hjelp.' },
   { id: 't2', nr: 2, navn: 'Telle', alder: 'rundt 3–4 år',
@@ -47,22 +47,22 @@ BBS.regler = [
   { h: 'Vis først, la så barnet gjøre', p: 'Gjør aktiviteten selv, langsomt og med få ord. Gi så tingene til barnet. Det barnet gjør med hendene, er det som læres.' },
   { h: 'La tingene vise om det ble riktig', p: 'Velg oppsett som retter seg selv: akkurat nok kopper, en tallerken til hver, et lokk som bare passer én boks. Da trenger ikke du å si «feil».' },
   { h: 'Få ting framme, fast plass', p: 'To eller tre brett på en lav hylle. Alt som hører til en aktivitet, ligger på samme brett. Bytt ut ett i uka.' },
-  { h: 'Trygt for alderen', p: 'Ingen smådeler under tre år. Du bruker den skarpe kniven. Mat som kan sette seg fast, deles opp. En voksen er alltid med.' },
+  { h: 'Trygt for alderen', p: 'Ingen smådeler under tre år: det som går gjennom en dorull, er for lite. Du bruker den skarpe kniven. Mat som kan sette seg fast, deles opp, og barnet sitter når det spiser. Spør om allergier. En voksen er alltid med.' },
 ];
 
 BBS.ting = [
   /* ------------------------- Bruk det du har ------------------------- */
   { id: 'eple', navn: 'Eple, banan og kniv', kilde: 'hjem', trinn: ['t1', 't2', 't3', 't4'], spor: ['dele'],
-    hva: 'Den beste brøkmodellen som finnes. En hel som blir to halve foran øynene på barnet, kan settes sammen igjen, og kan spises etterpå.',
+    hva: 'En hel som blir to halve foran øynene på barnet, kan settes sammen igjen, og kan spises etterpå. De yngste opplever delingen og hører ordene. At en halv er én av to like store deler, forstår de fleste rundt fire–fem år.',
     skaff: 'Et eple, en pære eller en appelsin. En banan eller en skive brød til barnets egen kniv. Et skjærebrett.',
     bruk: [
       'Del midt på, slik at de to delene blir like store. Det er hele poenget med en halv.',
       'Sett delene sammen igjen før noen spiser: «To halve blir en hel.»',
       'Del også skjevt en gang, og spør om det ble rettferdig. Ulike deler er ikke halve.',
       'La barnet dele ut: en halv til deg og en halv til meg.',
-      'Fra trinn 3: del de halve en gang til. «Fire like deler. Hver del er en kvart.»',
+      'Fra trinn 4: del de halve en gang til. «Fire like deler. Hver del er en kvart.»',
     ],
-    trygt: 'Du deler eplet med skarp kniv. Barnet kan dele banan eller myk frukt med smørkniv eller barnekniv mens du sitter ved siden av. Skjær eple i tynne skiver eller riv det til barn under tre år, siden harde biter kan sette seg fast.',
+    trygt: 'Spør om allergier, og la barnet sitte når det spiser. Du deler eplet med skarp kniv. Barnet kan dele banan eller myk frukt med smørkniv eller barnekniv mens du sitter ved siden av. Skjær eple i tynne skiver eller riv det til barn under tre år, siden harde biter kan sette seg fast.',
     akt: ['eplet-i-to', 'hel-halv-kvart'] },
 
   { id: 'servise', navn: 'Tallerkener, kopper og skjeer', kilde: 'hjem', trinn: ['t1', 't2', 't3'], spor: ['antall', 'dele'],
@@ -97,16 +97,16 @@ BBS.ting = [
     ],
     akt: ['sortere'] },
 
-  { id: 'tellebrikker', navn: 'Tellebrikker: korker, knapper, klesklyper', kilde: 'hjem', trinn: ['t1', 't2', 't3', 't4'], spor: ['antall', 'regne', 'dele'],
+  { id: 'tellebrikker', navn: 'Tellebrikker: klosser, korker, knapper', kilde: 'hjem', trinn: ['t1', 't2', 't3', 't4'], spor: ['antall', 'regne', 'dele'],
     hva: 'Noe likt som kan telles, flyttes og deles ut. Dette er det viktigste materiellet i hele opplegget.',
-    skaff: 'Flaskekorker, klesklyper, store duploklosser eller tørket pasta for de minste. Knapper, bønner og små steiner fra barnet er tre år. Ha minst tjue like.',
+    skaff: 'Store duploklosser, skjeer eller kopper for barn under tre år. Flaskekorker, klesklyper, knapper, bønner, tørket pasta og små steiner fra barnet er tre år. Ha minst tjue like.',
     bruk: [
       'Bruk helt like brikker. Ulike farger og fasonger tar oppmerksomheten bort fra antallet.',
       'Flytt én brikke for hvert tallord. Den som er telt, skyves til siden.',
       'Legg brikkene på rekke når dere teller, og i terningmønster når barnet skal se antallet uten å telle.',
       'To farger er nyttig fra trinn 3: tre røde og to blå er fem.',
     ],
-    trygt: 'Ingen knapper, bønner, mynter eller andre smådeler til barn under tre år. Bruk korker, klesklyper og store klosser.',
+    trygt: 'Barn under tre år skal ikke ha smådeler. Det gjelder også korker og tørket pasta. Tommelfingerregel: det som går gjennom en dorull, er for lite. Bruk store klosser, skjeer og kopper.',
     akt: ['hent-to', 'gi-meg-tre', 'eggekartongen', 'tall-og-mengde', 'en-til-deg', 'del-til-flere', 'halvparten-av-haugen', 'en-til', 'skjul-og-finn', 'tallvenner', 'butikken'] },
 
   { id: 'eggekartong', navn: 'Eggekartong', kilde: 'hjem', trinn: ['t3', 't4'], spor: ['antall', 'regne'],
@@ -187,7 +187,7 @@ BBS.ting = [
     hva: 'Alt som gjøres ved kjøkkenbordet, kan gjøres ute. Naturen har tellebrikker, lengder og ting å dele i store mengder.',
     skaff: 'Det dere finner på tur.',
     bruk: [
-      'Samle, sortere og dele likt.',
+      'Samle, sortere og dele likt. Velg store kongler og pinner til de minste.',
       'Legg pinner fra kortest til lengst.',
       'Lag mønster: kongle, stein, kongle, stein.',
     ],
@@ -196,11 +196,11 @@ BBS.ting = [
 
   /* ----------------------------- Skriv ut ----------------------------- */
   { id: 'tallbok', navn: 'Tallbok med få ting på hver side', kilde: 'utskrift', ark: 'tallbok', trinn: ['t1', 't2', 't3'], spor: ['antall'],
-    hva: 'Sider med én, to og tre like ting, og en egen bok med fire, fem og seks. Å lese en slik bok sammen noen ganger i uka er noe av det som har best støtte i forskning for barn mellom to og fire år.',
+    hva: 'To små bøker med en fortelling: én med en, to og tre like ting på hver side, og én med fire, fem og seks. Å lese en slik bok sammen noen ganger i uka er noe av det som har best støtte i forskning for barn mellom to og fire år.',
     skaff: 'Skriv ut arket «Tallbok», klipp på midten og stift sammen. Dere kan også lage egne sider med klistremerker eller tegninger.',
     bruk: [
       'Velg boka som passer: en til tre for barn som ennå ikke henter tre sikkert, fire til seks for dem som gjør det.',
-      'Pek på én ting om gangen. Si antallet før og etter: «Tre jordbær. En, to, tre. Tre jordbær.»',
+      'Les linja øverst, og pek så på én ting om gangen. Si antallet før og etter: «Tre jordbær. En, to, tre. Tre jordbær.»',
       'Ti minutter, fire ganger i uka i en måned ga framgang i forsøket boka bygger på.',
       'La barnet peke og telle selv når det vil. Ikke press.',
     ],
@@ -357,9 +357,9 @@ BBS.ting = [
     akt: ['tallstavene', 'tallvenner'] },
 
   { id: 'broksett-tre', navn: 'Brøksirkler i tre', kilde: 'produser', trinn: ['t3', 't4'], spor: ['dele'],
-    hva: 'Tre sirkler i hver sin ramme: hel, to halve og fire kvarte. Delene har en liten knott og passer bare på plass når de ligger riktig.',
-    skaff: 'Laserskåret kryssfiner, 6 mm, sirkel på 10 cm i en ramme på 14 × 14 cm. Én farge på alle delene.',
-    spec: 'Bjørkekryssfiner, avrundede kanter, knott som er limt og skrudd. Knotten er det kritiske punktet: den må tåle trekk og vridning uten å løsne, og det må testes.',
+    hva: 'Tre sirkler i hver sin ramme: hel, to halve og fire kvarte. Delene passer bare på plass når de ligger riktig.',
+    skaff: 'Heltre, 8–10 mm, sirkel på 10 cm i en ramme på 14 × 14 cm med fingergrep i kanten. Én farge på alle delene.',
+    spec: 'Heltre i stedet for kryssfiner, avrundede kanter, og ingen knotter: delene løftes ut med et fingergrep i rammen. Løse knotter er det som oftest gjør slike sett til smådeler.',
     bruk: [
       'La barnet ta ut og legge i delene som et puslespill først.',
       'Gi delene navn med tre-trinns navnelek: hel, halv, kvart.',

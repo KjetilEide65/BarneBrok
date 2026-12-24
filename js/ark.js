@@ -6,7 +6,7 @@
 (() => {
   'use strict';
   const D = window.BBS;
-  const BLEKK = '#17324a', ROD = '#d8362f', BLA = '#1f6fb0', GRA = '#8aa0b2', LYS = '#eaf5fd', GUL = '#fff4cc';
+  const BLEKK = '#17324a', ROD = '#e0483f', BLA = '#163f78', GRA = '#8aa0b2', LYS = '#eaf5fd', GUL = '#fff4cc';
   const TALL = 'Nunito, sans-serif', TEKST = 'Nunito, sans-serif';
 
   const svg = (w, h, inn) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm">${inn}</svg>`;
@@ -54,6 +54,7 @@
     let b = tittel(x0, 22, 'Femramme') + tittel(x0, 104, 'Tiramme');
     for (let i = 0; i < 5; i++) b += rute(x0 + i * C, 30);
     for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) b += rute(x0 + i * C, 112 + r * C);
+    b += `<line x1="${x0}" y1="262" x2="${x0 + 100}" y2="262" stroke="${BLEKK}" stroke-width=".6"/><line x1="${x0}" y1="259.500" x2="${x0}" y2="264.500" stroke="${BLEKK}" stroke-width=".6"/><line x1="${x0 + 100}" y1="259.500" x2="${x0 + 100}" y2="264.500" stroke="${BLEKK}" stroke-width=".6"/>` + tekst(x0, 270, ['Kontrollmål: streken skal være 10 cm. Er den kortere, er arket skrevet ut forminsket.'], 3.4, '#556b7d');
     b += tekst(x0, 206, ['Én brikke i hver rute. Begynn til venstre, og fyll øverste rad først.', 'Spør: «Hvor mange er det?» og «Hvor mange ruter er tomme?»', 'Sju ser ut som en full rad og to til. La barnet oppdage det selv.'], 4.4);
     return [svg(210, 297, b + fot(210, 297, 'Femramme og tiramme'))];
   }
@@ -134,44 +135,63 @@
     return [svg(210, 297, b + fot(210, 297, 'Tallstaver 1–10. Lim på kartong og klipp ut hver stav'))];
   }
 
-  /* Tallbok: to boksider per ark. Få, like ting på hver side, og replikken den voksne sier. */
+  /* Tallbok: to boksider per ark. En liten fortelling med et mål, to eksempler på hvert antall,
+     få og like ting på hver side, og replikken den voksne sier. */
   function tallbok() {
     const A = window.BB && BB.art;
     if (!A) return [];
     const TING = {
       eple: [A.food('apple'), 'ett eple', 'epler'], gulrot: [A.carrot(), 'en gulrot', 'gulrøtter'],
-      jordbaer: [A.strawberry(), 'ett jordbær', 'jordbær'], bil: [A.car('#1f6fb0'), 'en bil', 'biler'],
+      jordbaer: [A.strawberry(), 'ett jordbær', 'jordbær'], bil: [A.car('#163f78'), 'en bil', 'biler'],
     };
-    const ORD = ['', 'En', 'To', 'Tre', 'Fire', 'Fem', 'Seks'];
-    const halv = (y, n, hva) => {
+    const ORD = ['', 'en', 'to', 'tre', 'fire', 'fem', 'seks'];
+    const stor = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+    const ramme = (y, fyll = '#fff') => `<rect x="12" y="${y + 8}" width="186" height="132" rx="6" fill="${fyll}" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>`;
+    const side = (y, n, hva, linje) => {
       const [tegning, en, flere] = TING[hva];
       const bred = hva === 'bil' ? 38 : 30, hoy = hva === 'bil' ? 22 : 30;
       const perRad = n <= 3 ? n : n === 4 ? 2 : 3, rader = Math.ceil(n / perRad);
-      let b = `<rect x="12" y="${y + 8}" width="186" height="132" rx="6" fill="#fff" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>`;
+      let b = ramme(y) + tekst(105, y + 24, [linje], 5.2, '#556b7d', 600, 'middle');
       for (let i = 0; i < n; i++) {
         const r = Math.floor(i / perRad), k = i % perRad, iRad = Math.min(perRad, n - r * perRad);
         const x = 105 + (k - (iRad - 1) / 2) * (bred + 16) - bred / 2;
-        const yy = y + (rader === 1 ? 46 : 28 + r * (hoy + 12));
-        b += A.nest(tegning, x, yy, bred, hoy);
+        b += A.nest(tegning, x, y + (rader === 1 ? 52 : 36 + r * (hoy + 10)), bred, hoy);
       }
-      const navn = n === 1 ? en : `${ORD[n].toLowerCase()} ${flere}`;
-      const telling = ORD.slice(1, n + 1).join(', ').toLowerCase();
-      const Navn = navn.charAt(0).toUpperCase() + navn.slice(1);
-      const replikk = n === 1 ? `${Navn}.` : `${Navn}. ${telling.charAt(0).toUpperCase() + telling.slice(1)}. ${Navn}.`;
-      b += tekst(105, y + 118, [replikk], n >= 5 ? 6.2 : 7, BLEKK, 800, 'middle');
-      return b;
+      const navn = stor(n === 1 ? en : `${ORD[n]} ${flere}`);
+      const replikk = n === 1 ? `${navn}.` : `${navn}. ${stor(ORD.slice(1, n + 1).join(', '))}. ${navn}.`;
+      return b + tekst(105, y + 124, [replikk], n >= 5 ? 6.2 : 7, BLEKK, 800, 'middle');
     };
-    const forside = (y, t, u) => `<rect x="12" y="${y + 8}" width="186" height="132" rx="6" fill="${LYS}" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>`
-      + `<text x="105" y="${y + 70}" text-anchor="middle" font-family="${TALL}" font-weight="900" font-size="17" fill="${BLEKK}">${t}</text>`
-      + tekst(105, y + 88, u, 4.6, '#556b7d', 500, 'middle');
+    const tekstside = (y, t, u, fyll) => ramme(y, fyll)
+      + `<text text-anchor="middle" font-family="${TALL}" font-weight="900" font-size="12" fill="${BLEKK}">${t.map((l, i) => `<tspan x="105" y="${y + 62 + i * 15 - (t.length - 1) * 7}">${l}</tspan>`).join('')}</text>`
+      + tekst(105, y + 92, u, 4.6, '#556b7d', 500, 'middle');
     const klipp = `<line x1="0" y1="148.5" x2="210" y2="148.5" stroke="${GRA}" stroke-width=".3" stroke-dasharray="1.5 1.5"/>`;
-    const side = (a, b, t) => svg(210, 297, a + b + klipp + fot(210, 297, t));
-    const tips = ['Pek på én om gangen. Si antallet før og etter.', 'Ti minutter, noen ganger i uka.'];
+    const tips = ['Les fortellingen. Pek på én om gangen, og si antallet før og etter.', 'Ti minutter, noen ganger i uka. Skriv gjerne dato bak for hver gang.'];
+    const bok = (navn, sider) => {
+      const ut = [];
+      for (let i = 0; i < sider.length; i += 2) ut.push(svg(210, 297, sider[i](0) + sider[i + 1](148.5) + klipp + fot(210, 297, `${navn}. Klipp på midten og stift sammen`)));
+      return ut;
+    };
     return [
-      side(forside(0, 'En, to, tre', tips), halv(148.5, 1, 'eple'), 'Tallbok 1–3. Klipp på midten og stift sammen'),
-      side(halv(0, 2, 'gulrot'), halv(148.5, 3, 'jordbaer'), 'Tallbok 1–3'),
-      side(forside(0, 'Fire, fem, seks', tips), halv(148.5, 4, 'bil'), 'Tallbok 4–6. Klipp på midten og stift sammen'),
-      side(halv(0, 5, 'eple'), halv(148.5, 6, 'jordbaer'), 'Tallbok 4–6'),
+      ...bok('Tallbok 1–3', [
+        (y) => tekstside(y, ['Bamsen og kaninen', 'pakker sekken'], tips, LYS),
+        (y) => side(y, 1, 'eple', 'Bamsen skal på tur. Han tar med ett eple.'),
+        (y) => side(y, 2, 'gulrot', 'Han tar med to gulrøtter.'),
+        (y) => side(y, 3, 'jordbaer', 'Og tre jordbær til.'),
+        (y) => side(y, 1, 'gulrot', 'Kaninen vil også være med. Hun tar med en gulrot.'),
+        (y) => side(y, 2, 'jordbaer', 'Hun tar med to jordbær.'),
+        (y) => side(y, 3, 'eple', 'Og tre epler til.'),
+        (y) => tekstside(y, ['Nå er sekkene fulle.', 'God tur!'], ['Hva ville du tatt med? Hvor mange?'], LYS),
+      ]),
+      ...bok('Tallbok 4–6', [
+        (y) => tekstside(y, ['Kaninen har fest'], tips, LYS),
+        (y) => side(y, 4, 'bil', 'Gjestene kommer. Det står fire biler utenfor.'),
+        (y) => side(y, 5, 'eple', 'Kaninen setter fram fem epler.'),
+        (y) => side(y, 6, 'jordbaer', 'Og seks jordbær.'),
+        (y) => side(y, 4, 'gulrot', 'Bamsen har med seg fire gulrøtter.'),
+        (y) => side(y, 5, 'jordbaer', 'Og fem jordbær til.'),
+        (y) => side(y, 6, 'eple', 'Nå ligger det seks epler på bordet.'),
+        (y) => tekstside(y, ['Nå er det nok til alle.', 'Velkommen!'], ['Hvor mange gjester tror du det kom?'], LYS),
+      ]),
     ];
   }
 
@@ -182,7 +202,7 @@
     let y = 44;
     for (const t of D.trinn) {
       b += `<rect x="15" y="${y - 6}" width="180" height="9" rx="2" fill="${LYS}"/>`;
-      b += `<text x="18" y="${y}" font-family="${TALL}" font-weight="800" font-size="4.6" fill="${BLEKK}">Trinn ${t.nr} · ${t.navn} · ${t.alder}</text>`;
+      b += `<text x="18" y="${y}" font-family="${TALL}" font-weight="800" font-size="4.6" fill="${BLEKK}">Trinn ${t.nr} · ${t.navn}</text>`;
       y += 11;
       for (const s of t.tegn) {
         b += `<text x="18" y="${y}" font-family="${TEKST}" font-size="3.7" fill="${BLEKK}">${s}</text>`;
@@ -196,7 +216,7 @@
   }
 
   D.ark = [
-    { id: 'tallbok',     navn: 'Tallbok',              liggende: false, sider: tallbok(),     tekst: 'To små bøker med få, like ting på hver side: en til tre, og fire til seks.' },
+    { id: 'tallbok',     navn: 'Tallbok',              liggende: false, sider: tallbok(),     tekst: 'To små bøker med en liten fortelling og få, like ting på hver side: en til tre, og fire til seks.' },
     { id: 'prikkekort',  navn: 'Prikkekort',           liggende: false, sider: prikkekort(),  tekst: 'Seks kort med terningmønster, og seks kort der antallet er delt i to farger.' },
     { id: 'tallkort',    navn: 'Tallkort',             liggende: false, sider: tallkort(),    tekst: 'Tallene fra 0 til 10. Brukes sammen med tellebrikker.' },
     { id: 'tiramme',     navn: 'Femramme og tiramme',  liggende: false, sider: tiramme(),     tekst: 'Ruter store nok til flaskekorker. Viser tall som fem og noen til.' },

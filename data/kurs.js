@@ -12,7 +12,7 @@ BBS.kurs = [
     min: 6,
     ingress: 'Små barn lærer matematikk med hendene, i samtale med en voksen de er trygge på. Regnearket kommer mange år senere.',
     deler: [
-      { h: 'Hendene først', p: 'Et barn på to, tre og fire år forstår det som kan løftes, flyttes, deles og settes sammen igjen. Et eple som blir to halve sier mer enn et bilde av en halv, og et bilde sier mer enn tegnet ½. Rekkefølgen er alltid den samme: først ekte ting, så bilder av tingene, til slutt tall og tegn. Hopper vi over det første trinnet, lærer barnet ord uten innhold.' },
+      { h: 'Hendene først', p: 'Et barn på to, tre og fire år forstår det som kan løftes, flyttes, deles og settes sammen igjen. Et eple som blir to halve sier mer enn et bilde av en halv, og et bilde sier mer enn tegnet ½. Hovedregelen er: først ekte ting, så bilder av tingene, til slutt tall og tegn. Hopper vi over det første trinnet, lærer barnet ord uten innhold.' },
       { h: 'Å telle er ikke det samme som å vite hvor mange', p: 'Mange toåringer kan si «en, to, tre, fire, fem» som en regle. Det betyr ikke at de vet hva «tre» er. Barn lærer tallordene ett om gangen: først hva «en» betyr, måneder senere «to», så «tre». Først etter det går det opp for dem at det siste tallet de sier når de teller, forteller hvor mange det er. Fra ramse til forståelse tar det ofte mer enn et år.' },
       { h: 'Barn er svært forskjellige', p: 'En treåring kan forstå antall bedre enn en fireåring. Begge deler er vanlig. Aldersangivelsene i dette opplegget er omtrentlige. Det er det barnet gjør, ikke alderen, som forteller hva som passer nå.' },
       { h: 'Det som teller mest', ul: [
@@ -38,7 +38,7 @@ BBS.kurs = [
     ingress: 'Du skal ikke forelese. Du skal legge til rette, vise én ting om gangen, og så la barnet arbeide.',
     deler: [
       { h: 'Se først', p: 'Bruk et halvt minutt på å se hva barnet gjør før du sier noe. Hva er det opptatt av? Hva får det til alene? Det du ser, bestemmer hva du viser.' },
-      { h: 'Vis langsomt, med få ord', p: 'Når du viser en ny aktivitet, gjør du den selv først. Langsomt, med tydelige bevegelser og nesten uten å snakke. Barn kan ikke se på hendene dine og høre på forklaringen din samtidig. Si navnet på det viktige, og ikke mer: «Halv. Og halv.»' },
+      { h: 'Vis langsomt, med få ord', p: 'Når du viser en ny aktivitet, gjør du den selv først. Langsomt, med tydelige bevegelser og nesten uten å snakke. Små barn har nok med å følge hendene dine. Derfor viser Montessori-lærere først, og snakker etterpå. Si navnet på det viktige, og ikke mer: «Halv. Og halv.»' },
       { h: 'La barnet gjøre, og gjøre igjen', p: 'Når du har vist, er det barnets tur. Gjentakelse er ikke kjedelig for små barn. Det er slik de øver. Vil barnet dele eplet fem dager på rad, er det et godt tegn.' },
       { h: 'Hjelp så lite som mulig', ul: [
         'Vent. Tell stille til fem før du griper inn.',
@@ -46,7 +46,7 @@ BBS.kurs = [
         'Vis en liten del på nytt, ikke hele oppgaven.',
         'Trekk deg tilbake så snart barnet er i gang igjen.',
       ] },
-      { h: 'Følg interessen', p: 'Er barnet opptatt av biler, teller dere biler. Er det opptatt av å helle, heller dere. Matematikken er den samme. Interessen er motoren.' },
+      { h: 'Følg interessen', p: 'Er barnet opptatt av biler, lar dere bilene få noe: tre klosser på lasteplanet, en garasje til hver. Er det opptatt av å helle, heller dere. Matematikken er den samme. Interessen er motoren.' },
       { h: 'Slutt i tide', p: 'Når barnet ser bort, begynner å tulle med tingene eller går, er økten over. Rydd sammen, og si at dere kan gjøre det igjen i morgen. Det er ikke et nederlag. Det er slik små barn regulerer seg.' },
     ],
     prov: 'Velg én aktivitet fra «Slik bruker du tingene». Vis den uten å forklare. Tell stille til fem hver gang du får lyst til å hjelpe.',
@@ -72,7 +72,7 @@ BBS.kurs = [
       { h: 'Tre-trinns navnelek', p: 'Dette er en gammel og god måte å lære bort et nytt ord på. Den kommer fra Montessori-pedagogikken.' },
       { ol: [
         'Dette er … Du peker og sier navnet: «Dette er en hel. Dette er en halv.»',
-        'Vis meg … Barnet peker eller gir deg: «Vis meg en halv. Gi meg den hele.» Bli lenge på dette trinnet. Det er her læringen skjer.',
+        'Vis meg … Barnet peker eller gir deg: «Vis meg en halv. Gi meg den hele.» Bli lenge på dette trinnet. Det er her barnet øver.',
         'Hva er dette? Først når trinn to går lett, peker du og spør. Kan ikke barnet svare, går du rolig tilbake til trinn to. Ikke rett.',
       ] },
       { h: 'Bruk hendene', p: 'Vis to fingre når du sier «to». Før hendene sammen når du sier «til sammen», og fra hverandre når du sier «dele». Barn leser gester lenge før de forstår setningene.' },
@@ -98,7 +98,7 @@ BBS.kurs = [
       ] },
       { p: 'Vent minst fem sekunder etter et spørsmål. Det kjennes lenge. Det er så lang tid små barn trenger.' },
       { h: 'La tingene vise feilen', p: 'Gode aktiviteter retter seg selv. Blir det en gulrot til overs, eller en bamse uten, ser barnet det. Da trenger ikke du å si «feil». Si heller det du ser: «Bamsen har tre. Kaninen har en.» Og vent.' },
-      { h: 'Når du ikke retter', p: 'Får ikke barnet det til, er oppgaven for vanskelig akkurat nå. Gjør den lettere, eller vis den på nytt en annen dag. Å rette og forklare hjelper sjelden et barn under fem.' },
+      { h: 'Når du ikke retter', p: 'Får ikke barnet det til, er oppgaven for vanskelig akkurat nå. Gjør den lettere, eller vis den på nytt en annen dag. Mer forklaring hjelper sjelden når oppgaven er for vanskelig.' },
       { h: 'Ros det barnet gjør, ikke det barnet er', p: '«Du prøvde en gang til» og «du telte hver eneste en» gir mer enn «så flink du er». Barn som roses for innsats og framgangsmåte, ser ut til å velge vanskeligere oppgaver senere.' },
       { h: 'Din egen mattefølelse', p: 'Si aldri «jeg var aldri noe god i matte» når barnet hører det. Voksnes uro for matematikk kan smitte over på barna. Du trenger ikke å kunne mer enn dette opplegget krever: å telle til ti, dele et eple og sammenligne to hauger. Og gi gutter og jenter like mye tallprat.' },
     ],
@@ -115,14 +115,14 @@ BBS.kurs = [
     ingress: 'Opplegget har fire trinn fra to år til skolestart. Du finner barnets trinn ved å se på hva det gjør, ikke ved å spørre om alderen.',
     deler: [
       { h: 'Fire trinn', ul: [
-        'Trinn 1, Oppdage (rundt 2–3 år): sortere, pare, en til hver, stor og liten, en og to.',
+        'Trinn 1, Oppdage (rundt 2–3 år): sortere, pare, en til hver, stor og liten, en og to. Dele en ting mellom to, og høre ordene hel og halv.',
         'Trinn 2, Telle (rundt 3–4 år): telle og vite hvor mange opp til tre–fem, flere og færre, dele likt mellom to, tre størrelser.',
         'Trinn 3, Sette sammen (rundt 4–5 år): mengder til ti, se fem som tre og to, tallene 1–10, hel og halv, mønster, måle ved å sammenligne.',
         'Trinn 4, Regne (rundt 5–6 år): legge til og ta bort med ting, tallvenner til ti, dele mellom tre og fire, halv og kvart, måle med enheter.',
       ] },
       { h: 'Tre små observasjoner', p: 'Disse tre forteller deg mye, og de tar til sammen fem minutter. Gjør dem som lek, aldri som en prøve.' },
       { ol: [
-        'Gi meg så mange: Legg ti ting foran barnet. Be om én. Så to. Så tre. Det høyeste antallet barnet treffer to ganger, er der dere jobber.',
+        'Gi meg så mange: Legg ti ting foran barnet. Be om én. Så to. Så tre. Det høyeste antallet barnet treffer to ganger, kan det. Neste tall er det dere jobber med.',
         'Del likt: Gi barnet seks ting og to tallerkener. «Kan du dele, så bamsen og kaninen får like mange?» Se om barnet deler ut en og en, og om det sjekker til slutt.',
         'Størst og minst: Legg fram tre ting i ulik størrelse. «Hvilken er størst? Hvilken er minst?» Be så barnet legge dem på rekke.',
       ] },
@@ -148,16 +148,17 @@ BBS.kurs = [
       { h: 'Enkle, like ting å telle', p: 'Det dere teller, bør være likt og kjedelig: ti like knapper, ikke ti forskjellige dyr. Da ser barnet antallet og ikke figurene. Bamser og dukker gjør nytte som de som skal få noe, ikke som det som telles.' },
       { h: 'Rydding hører med', p: 'Å legge fem skjeer tilbake i skuffen, sortere bestikk og stable bokser etter størrelse er matematikk. La det ta tid.' },
       { h: 'Trygt', ul: [
-        'Barn under tre år skal ikke ha smådeler som knapper, bønner, perler og mynter. Bruk store ting: korker, klesklyper, store klosser.',
+        'Barn under tre år skal ikke ha smådeler. Det gjelder også korker, tørket pasta, knapper, bønner, perler og mynter. Tommelfingerregel: det som går gjennom en dorull, er for lite. Bruk store klosser, skjeer, kopper og sokker.',
         'Du deler eplet. Barnet kan dele en banan med smørkniv mens du sitter ved siden av.',
-        'Mat som kan sette seg fast, som hele druer, nøtter og rå gulrotbiter, deles opp eller byttes ut for de minste.',
+        'Mat som kan sette seg fast, som druer, nøtter og biter av rå gulrot og eple, deles opp, rives eller byttes ut for de minste. Del druer i fire. La barnet sitte når det spiser.',
+        'Spør om allergier før dere bruker mat sammen med andres barn. Alle aktivitetene kan gjøres med klosser i stedet.',
         'Vær til stede. Dette er aktiviteter for en voksen og et barn sammen.',
       ] },
     ],
     prov: 'Rydd én hylle eller én skuff i barnehøyde. Sett fram to brett med hver sin aktivitet. Se hva barnet velger.',
     sjekk: [
-      { q: 'Du har ti fine dyrefigurer og ti like flaskekorker. Hva teller dere med, og hvorfor?', a: 'Korkene. Like ting gjør at barnet ser hvor mange det er. Dyrene trekker oppmerksomheten mot hvem som er hvem. Bruk heller ett av dyrene som den som skal få korkene.' },
-      { q: 'Barnet er to år og vil være med og sortere knapper. Hva gjør du?', a: 'Bytt til noe stort som ikke kan svelges, for eksempel korker, klesklyper eller sokker. Smådeler venter til barnet er over tre, og også da med en voksen til stede.' },
+      { q: 'Barnet er fire år. Du har ti fine dyrefigurer og ti like flaskekorker. Hva teller dere med, og hvorfor?', a: 'Korkene. Like ting gjør at barnet ser hvor mange det er. Dyrene trekker oppmerksomheten mot hvem som er hvem. Bruk heller ett av dyrene som den som skal få korkene.' },
+      { q: 'Barnet er to år og vil være med og sortere knapper. Hva gjør du?', a: 'Bytt til noe stort som ikke kan svelges, for eksempel store klosser, skjeer eller sokker. Smådeler venter til barnet er over tre, og også da med en voksen til stede.' },
     ],
   },
   {

@@ -45,10 +45,10 @@ mønster, dele og del–hel, og å legge til og ta bort.
 
 | Lek | Fra | Hva barnet øver på |
 |---|---|---|
-| Hel og halv | 2 år | En hel deles i to like store deler. To halve blir en hel. |
 | En til hver | 2 år | Én-til-én-kobling. «Like mange», «til overs», «flere enn». |
-| Gi så mange | 2½ år | Tallordet forteller hvor mange. «En, to, tre – tre epler.» |
 | Stor og liten | 2 år | Sammenligne og ordne etter størrelse, først to, så tre. |
+| Gi så mange | 2½ år | Tallordet forteller hvor mange. «En, to, tre – tre epler.» |
+| Hel og halv | 3 år | En hel deles i to like store deler. To halve blir en hel. |
 | Del likt | 3 år | Dele en mengde rettferdig. Like mange til hver er halvparten. |
 
 Ingen tekst for barnet, ingen poeng eller stjerner. «Gi så mange» husker nivået
@@ -109,6 +109,18 @@ Dette er et første utkast. Lekene er spilt gjennom automatisk i tre skjermstør
 men ingenting er prøvd ut med barn ennå. Innholdet i kurset og aktivitetene bygger på
 forskningsgjennomgangen, men selve opplegget er ikke evaluert.
 
+Kjente svakheter, hentet fra vurderingen i `docs/forskning-laeresystem.md`:
+
+- Aktivitetskortene har bare tekst. Et bilde av oppsettet og en kort film av
+  presentasjonen ville gjort dem lettere å følge.
+- Trinn 1 har få aktiviteter, og rom og form (klosser, puslespill, plassord) mangler.
+- Ingenting går forbi ti: telling til tjue og tretti mangler på trinn 4.
+- «Gi så mange» godkjenner svaret selv etter et par sekunder. Et barn som legger
+  sakte, får derfor alltid riktig.
+- Tallformene i tallkortene er ikke sjekket mot skriveopplæringen i første klasse.
+- Et materiellsett som produseres, er trolig leketøy etter leketøyforskriften. Det må
+  avklares med DSB før noe bestilles.
+
 ## Veien videre
 
 - Utprøving med barn og voksne, hjemme og i barnehage.
@@ -116,4 +128,6 @@ forskningsgjennomgangen, men selve opplegget er ikke evaluert.
   de yngste.
 - Korte filmer som viser presentasjonene i mentorkurset.
 - En anbefalt rekkefølge gjennom lekene.
-- Flere aktiviteter på trinn 1, og et materiellsett som kan bestilles.
+- Flere aktiviteter på trinn 1, rom og form, og tall forbi ti.
+- Bilder på aktivitetskortene, og kortene oversatt til flere språk.
+- Et materiellsett som kan bestilles, i én utgave for 2–3 år og én for 3–6 år.

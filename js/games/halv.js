@@ -5,7 +5,7 @@
 BB.games.halv = {
   id: 'halv',
   title: 'Hel og halv',
-  age: 'fra 2 år',
+  age: 'fra 3 år',
   scene: () => 'table',
 
   start() {

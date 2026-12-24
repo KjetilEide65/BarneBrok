@@ -4,12 +4,13 @@
   'use strict';
   const { $, el, art, games, settings } = BB;
 
-  const ORDER = ['halv', 'enhver', 'tell', 'storrelse', 'delelikt'];
+  // Rekkefølgen følger progresjonen: én til én og størrelse først, antall, så deling.
+  const ORDER = ['enhver', 'storrelse', 'tell', 'halv', 'delelikt'];
 
   /* Veiledning til den voksne, per lek. */
   const GUIDE = {
     halv: {
-      goal: 'At en hel kan deles i to like store deler, at hver del heter «en halv», og at to halve blir en hel igjen.',
+      goal: 'At en hel kan deles i to like store deler, at hver del heter «en halv», og at to halve blir en hel igjen. De yngste opplever delingen og hører ordene. Forståelsen kommer for de fleste rundt fire–fem år.',
       words: ['hel', 'halv', 'halvparten', 'like mye', 'like store'],
       ask: ['«Fikk begge like mye?»', '«Hva skjer hvis bamsen får begge bitene?»'],
       off: 'Del en banan, en brødskive eller et eple i to ved bordet, og si «nå får du halvparten». Legg bitene sammen igjen: «to halve blir en hel».',
@@ -36,7 +37,7 @@
       goal: 'Rettferdig deling av en mengde: begge skal ha like mange. Blir det ulikt, ser og hører barnet forskjellen og kan flytte en over. Når begge har like mange, har hver fått halvparten.',
       words: ['dele likt', 'like mange', 'flere', 'færre', 'halvparten', 'rettferdig'],
       ask: ['«Ble det rettferdig?»', '«Hvem har flest?»', '«Hva kan vi gjøre så det blir likt?»'],
-      off: 'Del rosiner, druer eller klosser mellom to: «en til deg, en til meg». Tell hver haug etterpå, og si «like mange».',
+      off: 'Del klosser, bær eller kjeks mellom to: «en til deg, en til meg». Tell hver haug etterpå, og si «like mange».',
     },
   };
 
