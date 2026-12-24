@@ -1,0 +1,267 @@
+/* BarneBrøk – tegninger og figurer.
+   All grafikk er SVG tegnet i koden, så den er lett å bytte ut med tegnet
+   grafikk senere. Hver tegning er et objekt { vb, body } som kan brukes
+   alene (svg) eller settes inn i et større bilde (nest). */
+
+window.BB = window.BB || {};   // sidene for den voksne bruker tegningene uten spillmotoren
+
+BB.art = (() => {
+  'use strict';
+  const { el, layer, place, jump, size } = BB;
+
+  let uid = 0;
+  const svg = (a) => `<svg viewBox="${a.vb}" xmlns="http://www.w3.org/2000/svg">${a.body}</svg>`;
+  const nest = (a, x, y, w, h) =>
+    `<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${a.vb}" overflow="visible">${a.body}</svg>`;
+
+  /* ---------- Mat som kan deles i to ---------- */
+  function food(kind, part = 'whole') {
+    const id = 'c' + (++uid);
+    const clip = part === 'whole' ? '' :
+      `<clipPath id="${id}"><rect x="${part === 'left' ? 0 : 50}" y="-10" width="50" height="120"/></clipPath>`;
+    const g = part === 'whole' ? '<g>' : `<g clip-path="url(#${id})">`;
+    let b = '';
+    if (kind === 'apple') {
+      const skin = 'M50 20 C 32 6, 8 22, 10 50 C 12 78, 30 96, 50 90 C 70 96, 88 78, 90 50 C 92 22, 68 6, 50 20 Z';
+      b += `<path d="${skin}" fill="#e3342f"/>`;
+      b += `<ellipse cx="32" cy="40" rx="9" ry="13" fill="#ff8a80" opacity=".45" transform="rotate(20 32 40)"/>`;
+      if (part !== 'whole') {
+        b += `<g transform="translate(50 52) scale(.84) translate(-50 -52)"><path d="${skin}" fill="#fff3c4"/></g>`;
+        b += `<ellipse cx="45" cy="52" rx="3.5" ry="6" fill="#4a2b12" transform="rotate(-15 45 52)"/>`;
+        b += `<ellipse cx="55" cy="52" rx="3.5" ry="6" fill="#4a2b12" transform="rotate(15 55 52)"/>`;
+      }
+      b += `<path d="M50 20 C 52 12, 54 8, 57 3" stroke="#5b3a1e" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+      b += `<path d="M53 13 C 59 4, 70 5, 73 12 C 66 17, 57 17, 53 13 Z" fill="#3ba55d"/>`;
+    } else if (kind === 'orange') {
+      b += `<circle cx="50" cy="52" r="41" fill="#ff9f1c"/>`;
+      b += `<circle cx="36" cy="38" r="10" fill="#ffc35c" opacity=".6"/>`;
+      if (part !== 'whole') {
+        b += `<circle cx="50" cy="52" r="36" fill="#fff4d6"/><circle cx="50" cy="52" r="32" fill="#ffcf5c"/>`;
+        for (let a = 0; a < 360; a += 45) {
+          const r = a * Math.PI / 180;
+          b += `<line x1="50" y1="52" x2="${(50 + 32 * Math.cos(r)).toFixed(1)}" y2="${(52 + 32 * Math.sin(r)).toFixed(1)}" stroke="#fff4d6" stroke-width="2.5"/>`;
+        }
+      }
+      b += `<path d="M50 11 C 54 6, 60 6, 62 10 C 58 13, 53 13, 50 11 Z" fill="#3ba55d"/>`;
+    } else if (kind === 'pear') {
+      const skin = 'M50 16 C 40 16, 36 26, 36 37 C 36 47, 22 53, 20 69 C 18 87, 34 96, 50 93 C 66 96, 82 87, 80 69 C 78 53, 64 47, 64 37 C 64 26, 60 16, 50 16 Z';
+      b += `<path d="${skin}" fill="#b5cf3c"/>`;
+      b += `<ellipse cx="34" cy="68" rx="7" ry="12" fill="#dcec8a" opacity=".55" transform="rotate(12 34 68)"/>`;
+      if (part !== 'whole') {
+        b += `<g transform="translate(50 56) scale(.84) translate(-50 -56)"><path d="${skin}" fill="#fbf6d5"/></g>`;
+        b += `<ellipse cx="45.5" cy="68" rx="3.2" ry="5.5" fill="#4a2b12" transform="rotate(-12 45.5 68)"/>`;
+        b += `<ellipse cx="54.5" cy="68" rx="3.2" ry="5.5" fill="#4a2b12" transform="rotate(12 54.5 68)"/>`;
+      }
+      b += `<path d="M50 17 C 51 11, 53 7, 56 3" stroke="#5b3a1e" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+    } else { // brødskive med ost
+      const crust = 'M24 32 C 9 32, 9 11, 28 11 L72 11 C 91 11, 91 32, 76 32 L76 86 Q76 93 69 93 L31 93 Q24 93 24 86 Z';
+      b += `<path d="${crust}" fill="#b9762f"/>`;
+      b += `<g transform="translate(50 52) scale(.86) translate(-50 -52)"><path d="${crust}" fill="#f3dca6"/></g>`;
+      b += `<rect x="31" y="34" width="38" height="46" rx="6" fill="#ffd23f"/>`;
+      b += `<circle cx="40" cy="47" r="4" fill="#f0b90b"/><circle cx="60" cy="47" r="4" fill="#f0b90b"/>`;
+      b += `<circle cx="41" cy="67" r="3" fill="#f0b90b"/><circle cx="59" cy="67" r="3" fill="#f0b90b"/>`;
+    }
+    // Halvdelene får halv bredde, så midtpunktet i boksen er midt på biten.
+    const vb = part === 'whole' ? '0 0 100 100' : part === 'left' ? '0 0 50 100' : '50 0 50 100';
+    return { vb, body: `${clip}${g}${b}</g>` };
+  }
+
+  /* ---------- Ting å telle, dele og sortere ---------- */
+  const carrot = () => ({ vb: '0 0 100 100', body:
+    `<g fill="#3ba55d"><path d="M50 30 C 42 14, 32 8, 24 10 C 30 20, 40 27, 50 30Z"/>
+       <path d="M50 30 C 46 12, 48 5, 50 1 C 55 6, 56 20, 50 30Z"/>
+       <path d="M50 30 C 58 14, 68 8, 76 10 C 70 20, 60 27, 50 30Z"/></g>
+     <path d="M50 97 C 40 76, 30 52, 33 36 C 36 24, 64 24, 67 36 C 70 52, 60 76, 50 97 Z" fill="#ff8c1a"/>
+     <path d="M39 44 h11 M52 58 h9 M43 70 h8" stroke="#e06c00" stroke-width="3" stroke-linecap="round" fill="none"/>
+     <ellipse cx="42" cy="38" rx="4" ry="7" fill="#ffb866" opacity=".7"/>` });
+
+  const strawberry = () => ({ vb: '0 0 100 100', body:
+    `<path d="M50 95 C 22 80, 8 54, 16 34 C 24 18, 76 18, 84 34 C 92 54, 78 80, 50 95 Z" fill="#e3342f"/>
+     <ellipse cx="33" cy="42" rx="7" ry="11" fill="#ff8a80" opacity=".45" transform="rotate(18 33 42)"/>
+     <g fill="#ffe08a">${[[38, 58], [56, 46], [64, 64], [48, 74], [30, 46], [70, 44], [50, 60]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="3.2"/>`).join('')}</g>
+     <path d="M50 30 L26 20 L40 15 L44 3 L50 13 L56 3 L60 15 L74 20 Z" fill="#3ba55d"/>` });
+
+  const box = () => ({ vb: '0 0 100 100', body:
+    `<rect x="8" y="14" width="84" height="80" rx="7" fill="#c98f4e"/>
+     <rect x="8" y="14" width="84" height="20" rx="7" fill="#b37a3a"/>
+     <rect x="43" y="14" width="14" height="80" fill="#ecc98f"/>
+     <rect x="8" y="88" width="84" height="6" rx="3" fill="#a56b2e"/>` });
+
+  const bowl = () => ({ vb: '0 0 100 80', body:
+    `<path d="M4 30 C 6 62, 26 78, 50 78 C 74 78, 94 62, 96 30 Z" fill="#4a90d9"/>
+     <path d="M22 54 Q50 66 78 54" stroke="#7fb8f2" stroke-width="4" fill="none" stroke-linecap="round"/>
+     <ellipse cx="50" cy="30" rx="46" ry="13" fill="#fff6dc" stroke="#3a78b8" stroke-width="3"/>
+     <ellipse cx="50" cy="30" rx="36" ry="8" fill="#fdecc0"/>
+     <circle cx="50" cy="29" r="6" fill="#ffd23f"/>` });
+
+  const car = (c = '#3b82f6') => ({ vb: '0 0 120 70', body:
+    `<path d="M6 50 L6 38 Q6 32 14 31 L30 28 L42 13 Q45 9 52 9 L80 9 Q86 9 90 14 L101 28 Q114 30 114 40 L114 50 Q114 54 110 54 L10 54 Q6 54 6 50 Z" fill="${c}"/>
+     <path d="M47 15 L37 28 L60 28 L60 15 Z" fill="#d7f0ff"/>
+     <path d="M66 15 L66 28 L95 28 L86 15 Z" fill="#d7f0ff"/>
+     <rect x="106" y="36" width="8" height="7" rx="2" fill="#ffe066"/>
+     <rect x="6" y="38" width="5" height="7" rx="2" fill="#ff6b6b"/>
+     <circle cx="32" cy="54" r="12" fill="#2b2f36"/><circle cx="32" cy="54" r="5" fill="#cbd5e1"/>
+     <circle cx="88" cy="54" r="12" fill="#2b2f36"/><circle cx="88" cy="54" r="5" fill="#cbd5e1"/>` });
+
+  const truckArt = (c = '#e3342f') => ({ vb: '0 0 220 120', body:
+    `<rect x="10" y="62" width="128" height="12" rx="3" fill="#9aa5b4"/>
+     <rect x="8" y="50" width="7" height="24" rx="2" fill="#6b7280"/>
+     <rect x="132" y="36" width="7" height="38" rx="2" fill="#6b7280"/>
+     <path d="M142 86 L142 34 Q142 26 150 26 L178 26 Q185 26 189 32 L204 54 Q212 56 212 66 L212 86 Z" fill="${c}"/>
+     <path d="M152 34 L177 34 L191 54 L152 54 Z" fill="#d7f0ff"/>
+     <rect x="6" y="74" width="206" height="14" rx="4" fill="#374151"/>
+     <rect x="204" y="62" width="8" height="8" rx="2" fill="#ffe066"/>
+     ${[40, 78, 176].map((x) => `<circle cx="${x}" cy="94" r="15" fill="#2b2f36"/><circle cx="${x}" cy="94" r="6" fill="#cbd5e1"/>`).join('')}` });
+
+  const garageArt = (roof = '#c0392b') => ({ vb: '0 0 120 100', body:
+    `<rect x="8" y="34" width="104" height="66" fill="#f4ecd8"/>
+     <path d="M0 40 L60 6 L120 40 Z" fill="${roof}"/>
+     <rect x="18" y="44" width="84" height="56" rx="4" fill="#3d4756"/>
+     <rect x="18" y="44" width="84" height="9" rx="4" fill="#2b323d"/>` });
+
+  /* ---------- Vennene ---------- */
+  const bear = () => ({ vb: '0 0 120 120', body:
+    `<g class="head">
+      <circle cx="28" cy="34" r="17" fill="#a5682a"/><circle cx="28" cy="34" r="9" fill="#e0b47a"/>
+      <circle cx="92" cy="34" r="17" fill="#a5682a"/><circle cx="92" cy="34" r="9" fill="#e0b47a"/>
+      <circle cx="60" cy="66" r="42" fill="#a5682a"/>
+      <ellipse cx="60" cy="80" rx="20" ry="14" fill="#e0b47a"/>
+      <ellipse cx="60" cy="73" rx="7" ry="5" fill="#3b2416"/>
+      <circle class="eye" cx="45" cy="58" r="4.5" fill="#222"/><circle class="eye" cx="75" cy="58" r="4.5" fill="#222"/>
+      <circle cx="46.5" cy="56.5" r="1.4" fill="#fff"/><circle cx="76.5" cy="56.5" r="1.4" fill="#fff"/>
+      <path class="mouth mouth-neutral" d="M52 85 Q60 89 68 85" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="mouth mouth-happy" d="M49 82 Q60 96 71 82 Z" fill="#5a2d1a"/>
+      <path class="mouth mouth-sad" d="M52 90 Q60 82 68 90" stroke="#3b2416" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse class="mouth mouth-chew" cx="60" cy="87" rx="9" ry="6" fill="#5a2d1a"/>
+      <circle cx="34" cy="72" r="6" fill="#ff8a80" opacity=".5"/><circle cx="86" cy="72" r="6" fill="#ff8a80" opacity=".5"/>
+    </g>` });
+
+  const rabbit = () => ({ vb: '0 0 120 120', body:
+    `<g class="head">
+      <ellipse cx="44" cy="26" rx="10" ry="27" fill="#f2f2f2" transform="rotate(-8 44 26)"/>
+      <ellipse cx="44" cy="28" rx="5" ry="19" fill="#f7b7c4" transform="rotate(-8 44 28)"/>
+      <ellipse cx="76" cy="26" rx="10" ry="27" fill="#f2f2f2" transform="rotate(8 76 26)"/>
+      <ellipse cx="76" cy="28" rx="5" ry="19" fill="#f7b7c4" transform="rotate(8 76 28)"/>
+      <circle cx="60" cy="70" r="38" fill="#f2f2f2"/>
+      <circle class="eye" cx="46" cy="64" r="4.5" fill="#222"/><circle class="eye" cx="74" cy="64" r="4.5" fill="#222"/>
+      <circle cx="47.5" cy="62.5" r="1.4" fill="#fff"/><circle cx="75.5" cy="62.5" r="1.4" fill="#fff"/>
+      <path d="M55 76 L65 76 L60 82 Z" fill="#f28c9f"/>
+      <g stroke="#bbb" stroke-width="1.6" stroke-linecap="round">
+        <line x1="28" y1="76" x2="48" y2="79"/><line x1="28" y1="84" x2="48" y2="82"/>
+        <line x1="92" y1="76" x2="72" y2="79"/><line x1="92" y1="84" x2="72" y2="82"/>
+      </g>
+      <path class="mouth mouth-neutral" d="M53 88 Q60 92 67 88" stroke="#555" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path class="mouth mouth-happy" d="M50 86 Q60 100 70 86 Z" fill="#c2455f"/>
+      <path class="mouth mouth-sad" d="M53 94 Q60 86 67 94" stroke="#555" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse class="mouth mouth-chew" cx="60" cy="90" rx="8" ry="6" fill="#c2455f"/>
+      <circle cx="34" cy="78" r="6" fill="#f7b7c4" opacity=".7"/><circle cx="86" cy="78" r="6" fill="#f7b7c4" opacity=".7"/>
+    </g>` });
+
+  /* ---------- Knappesymboler ---------- */
+  const icon = {
+    home: `<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h4.5v-5h3v5H18v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    again: `<svg viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M17.5 2.5v4.5H13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  };
+
+  /* ================================================================== */
+  /* Mottakere: noen som kan få ting. Alle har samme grensesnitt:        */
+  /*   set(x, y, størrelse)   plasser                                    */
+  /*   zone()                 treffsone for slipp                        */
+  /*   slot(i, n, tingstr)    hvor ting nr. i av n skal ligge            */
+  /*   face(uttrykk)          neutral | happy | sad | chew               */
+  /* ================================================================== */
+
+  function friend(kind, opt = {}) {
+    const node = el('div', 'friend'); node.dataset.face = 'neutral';
+    node.innerHTML = `<div class="body">${svg(kind === 'bear' ? bear() : rabbit())}</div>`;
+    const plate = el('div', 'plate');
+    layer.append(plate, node);
+    const f = {
+      type: 'friend', kind, el: node, plate, x: 0, y: 0, s: 100,
+      pw: opt.pw || 1.2, ph: opt.ph || 0.27, perRow: opt.perRow || 5,
+      name: opt.name || (kind === 'bear' ? 'bamsen' : 'kaninen'),
+      set(x, y, s) {
+        f.x = x; f.y = y; f.s = s;
+        size(node, s); jump(node, x, y);
+        size(plate, s * f.pw, s * f.ph); jump(plate, x, f.py());
+      },
+      py: () => f.y + f.s * (0.5 + f.ph * 0.42),
+      zone: () => ({ x: f.x, y: f.y + f.s * 0.22, rx: f.s * 0.74, ry: f.s * 0.9 }),
+      slot(i, n, isz) {
+        const row = Math.floor(i / f.perRow), col = i % f.perRow;
+        const inRow = Math.min(f.perRow, n - row * f.perRow);
+        const gap = Math.min(isz * 0.95, (f.s * f.pw * 0.82) / Math.max(inRow, 1));
+        return { x: f.x + (col - (inRow - 1) / 2) * gap, y: f.py() - isz * 0.16 + row * isz * 0.62 };
+      },
+      face(v) { node.dataset.face = v; },
+      glow(on) { plate.classList.toggle('target', !!on); },
+      mouth: () => ({ x: f.x, y: f.y + f.s * 0.22 }),
+      remove() { node.remove(); plate.remove(); },
+    };
+    return f;
+  }
+
+  function truck(color = '#e3342f', opt = {}) {
+    const node = el('div', 'truck', svg(truckArt(color))); node.dataset.face = 'neutral';
+    layer.append(node);
+    const f = {
+      type: 'truck', el: node, x: 0, y: 0, s: 100, h: 55, perRow: 3,
+      name: opt.name || 'lastebilen',
+      set(x, y, s) { f.x = x; f.y = y; f.s = s; f.h = s * 120 / 220; size(node, s, f.h); jump(node, x, y); },
+      zone: () => ({ x: f.x - f.s * 0.08, y: f.y - f.h * 0.15, rx: f.s * 0.62, ry: f.h * 1.15 }),
+      slot(i, n, isz) {
+        const row = Math.floor(i / f.perRow), col = i % f.perRow;
+        const left = f.x - f.s / 2 + f.s * (17 / 220);
+        const top = f.y - f.h / 2 + f.h * (62 / 120);
+        return { x: left + isz * 0.5 + col * isz * 0.98, y: top - isz * 0.44 - row * isz * 0.86 };
+      },
+      face(v) { node.dataset.face = v; },
+      glow(on) { node.classList.toggle('target', !!on); },
+      remove() { node.remove(); },
+    };
+    return f;
+  }
+
+  function garage(roof = '#c0392b', opt = {}) {
+    const node = el('div', 'garage', svg(garageArt(roof))); node.dataset.face = 'neutral';
+    layer.append(node);
+    const f = {
+      type: 'garage', el: node, x: 0, y: 0, s: 100, h: 83,
+      name: opt.name || 'garasjen',
+      set(x, y, s) { f.x = x; f.y = y; f.s = s; f.h = s * 100 / 120; size(node, s, f.h); jump(node, x, y); },
+      zone: () => ({ x: f.x, y: f.y + f.h * 0.1, rx: f.s * 0.6, ry: f.h * 0.85 }),
+      slot(i, n, isz) { return { x: f.x, y: f.y + f.h / 2 - (isz * 70 / 120) / 2 - f.h * 0.02 }; },
+      carW: () => f.s * 0.6,
+      face(v) { node.dataset.face = v; },
+      glow(on) { node.classList.toggle('target', !!on); },
+      remove() { node.remove(); },
+    };
+    return f;
+  }
+
+  /* ---------- Bilder til menyen ---------- */
+  function card(id, theme) {
+    const biler = theme === 'biler';
+    let b = '';
+    if (id === 'halv') {
+      b += nest(food('apple', 'left'), 48, 16, 49, 98) + nest(food('apple', 'right'), 103, 16, 49, 98);
+    } else if (id === 'enhver') {
+      if (biler) [14, 74, 134].forEach((x, i) => { b += nest(garageArt(['#c0392b', '#2f7fd1', '#e0a100'][i]), x, 30, 54, 45) + nest(car(['#3b82f6', '#e3342f', '#3ba55d'][i]), x + 9, 88, 36, 21); });
+      else [12, 73, 134].forEach((x) => { b += nest(rabbit(), x, 8, 56, 56) + nest(carrot(), x + 12, 68, 32, 50); });
+    } else if (id === 'tell') {
+      if (biler) b += nest(truckArt(), 20, 28, 165, 90) + nest(box(), 34, 44, 32, 32) + nest(box(), 67, 44, 32, 32) + nest(box(), 100, 44, 32, 32);
+      else b += nest(bear(), 18, 14, 96, 96) + nest(food('apple'), 118, 28, 34, 34) + nest(food('apple'), 152, 28, 34, 34) + nest(food('apple'), 135, 70, 34, 34);
+    } else if (id === 'storrelse') {
+      if (biler) b += nest(car('#3b82f6'), 12, 46, 110, 64) + nest(car('#e3342f'), 132, 78, 56, 33);
+      else b += nest(bear(), 14, 12, 100, 100) + nest(bear(), 128, 60, 54, 54);
+    } else if (id === 'delelikt') {
+      const a = biler ? box() : strawberry();
+      [[34, 30], [34, 72], [74, 51]].forEach(([x, y]) => { b += nest(a, x - 18, y - 6, 36, 36); });
+      [[166, 30], [166, 72], [126, 51]].forEach(([x, y]) => { b += nest(a, x - 18, y - 6, 36, 36); });
+      b += `<line x1="100" y1="14" x2="100" y2="116" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="7 7" stroke-linecap="round"/>`;
+    }
+    return `<svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+  }
+
+  return { svg, nest, food, carrot, strawberry, box, bowl, car, truckArt, garageArt, bear, rabbit, icon, friend, truck, garage, card };
+})();

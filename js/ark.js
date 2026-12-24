@@ -1,0 +1,199 @@
+/* BarneBrøk – ark til utskrift.
+   Hvert ark tegnes som SVG i millimeter, slik at det skrives ut i riktig
+   størrelse på A4. Siden utskrift.html viser arkene, og tools/lag-pdf.js
+   lager PDF-er av de samme sidene. */
+
+(() => {
+  'use strict';
+  const D = window.BBS;
+  const BLEKK = '#17324a', ROD = '#d8362f', BLA = '#1f6fb0', GRA = '#8aa0b2', LYS = '#eaf5fd', GUL = '#fff4cc';
+  const TALL = 'Nunito, sans-serif', TEKST = 'Nunito, sans-serif';
+
+  const svg = (w, h, inn) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm">${inn}</svg>`;
+  const fot = (w, h, t) => `<text x="${w / 2}" y="${h - 5}" text-anchor="middle" font-family="${TEKST}" font-size="2.9" fill="#556b7d">BarneBrøk · ${t} · Skriv ut i 100 % størrelse, uten «tilpass til siden»</text>`;
+  const kort = (x, y, s, inn) => `<g transform="translate(${x} ${y})"><rect width="${s}" height="${s}" rx="5" fill="#fff" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>${inn}</g>`;
+  const tekst = (x, y, linjer, str = 4.2, farge = BLEKK, vekt = 400, anker = 'start') =>
+    `<text x="${x}" y="${y}" text-anchor="${anker}" font-family="${TEKST}" font-size="${str}" font-weight="${vekt}" fill="${farge}">${linjer.map((l, i) => `<tspan x="${x}" dy="${i ? str * 1.45 : 0}">${l}</tspan>`).join('')}</text>`;
+  const tittel = (x, y, t, str = 7) => `<text x="${x}" y="${y}" font-family="${TALL}" font-weight="800" font-size="${str}" fill="${BLEKK}">${t}</text>`;
+
+  // Seks kort per side: to kolonner, tre rader.
+  const S = 86, PLASS = [[16, 10], [108, 10], [16, 102], [108, 102], [16, 194], [108, 194]];
+  const P = [22, 43, 64];                                   // prikkenes rutenett i et kort
+  const prikk = (cx, cy, f = BLEKK) => `<circle cx="${cx}" cy="${cy}" r="9" fill="${f}"/>`;
+  const TERNING = {
+    1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [2, 0], [0, 2], [2, 2]],
+    5: [[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]], 6: [[0, 0], [0, 1], [0, 2], [2, 0], [2, 1], [2, 2]],
+  };
+
+  function prikkekort() {
+    const s1 = PLASS.map(([x, y], i) => kort(x, y, S, TERNING[i + 1].map(([c, r]) => prikk(P[c], P[r])).join(''))).join('');
+    // To farger: samme antall sett som to deler.
+    const DELT = [
+      [[[0, 0]], [[2, 2]]],
+      [[[0, 0], [1, 1]], [[2, 2]]],
+      [[[0, 0], [0, 2]], [[2, 0], [2, 2]]],
+      [[[0, 0], [2, 0], [0, 2]], [[2, 2]]],
+      [[[0, 0], [2, 0], [1, 1]], [[0, 2], [2, 2]]],
+      [[[0, 0], [2, 0], [0, 2], [2, 2]], [[1, 1]]],
+    ];
+    const s2 = PLASS.map(([x, y], i) => kort(x, y, S,
+      DELT[i][0].map(([c, r]) => prikk(P[c], P[r], ROD)).join('') + DELT[i][1].map(([c, r]) => prikk(P[c], P[r], BLA)).join(''))).join('');
+    return [svg(210, 297, s1 + fot(210, 297, 'Prikkekort 1–6')), svg(210, 297, s2 + fot(210, 297, 'Prikkekort i to farger'))];
+  }
+
+  function tallkort() {
+    const ett = (n) => `<text x="${S / 2}" y="63" text-anchor="middle" font-family="${TALL}" font-weight="800" font-size="${n === 10 ? 50 : 60}" fill="${BLEKK}">${n}</text><line x1="${S / 2 - 14}" y1="74" x2="${S / 2 + 14}" y2="74" stroke="${GRA}" stroke-width="1.2" stroke-linecap="round"/>`;
+    const side = (tall, siste) => PLASS.map(([x, y], i) => kort(x, y, S, i < tall.length ? ett(tall[i]) : siste || '')).join('');
+    const regel = tekst(10, 26, ['Legg riktig antall', 'brikker under', 'hvert kort.', '', 'Streken viser', 'hva som er ned.'], 5);
+    return [svg(210, 297, side([0, 1, 2, 3, 4, 5]) + fot(210, 297, 'Tallkort 0–5')), svg(210, 297, side([6, 7, 8, 9, 10], regel) + fot(210, 297, 'Tallkort 6–10'))];
+  }
+
+  function tiramme() {
+    const C = 36, x0 = 15;
+    const rute = (x, y) => `<rect x="${x}" y="${y}" width="${C}" height="${C}" fill="#fff" stroke="${BLEKK}" stroke-width="1.1"/>`;
+    let b = tittel(x0, 22, 'Femramme') + tittel(x0, 104, 'Tiramme');
+    for (let i = 0; i < 5; i++) b += rute(x0 + i * C, 30);
+    for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) b += rute(x0 + i * C, 112 + r * C);
+    b += tekst(x0, 206, ['Én brikke i hver rute. Begynn til venstre, og fyll øverste rad først.', 'Spør: «Hvor mange er det?» og «Hvor mange ruter er tomme?»', 'Sju ser ut som en full rad og to til. La barnet oppdage det selv.'], 4.4);
+    return [svg(210, 297, b + fot(210, 297, 'Femramme og tiramme'))];
+  }
+
+  function tallsti() {
+    const C = 27, x0 = 13.5, y0 = 26;
+    let b = tittel(x0, 17, 'Tallstien');
+    for (let i = 0; i < 10; i++) {
+      b += `<rect x="${x0 + i * C}" y="${y0}" width="${C}" height="${C}" fill="${i % 2 ? GUL : LYS}" stroke="${BLEKK}" stroke-width=".9"/>`;
+      b += `<text x="${x0 + i * C + C / 2}" y="${y0 + 18.5}" text-anchor="middle" font-family="${TALL}" font-weight="800" font-size="15" fill="${BLEKK}">${i + 1}</text>`;
+    }
+    // Snurreskive: halve skiva gir ett steg, den andre halve gir to.
+    const cx = 62, cy = 128, r = 40;
+    b += `<path d="M${cx} ${cy - r} A${r} ${r} 0 0 0 ${cx} ${cy + r} Z" fill="${LYS}" stroke="${BLEKK}" stroke-width=".9"/>`;
+    b += `<path d="M${cx} ${cy - r} A${r} ${r} 0 0 1 ${cx} ${cy + r} Z" fill="${GUL}" stroke="${BLEKK}" stroke-width=".9"/>`;
+    b += `<text x="${cx - 19}" y="${cy + 9}" text-anchor="middle" font-family="${TALL}" font-weight="800" font-size="26" fill="${BLEKK}">1</text>`;
+    b += `<text x="${cx + 19}" y="${cy + 9}" text-anchor="middle" font-family="${TALL}" font-weight="800" font-size="26" fill="${BLEKK}">2</text>`;
+    b += `<circle cx="${cx}" cy="${cy}" r="1.6" fill="${BLEKK}"/>`;
+    b += tittel(124, 96, 'Slik spiller dere', 6);
+    b += tekst(124, 106, [
+      '1  Legg en binders midt på skiva. Hold den fast med en blyantspiss, og knips.',
+      '2  Flytt brikken ett eller to steg.',
+      '3  Si tallene i rutene dere flytter til. Står du på 3 og får 2,',
+      '    sier du «fire, fem». Ikke tell «en, to» på stegene.',
+      '4  Første brikke til 10 har vunnet. Spill en gang til.',
+      '',
+      'Bruk to ulike knapper eller korker som brikker. Begge starter foran rute 1.',
+      'Fire eller fem korte spill fordelt på to uker gir mer enn ett langt.',
+    ], 4.1);
+    return [svg(297, 210, b + fot(297, 210, 'Tallsti-spill'))];
+  }
+
+  function broksirkler() {
+    const R = 42, klipp = `stroke="#fff" stroke-width="1.4"`;
+    const skive = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${ROD}"/>`;
+    let b = tittel(16, 20, 'Brøksirkler');
+    b += skive(60, 72) + skive(150, 72) + skive(60, 172);
+    b += `<line x1="150" y1="${72 - R}" x2="150" y2="${72 + R}" ${klipp}/>`;
+    b += `<line x1="60" y1="${172 - R}" x2="60" y2="${172 + R}" ${klipp}/><line x1="${60 - R}" y1="172" x2="${60 + R}" y2="172" ${klipp}/>`;
+    b += tekst(60, 122, ['En hel'], 5, BLEKK, 700, 'middle');
+    b += tekst(150, 122, ['To halve'], 5, BLEKK, 700, 'middle');
+    b += tekst(60, 222, ['Fire kvarte'], 5, BLEKK, 700, 'middle');
+    b += tekst(108, 148, [
+      'Lim arket på kartong. Klipp ut de tre',
+      'sirklene, og klipp langs de hvite linjene.',
+      '',
+      'Legg delene oppå den hele:',
+      '«To halve dekker en hel.»',
+      '«Fire kvarte dekker en hel.»',
+      '',
+      'Legg en halv ved siden av en kvart:',
+      '«Hvilken er størst?»',
+      '',
+      'Bruk ordene hel, halv og kvart.',
+      'Brøktegn venter til skolen.',
+    ], 4.2);
+    return [svg(210, 297, b + fot(210, 297, 'Brøksirkler'))];
+  }
+
+  function delematte() {
+    const tallerken = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${BLEKK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${r * 0.76}" fill="none" stroke="${GRA}" stroke-width=".6"/>`;
+    const s1 = tittel(14, 18, 'Delematte for to') + tallerken(82, 108, 60) + tallerken(215, 108, 60);
+    const s2 = tittel(14, 18, 'Delematte for tre og fire') + tallerken(84, 66, 42) + tallerken(213, 66, 42) + tallerken(84, 156, 42) + tallerken(213, 156, 42)
+      + tekst(148.5, 108, ['Skal tre dele?', 'Dekk til en tallerken.'], 4.2, BLEKK, 400, 'middle');
+    return [svg(297, 210, s1 + fot(297, 210, 'Delematte for to')), svg(297, 210, s2 + fot(297, 210, 'Delematte for tre og fire'))];
+  }
+
+  function tallstaver() {
+    const B = 16, G = 2.6, L = 26, x0 = 13.3, bunn = 280;
+    let b = '';
+    for (let n = 1; n <= 10; n++) {
+      const x = x0 + (n - 1) * (B + G);
+      for (let k = 0; k < n; k++) {
+        b += `<rect x="${x}" y="${bunn - (k + 1) * L}" width="${B}" height="${L}" fill="${k % 2 ? BLA : ROD}" stroke="#fff" stroke-width=".5"/>`;
+      }
+    }
+    b += tittel(x0, 14, 'Tallstaver', 6);
+    return [svg(210, 297, b + fot(210, 297, 'Tallstaver 1–10. Lim på kartong og klipp ut hver stav'))];
+  }
+
+  function observasjon() {
+    let b = tittel(15, 20, 'Dette ser jeg', 8);
+    b += tekst(15, 28, ['Skriv dato når du har sett det to ganger, i to ulike situasjoner. Arket er til deg, ikke til barnet.'], 3.6, '#556b7d');
+    b += tekst(150, 37, ['Første gang'], 3, '#556b7d') + tekst(178, 37, ['Andre gang'], 3, '#556b7d');
+    let y = 44;
+    for (const t of D.trinn) {
+      b += `<rect x="15" y="${y - 6}" width="180" height="9" rx="2" fill="${LYS}"/>`;
+      b += `<text x="18" y="${y}" font-family="${TALL}" font-weight="800" font-size="4.6" fill="${BLEKK}">Trinn ${t.nr} · ${t.navn} · ${t.alder}</text>`;
+      y += 11;
+      for (const s of t.tegn) {
+        b += `<text x="18" y="${y}" font-family="${TEKST}" font-size="3.7" fill="${BLEKK}">${s}</text>`;
+        b += `<line x1="148" y1="${y + 1}" x2="172" y2="${y + 1}" stroke="${GRA}" stroke-width=".4"/><line x1="176" y1="${y + 1}" x2="195" y2="${y + 1}" stroke="${GRA}" stroke-width=".4"/>`;
+        y += 9;
+      }
+      y += 6;
+    }
+    b += tekst(15, y + 4, ['Barn er ofte på ulike trinn i ulike spor. Bruk arket til å velge neste aktivitet, aldri til å sammenligne barn.'], 3.6, '#556b7d');
+    return [svg(210, 297, b + fot(210, 297, 'Observasjonsark'))];
+  }
+
+  D.ark = [
+    { id: 'prikkekort',  navn: 'Prikkekort',           liggende: false, sider: prikkekort(),  tekst: 'Seks kort med terningmønster, og seks kort der antallet er delt i to farger.' },
+    { id: 'tallkort',    navn: 'Tallkort',             liggende: false, sider: tallkort(),    tekst: 'Tallene fra 0 til 10. Brukes sammen med tellebrikker.' },
+    { id: 'tiramme',     navn: 'Femramme og tiramme',  liggende: false, sider: tiramme(),     tekst: 'Ruter store nok til flaskekorker. Viser tall som fem og noen til.' },
+    { id: 'tallsti',     navn: 'Tallsti-spill',        liggende: true,  sider: tallsti(),     tekst: 'Brett med ti like ruter på rekke, snurreskive og regler.' },
+    { id: 'broksirkler', navn: 'Brøksirkler',          liggende: false, sider: broksirkler(), tekst: 'En hel, to halve og fire kvarte. Limes på kartong og klippes ut.' },
+    { id: 'delematte',   navn: 'Delematter',           liggende: true,  sider: delematte(),   tekst: 'Tallerkener for to, tre og fire som skal dele likt.' },
+    { id: 'tallstaver',  navn: 'Tallstaver',           liggende: false, sider: tallstaver(),  tekst: 'Ti staver fra én til ti ruter. Viser tall som lengder.' },
+    { id: 'observasjon', navn: 'Observasjonsark',      liggende: false, sider: observasjon(), tekst: 'Det du kan se etter på hvert trinn. Til den voksne.' },
+  ];
+
+  if (document.body.dataset.side !== 'utskrift') return;
+  const main = document.querySelector('main');
+  const sideHtml = (a) => a.sider.map((s) => `<div class="arkside${a.liggende ? ' liggende' : ''}" data-ark="${a.id}">${s}</div>`).join('');
+
+  main.innerHTML = `<div class="wrap stack-l ikke-utskrift" id="oversikt">
+      <div class="sidehode"><span class="del-nr">Materiell</span><h1>Ark til utskrift</h1>
+        <p class="ingress">Skriv ut på vanlig A4, gjerne tykt papir. Velg 100 % størrelse i utskriftsdialogen. Kort og brøksirkler varer lenger når de limes på kartong.</p></div>
+      <div class="arkliste">${D.ark.map((a) => `<div class="arkkort">
+        <div class="mini">${a.sider[0]}</div>
+        <h3>${a.navn}</h3><p>${a.tekst}</p>
+        <div class="rad"><a class="knapp" href="utskrift/${a.id}.pdf">Åpne PDF</a><button class="knapp hoved" data-skriv="${a.id}">Skriv ut</button></div>
+        <span class="antall">${a.sider.length} ${a.sider.length === 1 ? 'side' : 'sider'} · ${a.liggende ? 'liggende' : 'stående'}</span></div>`).join('')}</div>
+      <p><a class="knapp" href="utskrift/BarneBrok-alle-ark.pdf">Alle arkene i én PDF</a> <button class="knapp" data-skriv="">Skriv ut alle</button></p>
+    </div>
+    <div id="arkene">${D.ark.map(sideHtml).join('')}</div>`;
+
+  /* #prikkekort i adressen viser bare det arket (brukes også når PDF-ene lages). */
+  function velg() {
+    const id = (location.hash || '').slice(1);
+    document.body.dataset.ett = D.ark.some((a) => a.id === id) ? id : '';
+    document.querySelectorAll('.arkside').forEach((s) => { s.hidden = !!document.body.dataset.ett && s.dataset.ark !== document.body.dataset.ett; });
+  }
+  window.addEventListener('hashchange', velg);
+  velg();
+  main.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-skriv]'); if (!b) return;
+    const id = b.dataset.skriv;
+    document.querySelectorAll('.arkside').forEach((s) => { s.hidden = !!id && s.dataset.ark !== id; });
+    try { window.print(); } catch (err) { /* ok */ }
+    velg();
+  });
+})();

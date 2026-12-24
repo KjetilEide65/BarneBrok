@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>BarneBrøk barnets lek</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+  <!-- Scenen: en logisk flate som skaleres til skjermen. Lekene tegner i #layer. -->
+  <div id="stage" data-scene="table">
+    <div id="sun" aria-hidden="true"></div>
+    <div id="hills" aria-hidden="true"></div>
+    <div id="ground" aria-hidden="true"></div>
+    <div id="layer"></div>
+    <div id="confetti" aria-hidden="true"></div>
+  </div>
+
+  <button id="homeBtn" class="round-btn" aria-label="Tilbake til menyen"></button>
+  <button id="infoBtn" class="round-btn" aria-label="Tips til den voksne">?</button>
+
+  <!-- Replikkene som tekst, til den voksne. Vises når enheten mangler norsk stemme. -->
+  <div id="sub" aria-live="polite"></div>
+</div>
+
+<!-- Menyen: barnet velger lek ved å trykke på et bilde. -->
+<div id="menu" class="screen">
+  <div class="menu-top">
+    <a class="brand" href="index.html" aria-label="Til forsiden for den voksne">BarneBrøk</a>
+    <div class="themes" role="group" aria-label="Velg figurer">
+      <button class="theme-btn" data-theme="dyr" aria-label="Dyr og mat"></button>
+      <button class="theme-btn" data-theme="biler" aria-label="Biler"></button>
+    </div>
+    <button id="menuInfo" class="round-btn static" aria-label="Til den voksne">?</button>
+  </div>
+  <div id="cards" class="cards"></div>
+  <p class="menu-foot">Til den voksne: sitt sammen med barnet, og bruk ordene høyt. Én eller to leker er en fin økt. <a href="index.html">Mentorkurs, ting og aktiviteter</a></p>
+</div>
+
+<!-- Slutten på en økt: et naturlig stoppested. -->
+<div id="end" class="overlay hidden">
+  <div class="end-card">
+    <div id="endPic" class="end-pic" aria-hidden="true"></div>
+    <div class="end-btns">
+      <button id="endAgain" class="big-btn again" aria-label="En gang til"></button>
+      <button id="endHome" class="big-btn home" aria-label="Til menyen"></button>
+    </div>
+    <p id="endTip" class="end-tip"></p>
+  </div>
+</div>
+
+<!-- Voksenmodus -->
+<div id="info" class="overlay hidden">
+  <div class="info-card">
+    <div id="infoBody"></div>
+    <label class="switch"><input type="checkbox" id="subsToggle"> Vis replikkene som tekst øverst på skjermen</label>
+    <label class="switch"><input type="checkbox" id="tapToggle"> Trykkhjelp: et trykk sender tingen dit den skal. Slå av når barnet klarer å dra.</label>
+    <button id="infoClose">Tilbake til leken</button>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/art.js"></script>
+<script src="js/games/halv.js"></script>
+<script src="js/games/enhver.js"></script>
+<script src="js/games/tell.js"></script>
+<script src="js/games/storrelse.js"></script>
+<script src="js/games/delelikt.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

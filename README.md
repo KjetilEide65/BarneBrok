@@ -1,23 +1,62 @@
 # BarneBrøk
 
-Et lite, visuelt program som lar barn i alderen 2–4 år leke inn det brøk bygger på:
-at en hel kan deles i like store biter, at bitene kan settes sammen igjen, og at
-deling skal være rettferdig.
+Et læresystem i matematikk for barn fra to år til skolestart. Det meste av læringen
+skjer med ekte ting, i samtale med en voksen. Skjermen er et lite tillegg.
 
-## Prototype 1: hel og halv
+Systemet har fire deler:
 
-Ett eple (så appelsin, så kake), to sultne venner: bamsen og kaninen.
+| Del | Side | Innhold |
+|---|---|---|
+| **1 Mentorkurs** | `mentor.html` | Åtte korte moduler som lærer den voksne å være lærer for de minste |
+| **2 Barnets lek** | `lek.html` | Fem korte leker på skjerm, laget for at barn og voksen sitter sammen |
+| **3 Tingene** | `ting.html` | Hva man kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert |
+| **4 Slik bruker du tingene** | `bruk.html` | Seks regler og 28 aktiviteter steg for steg |
 
-1. Barnet trykker på maten. Den deles i to halve.
-2. Barnet drar en bit til hver venn.
-3. Får begge like mye, spiser de, og det blir fest.
-4. Neste mat kommer inn som to halve som glir sammen til en hel.
+I tillegg kommer ark til utskrift (`utskrift.html`) og et samlet instruksjonshefte
+(`hefte.html`). Forsiden er `index.html`.
 
-Gir barnet begge bitene til samme venn, blir den andre lei seg og biten spretter
-tilbake. Det finnes ingen feil, bare nye forsøk.
+Forskningen systemet bygger på, ligger i [`docs/`](docs/).
 
-Ingen tekst vises for barnet. Alt formidles med stemme, animasjon og lyd.
-Spørsmålstegnet øverst til høyre åpner tips til den voksne.
+## Fire trinn
+
+| Trinn | Alder (omtrent) | Kjernen |
+|---|---|---|
+| 1 Oppdage | 2–3 år | Sortere, pare, en til hver. Stor og liten. En og to. |
+| 2 Telle | 3–4 år | Telle og vite hvor mange, opp til tre–fem. Dele likt mellom to. |
+| 3 Sette sammen | 4–5 år | Mengder til ti. Tallene 1–10. Hel og halv. |
+| 4 Regne | 5–6 år | Legge til og ta bort med ting. Tallvenner. Halv og kvart. Måle. |
+
+Fem spor går gjennom alle trinnene: antall, størrelse og måling, sortering og
+mønster, dele og del–hel, og å legge til og ta bort.
+
+## Slik er det tenkt
+
+- **Ekte ting først.** Et eple som blir to halve, slår et bilde av en halv. Bilder
+  slår tall og tegn. Brøktegn og prosent venter til skolen.
+- **Den voksne er læreren.** Barn under tre lærer lite av en skjerm alene.
+  Mentorkurset handler om hvordan man viser, spør, venter og lar være å rette.
+- **Få og enkle ting.** Det som telles og deles, skal være likt og uten pynt.
+  Bamser og dukker er de som får noe, ikke det som telles.
+- **Korte stunder i hverdagen.** Fem minutter ved kjøkkenbenken, hver dag.
+- **Skjermen er krydder.** Lekene varer tre til fem minutter, slutter av seg selv,
+  og ender med et forslag til det samme med ekte ting.
+
+## Barnets lek
+
+| Lek | Fra | Hva barnet øver på |
+|---|---|---|
+| Hel og halv | 2 år | En hel deles i to like store deler. To halve blir en hel. |
+| En til hver | 2 år | Én-til-én-kobling. «Like mange», «til overs», «flere enn». |
+| Gi så mange | 2½ år | Tallordet forteller hvor mange. «En, to, tre – tre epler.» |
+| Stor og liten | 2 år | Sammenligne og ordne etter størrelse, først to, så tre. |
+| Del likt | 3 år | Dele en mengde rettferdig. Like mange til hver er halvparten. |
+
+Ingen tekst for barnet, ingen poeng eller stjerner. Alt som kan dras, kan også
+trykkes på (trykkhjelpen kan slås av i voksenveiledningen). Barnet kan velge mellom
+dyr og mat eller biler. Matematikken er den samme.
+
+Stemmen bruker nettleserens norske talesyntese. Uten norsk stemme vises replikkene
+som tekst øverst, så den voksne kan si dem.
 
 ## Kjøre
 
@@ -27,12 +66,52 @@ Spørsmålstegnet øverst til høyre åpner tips til den voksne.
 npx serve .
 ```
 
-Stemmen bruker nettleserens talesyntese. Den krever at enheten har en norsk
-stemme installert (iPad og Android har det som regel). Uten norsk stemme kjører
-leken stille, med lydeffekter.
+Ingen avhengigheter og ikke noe byggesteg. `lek.html#halv`, `#enhver`, `#tell`,
+`#storrelse` og `#delelikt` går rett til en lek.
 
-## Teknisk
+## Innhold og filer
 
-Ren HTML, CSS og JavaScript uten avhengigheter. Grafikken er SVG tegnet i koden,
-lydene er syntetisert med Web Audio. Dette gjør prototypen lett å teste på et
-nettbrett og lett å bytte ut med innspilt stemme og tegnet grafikk senere.
+```
+index.html, mentor.html, ting.html, bruk.html, hefte.html, utskrift.html
+site.css            stilark for sidene til den voksne
+js/site.js          tegner sidene fra innholdet i data/
+js/ark.js           arkene til utskrift, tegnet i millimeter
+data/kurs.js        del 1: mentorkurset
+data/ting.js        del 3: tingene, trinnene, sporene og de seks reglene
+data/aktiviteter.js del 4: aktivitetene
+
+lek.html, style.css barnets lek
+js/core.js          lyd, stemme, skalering, dra-og-slipp, øktflyt
+js/art.js           tegninger (SVG i koden)
+js/app.js           meny, voksenveiledning, avslutning av økter
+js/games/*.js       én fil per lek
+
+utskrift/*.pdf      ferdige PDF-er: åtte ark, instruksjonshefte og mentorkurs
+tools/lag-pdf.js    lager PDF-ene på nytt fra sidene
+fonts/              Nunito (SIL Open Font License)
+docs/               forskningsrapportene
+```
+
+Alt innhold i del 1, 3 og 4 ligger som tekst i `data/`. Det endres der, og sidene,
+heftet og PDF-ene følger etter. PDF-ene lages på nytt med:
+
+```
+node tools/lag-pdf.js
+```
+
+(krever Playwright med Chromium).
+
+## Status
+
+Dette er et første utkast. Lekene er spilt gjennom automatisk i tre skjermstørrelser,
+men ingenting er prøvd ut med barn ennå. Innholdet i kurset og aktivitetene bygger på
+forskningsgjennomgangen, men selve opplegget er ikke evaluert.
+
+## Veien videre
+
+- Utprøving med barn og voksne, hjemme og i barnehage.
+- Innspilt, varm stemme i stedet for talesyntese, og mer realistiske tegninger for
+  de yngste.
+- Korte filmer som viser presentasjonene i mentorkurset.
+- En anbefalt rekkefølge gjennom lekene, og lagring av nivå mellom økter.
+- Flere aktiviteter på trinn 1, og et materiellsett som kan bestilles.
