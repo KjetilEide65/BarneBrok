@@ -266,3 +266,15 @@ b, strong { font-weight: 800; }
 .arkkort .mini { display: block; }
 .tilbake { max-width: 1000px; margin: 0 auto 14px; }
 [hidden] { display: none !important; }
+
+/* ---------- Forskningsrapportene ---------- */
+.rapportvalg { margin-bottom: 18px; font-family: var(--display); font-weight: 800; }
+.artikkel { max-width: 76ch; display: flow-root; }
+.artikkel > * + * { margin-top: 14px; }
+.artikkel h1 { margin-bottom: 6px; }
+.artikkel h2 { margin-top: 34px; }
+.artikkel h3 { margin-top: 24px; }
+.artikkel table { border-collapse: collapse; font-size: 15px; display: block; overflow-x: auto; max-width: 100%; }
+.artikkel th, .artikkel td { border: 1px solid var(--strek); padding: 7px 9px; text-align: left; vertical-align: top; background: var(--kort); }
+.artikkel th { font-family: var(--display); font-weight: 800; background: #e8f1f8; }
+.artikkel a { overflow-wrap: anywhere; }

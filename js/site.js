@@ -30,7 +30,7 @@
     document.body.prepend(t);
     const f = document.createElement('footer');
     f.className = 'fot';
-    f.innerHTML = `<div class="wrap"><span>BarneBrøk. Tall, mengder og deling fra to år til skolestart.</span><span><a href="hefte.html">Hele heftet på ett sted</a> · <a href="docs/forskning.md">Forskningen bak</a></span></div>`;
+    f.innerHTML = `<div class="wrap"><span>BarneBrøk. Tall, mengder og deling fra to år til skolestart.</span><span><a href="hefte.html">Hele heftet på ett sted</a> · <a href="forskning.html">Forskningen bak</a></span></div>`;
     document.body.append(f);
   }
 

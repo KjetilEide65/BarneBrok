@@ -128,7 +128,7 @@ BBS.aktiviteter = [
     lettere: 'Tre deler med tydelig forskjell.',
     vanskeligere: 'Ti deler. Eller bygg det liggende som en trapp.' },
 
-  { id: 'full-halv-tom', navn: 'Full, halvfull og tom', spor: 'storrelse', trinn: ['t2', 't3'], tid: '5–10 min', ting: ['mugge'],
+  { id: 'full-halv-tom', navn: 'Full, halvfull og tom', spor: 'storrelse', trinn: ['t1', 't2', 't3'], tid: '5–10 min', ting: ['mugge'],
     maal: 'Mengder som ikke kan telles. «Halv» som et nivå midt mellom tom og full.',
     trenger: ['En liten mugge med vann', 'Tre like gjennomsiktige glass', 'Et brett og en klut', 'En strikk'],
     slik: ['Hell ett glass fullt, langsomt. «Fullt.»', 'La ett stå tomt. «Tomt.»', 'Sett strikken midt på det tredje glasset. Hell til strikken. «Halvfullt.»', 'La barnet helle. Tørk opp søl sammen.', '«Kan du gi meg det halvfulle?»'],

@@ -128,6 +128,7 @@ BBS.kurs = [
       ] },
       { h: 'Ett steg opp', p: 'Velg aktiviteter barnet nesten får til. Går det lett tre ganger på rad, er det tid for neste steg. Blir det strev eller tull, går dere ett steg ned. Barn er ofte på ulike trinn i ulike spor, for eksempel langt framme i størrelse og tidlig i telling.' },
       { h: 'Ikke hast mot skolen', p: 'Målet er ikke at barnet skal kunne førsteklassepensum før skolestart. Målet er at det har holdt, delt, telt og sammenlignet så mye at tallene på skolen betyr noe. Skolen lærer bort tegnene. Du gir dem innholdet.' },
+      { h: 'Slik møter barnet det igjen på skolen', p: 'Læreplanen har ingen mål etter første trinn. De første kommer etter andre trinn, og handler om å telle, gruppere, legge sammen og trekke fra. Dobling og halvering kommer på tredje trinn, deling på fjerde, og brøk og prosent først på femte. Et barn som har delt epler og hauger i årevis, kjenner igjen alt dette når det kommer.' },
     ],
     prov: 'Gjør «Gi meg så mange» med ting dere har på bordet. Skriv ned hvor langt barnet kom, og datoen. Gjenta om en måned.',
     sjekk: [
