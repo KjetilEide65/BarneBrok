@@ -19,64 +19,18 @@
     ['index.html', 'Forside', 'forside'], ['mentor.html', '1 Mentorkurs', 'mentor'], ['lek.html', '2 Barnets lek', 'lek'],
     ['ting.html', '3 Tingene', 'ting'], ['bruk.html', '4 Bruken', 'bruk'], ['film.html', 'Filmer', 'film'], ['utskrift.html', 'Utskrift', 'utskrift'],
   ];
-  const AVSENDER = 'Akademiet Realfagsskole';
-  const logo = (variant, w, h, klasse = '') => `<img${klasse ? ` class="${klasse}"` : ''} src="logo/akademiet-realfagsskole-${variant}.svg" alt="${AVSENDER}" width="${w}" height="${h}">`;
-
-  /* Fjellet fra Akademiets profil: et nett av tynne streker, med noen få fargebiter.
-     Tegnes fra et fast frø, så det blir likt hver gang. */
-  function fjell(w, h, fro, topper, lose = 0) {
-    let s = fro;
-    const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-    const n = Math.round(w / 62);
-    const profil = (t) => topper.reduce((sum, [hvor, hoyde, bredde]) => sum + hoyde * Math.exp(-(((t - hvor) / bredde) ** 2)), 0.06);
-    const rad = (f) => Array.from({ length: n + 1 }, (_, i) => {
-      const t = i / n, kant = i === 0 || i === n;
-      const x = t * w + (kant ? 0 : (r() - 0.5) * (w / n) * 0.8);
-      const topp = h * (1 - Math.min(0.96, profil(t) + (r() - 0.5) * 0.07));
-      return [x, topp + (h - topp) * f * (0.82 + r() * 0.36)];
-    });
-    const A = rad(0), B = rad(0.45), C = rad(1.02);
-    const p = ([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`;
-    const linje = (a, b) => `M${p(a)}L${p(b)}`;
-    let d = '';
-    const biter = [];
-    for (let i = 0; i < n; i++) {
-      d += linje(A[i], A[i + 1]);
-      if (r() > 0.12) d += linje(A[i], B[i]);
-      if (r() > 0.2) d += linje(B[i], B[i + 1]);
-      const skraa = r() > 0.5;
-      if (r() > 0.15) d += skraa ? linje(A[i], B[i + 1]) : linje(A[i + 1], B[i]);
-      if (r() > 0.35) d += linje(B[i], C[i]);
-      if (r() > 0.45) d += r() > 0.5 ? linje(B[i], C[i + 1]) : linje(B[i + 1], C[i]);
-      biter.push(skraa ? [A[i], A[i + 1], B[i + 1]] : [A[i], A[i + 1], B[i]]);
-    }
-    d += linje(A[n], B[n]);
-    // Løse trekanter ved siden av fjellet, som i profilen.
-    for (let k = 0; k < lose; k++) {
-      const x = r() * w * 0.9, y = h * (0.1 + r() * 0.35), z = 14 + r() * 26;
-      const t = [[x, y], [x + z * (0.8 + r()), y + z * (r() - 0.3)], [x + z * r() * 0.6, y + z * (0.7 + r() * 0.5)]];
-      if (y < h * (1 - profil(x / w)) - z * 1.6) d += `M${p(t[0])}L${p(t[1])}L${p(t[2])}Z`;
-    }
-    const FARGER = ['#f08920', '#fecf05', '#347d76'];
-    const valgt = [Math.floor(n * 0.3), Math.floor(n * 0.58), Math.floor(n * 0.8)];
-    return `<svg class="fjell" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="${d}"/>${
-      valgt.map((i, k) => `<polygon points="${biter[i].map(p).join(' ')}" fill="${FARGER[k]}"/>`).join('')}</svg>`;
-  }
-  const FJELL_BRED = (lose = 0) => fjell(1440, 300, 2011, [[0.7, 0.62, 0.11], [0.9, 0.38, 0.07], [0.44, 0.24, 0.09]], lose);
-  const FJELL_LITEN = () => fjell(620, 110, 1991, [[0.62, 0.7, 0.16], [0.24, 0.3, 0.12]]);
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 9C10 5 3 9 3.5 17S10 29 15 27Z" fill="#cf3830"/><path d="M17 9c5-4 12 0 11.500 8S22 29 17 27Z" fill="#cf3830"/><path d="M15 12c-4-2-8 1-7.800 6s4 8 7.800 7Z" fill="#fff3c4"/><path d="M17 12c4-2 8 1 7.800 6s-4 8-7.800 7Z" fill="#fff3c4"/><path d="M16 8c.400-3 1.500-4.500 3-5.500" stroke="#5b3a1e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
   /* ---------- Felles ramme ---------- */
   function ramme() {
     const t = document.createElement('header');
     t.className = 'topp';
-    t.innerHTML = `<div class="wrap"><a class="merke" href="index.html" aria-label="MatteGYM fra ${AVSENDER}. Til forsiden">${logo('liggende-oransje', 221, 34)}<span class="produkt">MatteGYM</span></a><nav class="meny" aria-label="Deler">${
+    t.innerHTML = `<div class="wrap"><a class="merke" href="index.html">${LOGO}MatteGYM</a><nav class="meny" aria-label="Deler">${
       NAV.map(([href, navn, id]) => `<a href="${href}"${id === side ? ' aria-current="page"' : ''}>${navn}</a>`).join('')}</nav></div>`;
     document.body.prepend(t);
     const f = document.createElement('footer');
     f.className = 'fot';
-    f.innerHTML = `${FJELL_LITEN()}<div class="wrap">${logo('hvit', 183, 86)}
-      <div class="om"><b>MatteGYM</b><span>Tall, mengder og deling fra to år til skolestart. Et læresystem fra ${AVSENDER}.</span></div>
-      <div class="lenker"><a href="hefte.html">Hele heftet på ett sted</a><a href="forskning.html">Forskningen bak</a></div></div>`;
+    f.innerHTML = `<div class="wrap"><span>MatteGYM. Tall, mengder og deling fra to år til skolestart.</span><span><a href="hefte.html">Hele heftet på ett sted</a> · <a href="forskning.html">Forskningen bak</a></span></div>`;
     document.body.append(f);
   }
 
@@ -164,21 +118,21 @@
     /* ------------------------------ Forside ------------------------------ */
     forside() {
       const n = { m: D.kurs.length, min: D.kurs.reduce((s, m) => s + m.min, 0), t: D.ting.length, a: D.aktiviteter.length };
-      const bilde = art ? `<svg viewBox="0 0 360 232" role="img" aria-label="En bamse og en kanin deler et eple i to halve">
-          ${art.nest(art.bear(), 14, 26, 132, 132)}${art.nest(art.rabbit(), 214, 26, 132, 132)}
-          <ellipse cx="80" cy="192" rx="76" ry="17" fill="#fff"/><ellipse cx="280" cy="192" rx="76" ry="17" fill="#fff"/>
-          ${art.nest(art.food('apple', 'left'), 64, 146, 28, 56)}${art.nest(art.food('apple', 'right'), 268, 146, 28, 56)}
+      // Fire venner ved bordet, og to epler delt i fire halve: en halv til hver.
+      const venner = art ? [art.bear(), art.cat(), art.rabbit(), art.dog()] : [];
+      const bilde = art ? `<svg viewBox="0 0 440 214" role="img" aria-label="En bamse, en katt, en kanin og en hund sitter ved bordet. Hver har fått et halvt eple.">
+          ${venner.map((v, i) => art.nest(v, 6 + i * 109, 22, 101, 101)).join('')}
+          ${venner.map((v, i) => `<ellipse cx="${56.5 + i * 109}" cy="178" rx="47" ry="12" fill="#fff"/>` + art.nest(art.food('apple', i % 2 ? 'right' : 'left'), 44.5 + i * 109, 138, 24, 48)).join('')}
         </svg>` : '';
-      main.innerHTML = `<section class="hero-band">${FJELL_BRED()}<div class="wrap"><div class="hero">
+      main.innerHTML = `<div class="wrap stack-l">
+        <section class="hero">
           <div class="stack">
-            <span class="avsender">MatteGYM fra ${AVSENDER}</span>
             <h1>Tall, mengder og deling for de minste</h1>
             <p class="ingress">Et opplegg for deg som vil lære bort matematikk til barn fra to år til skolestart. Med ekte ting fra huset, samtale, og litt skjerm sammen.</p>
             <div class="merker"><a class="knapp hoved" href="mentor.html">Start med mentorkurset</a><a class="knapp" href="bruk.html">Se aktivitetene</a></div>
           </div>
           <div class="hero-bilde figur">${bilde}</div>
-        </div></div></section>
-        <div class="wrap stack-l etter-hero">
+        </section>
 
         <section class="stack">
           <h2>Fire deler</h2>
@@ -228,8 +182,6 @@
             <span>${i > 0 ? `<a class="knapp" href="#${D.kurs[i - 1].id}">Forrige</a> ` : ''}${i < D.kurs.length - 1 ? `<a class="knapp hoved" href="#${D.kurs[i + 1].id}">Neste modul</a>` : '<a class="knapp hoved" href="bruk.html">Til aktivitetene</a>'}</span>
           </div></article>`;
       main.innerHTML = `<div class="wrap">
-        <section class="forside-ark bare-utskrift">${logo('oransje', 234, 110, 'logo-ark')}<span class="del-nr">Mentorkurs</span><h1>MatteGYM: lær å være lærer for de minste</h1>
-          <p class="ingress">Åtte korte moduler for deg som skal lede barn fra to år til skolestart inn i tall, mengder og deling.</p>${FJELL_BRED(5)}<span class="avsender-ark">${AVSENDER}</span></section>
         <div class="sidehode"><span class="del-nr">Del 1</span><h1>Mentorkurs</h1>
           <p class="ingress">Åtte korte moduler som gjør deg til en god lærer for de minste. Les én om gangen, og prøv det ut samme dag.</p></div>
         <div class="kurs">
@@ -314,9 +266,9 @@
     /* ------------------- Heftet: del 3 og 4 samlet, for papir ------------------- */
     hefte() {
       main.innerHTML = `<div class="wrap stack-l">
-        <section class="forside-ark">${logo('oransje', 234, 110, 'logo-ark')}<span class="del-nr">Instruksjonshefte</span><h1>MatteGYM: tingene og hvordan du bruker dem</h1>
+        <section class="forside-ark"><span class="del-nr">Instruksjonshefte</span><h1>MatteGYM: tingene og hvordan du bruker dem</h1>
           <p class="ingress">Hva du kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert, og aktiviteter steg for steg for barn fra to år til skolestart.</p>
-          <p class="ikke-utskrift"><button class="knapp hoved" id="skriv">Skriv ut heftet</button></p>${FJELL_BRED(5)}<span class="avsender-ark">${AVSENDER}</span></section>
+          <p class="ikke-utskrift"><button class="knapp hoved" id="skriv">Skriv ut heftet</button></p></section>
         <section class="stack ny-side"><h2>Fire trinn</h2><div class="rute fire">${D.trinn.map((t) => `<div class="kort trinnkort stack"><div><span class="tnr">Trinn ${t.nr} · ${esc(t.alder)}</span><h3>${esc(t.navn)}</h3></div><p>${esc(t.kort)}</p>${ul(t.tegn)}<p><b>Videre når:</b> ${esc(t.videre)}</p></div>`).join('')}</div></section>
         <section class="stack"><h2>Seks regler for bruk av tingene</h2><div class="regler">${D.regler.map((r) => `<div class="regel"><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div>`).join('')}</div></section>
         ${D.kilder.map((k) => `<section class="stack ny-side"><div class="gruppe-tittel"><h2>Tingene: ${esc(k.navn.toLowerCase())}</h2><small>${esc(k.kort)}</small></div>${k.merk ? `<div class="spec">${esc(k.merk)}</div>` : ''}${D.ting.filter((t) => t.kilde === k.id).map((t) => tingPost(t, true)).join('')}</section>`).join('')}

@@ -77,12 +77,12 @@
     tallerken: () => '<ellipse rx="104" ry="29" fill="#ffffff"/><ellipse rx="78" ry="19" fill="none" stroke="#d9e2ec" stroke-width="3"/>',
     bamse: () => `<g class="figur" data-face="neutral">${A.nest(A.bear(), -75, -75, 150, 150)}</g>`,
     kanin: () => `<g class="figur" data-face="neutral">${A.nest(A.rabbit(), -75, -75, 150, 150)}</g>`,
-    kloss: () => '<rect x="-21" y="-21" width="42" height="42" rx="8" fill="#212c60"/><rect x="-21" y="-21" width="42" height="13" rx="7" fill="#4a5486"/>',
+    kloss: () => '<rect x="-21" y="-21" width="42" height="42" rx="8" fill="#163f78"/><rect x="-21" y="-21" width="42" height="13" rx="7" fill="#2f66ab"/>',
     skaal: () => A.nest(A.bowl(), -62, -50, 124, 100),
     bolle: () => '<path d="M-100 -14 C -96 52, -56 74, 0 74 C 56 74, 96 52, 100 -14 Z" fill="#e4eaf1"/><ellipse cy="-14" rx="100" ry="22" fill="#f6f9fc" stroke="#c9d4e0" stroke-width="3"/>',
     kniv: () => '<rect x="-7" y="-78" width="14" height="48" rx="6" fill="#7a4a21"/><path d="M-10 -30 H10 V44 Q0 70 -10 44 Z" fill="#e3e9ef"/><path d="M-10 -30 H-4 V52 Q-9 50 -10 44 Z" fill="#b8c4d0"/>',
-    voksen: () => haand(1.15, '#212c60'),      // Akademiets blå
-    barn: () => haand(0.8, '#f08920'),         // Akademiets oransje
+    voksen: () => haand(1.15, '#2a6fb0'),
+    barn: () => haand(0.8, '#f0a500'),
   };
 
   /* ---------- Scenen ---------- */
@@ -91,7 +91,7 @@
   function byggScene(film) {
     const svg = $('#scene'); ob = {};
     svg.setAttribute('viewBox', (film.utsnitt || [0, 0, 960, 540]).join(' '));
-    svg.innerHTML = '<rect width="960" height="540" fill="#e9eaef"/><rect y="352" width="960" height="188" fill="#d9a066"/><rect y="352" width="960" height="10" fill="#b97b3d"/>';
+    svg.innerHTML = '<rect width="960" height="540" fill="#e9f4fc"/><rect y="352" width="960" height="188" fill="#d9a066"/><rect y="352" width="960" height="10" fill="#b97b3d"/>';
     const ny = (id, type, x, y, v = {}) => {
       const el = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       el.innerHTML = TEGN[type]();
@@ -172,7 +172,7 @@
     const film = D.filmer[id];
     main.innerHTML = `<div class="wrap stack-l">
       <div class="sidehode"><span class="del-nr">Film til del 4</span><h1>${esc(akt.navn)}</h1>
-        <p class="ingress">En kort film som viser aktiviteten steg for steg: hva du gjør, og hva du sier. Den blå hånden er din, den oransje er barnets.</p></div>
+        <p class="ingress">En kort film som viser aktiviteten steg for steg: hva du gjør, og hva du sier. Den blå hånden er din, den gule er barnets.</p></div>
       <div class="stack">
         <div class="filmramme"><svg id="scene" viewBox="0 0 960 540" role="img" aria-label="Animasjon av aktiviteten ${esc(akt.navn)}"></svg>
           <button id="filmstart" class="knapp hoved">Spill av filmen</button></div>

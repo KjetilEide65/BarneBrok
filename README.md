@@ -110,8 +110,7 @@ tools/replikker.js  alle replikkene lekene og filmene kan si
 tools/lag-lyd.js    lager lydfilene (krever Chatterbox eller Piper, og ffmpeg)
 tools/sjekk_lyd.py  hører gjennom lydfilene med talegjenkjenning og sier fra om avvik
 tools/lag-film.js   lagrer filmene som MP4 (krever Playwright og ffmpeg)
-fonts/              Oswald og Roboto (SIL Open Font License)
-logo/               logoen til Akademiet Realfagsskole (se «Profil og logo»)
+fonts/              Nunito (SIL Open Font License)
 docs/               forskningsrapportene
 ```
 
@@ -123,24 +122,6 @@ node tools/lag-pdf.js
 ```
 
 (krever Playwright med Chromium).
-
-## Profil og logo
-
-MatteGYM følger Akademiets visuelle profil, med Akademiet Realfagsskole som avsender:
-oransje som hovedfarge, blå, gul, grønn og rød som støttefarger, Oswald i titler og
-Roboto i brødtekst.
-
-- Logoen i `logo/` tilhører Akademiet. Den er gjengitt uendret fra de originale
-  logofilene, og skal ikke endres, farges om eller brukes av andre uten avtale med
-  Akademiet. `logo/akademiet-symbol-oransje.svg` er den samme tegningen beskåret til
-  symbolet, og brukes bare som ikon i nettleserfanen.
-- Fjellmønsteret på forsiden, nederst på sidene og på PDF-forsidene er tegnet i kode
-  (`fjell()` i `js/site.js`) etter beskrivelsen i merkevaremanualen. Det er ikke
-  Akademiets originaltegning, og kan byttes mot den.
-- Knapper med oransje bunn har svart tekst. Hvit tekst på oransje gir for svak kontrast.
-- Figurene og tingene barnet flytter i lekene, har naturlige farger, slik at «den røde
-  lastebilen» er rød. Profilen gjelder rammen rundt.
-- Skriftene i `fonts/` er Oswald og Roboto, begge under SIL Open Font License.
 
 ## Status
 

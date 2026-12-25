@@ -316,7 +316,7 @@ BBS.ting = [
     akt: ['en-til-deg', 'del-til-flere', 'halvparten-av-haugen'] },
 
   { id: 'tallstaver', navn: 'Tallstaver av papir', kilde: 'utskrift', ark: 'tallstaver', trinn: ['t3', 't4'], spor: ['storrelse', 'antall', 'regne'],
-    hva: 'Ti strimler fra én til ti ruter lange, med annenhver rute oransje og blå. De viser tall som lengder: seks er én rute lengre enn fem.',
+    hva: 'Ti strimler fra én til ti ruter lange, med annenhver rute rød og blå. De viser tall som lengder: seks er én rute lengre enn fem.',
     skaff: 'Skriv ut arket «Tallstaver», lim på kartong og klipp ut. Stavene bygger på Montessoris tellestaver. I tre er de bedre fordi barnet kjenner lengden og tyngden, men papir viser det samme mønsteret.',
     bruk: [
       'Bygg trappa: kortest øverst, lengst nederst, alle kant i kant til venstre.',
