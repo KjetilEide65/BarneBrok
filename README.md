@@ -56,10 +56,10 @@ til neste gang. Alt som kan dras, kan også
 trykkes på (trykkhjelpen kan slås av i voksenveiledningen). Barnet kan velge mellom
 dyr og mat eller biler. Matematikken er den samme.
 
-Replikkene er lest inn som lydfiler i `lyd/`, med en åpen maskinstemme, og er like på
-alle enheter. Filene kan byttes ut med en innspilt stemme uten å endre koden, se
-`lyd/README.md`. Mangler en lydfil, brukes nettleserens norske talesyntese, og uten
-norsk stemme vises replikken som tekst øverst.
+Lekene bruker nettleserens norske talesyntese. Uten norsk stemme vises replikken som
+tekst øverst. Alle replikkene ligger også som lydfiler i `lyd/`, lest inn med en åpen
+maskinstemme, men den låter metallisk og er slått av. En bedre stemme kan legges inn
+og slås på uten å endre koden, se `lyd/README.md`.
 
 ## Filmene
 
@@ -131,8 +131,9 @@ Kjente svakheter, hentet fra vurderingen i `docs/forskning-laeresystem.md`:
 
 - De fleste aktivitetskortene har bare tekst. Fire av femti har film så langt, og
   ingen har bilde av oppsettet.
-- Stemmen i lekene og filmene er en maskinstemme. Den er ikke vurdert av noen som
-  har hørt den sammen med barn.
+- Den innleste maskinstemmen låter metallisk og er slått av i lekene og på filmsiden.
+  Videofilene i `film/` har fortsatt denne stemmen, og må lages på nytt når en bedre
+  stemme er på plass.
 - Tall forbi ti stopper rundt tjue på trinn 4. En tallsti til 100 med telling videre
   mangler.
 - «Gi så mange» godkjenner svaret selv etter et par sekunder. Et barn som legger

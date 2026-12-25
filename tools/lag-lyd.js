@@ -35,10 +35,17 @@ if (mangler.length) {
 const iBruk = new Set(poster.map((p) => p.fil + '.mp3'));
 for (const f of fs.readdirSync(lyd)) if (f.endsWith('.mp3') && !iBruk.has(f)) fs.unlinkSync(path.join(lyd, f));
 
+// «aktiv» bestemmer om lekene og filmene bruker lydfilene. Verdien beholdes fra forrige kjøring.
+// Sett LYD_AKTIV=1 eller LYD_AKTIV=0 for å endre den.
+const indeksfil = path.join(lyd, 'indeks.js');
+const forrige = fs.existsSync(indeksfil) && /"aktiv":true/.test(fs.readFileSync(indeksfil, 'utf8'));
+const aktiv = process.env.LYD_AKTIV ? process.env.LYD_AKTIV === '1' : forrige;
+const stemme = process.env.LYD_STEMME || 'Maskinstemme';
+
 const filer = {};
 for (const p of poster) filer[p.tekst] = p.fil;
 fs.writeFileSync(path.join(lyd, 'indeks.js'),
   '/* Laget av tools/lag-lyd.js. Kobler hver setning lekene kan si, til en lydfil i denne mappa. */\n'
-  + `window.BB_LYD = ${JSON.stringify({ stemme: 'Maskinstemme (Piper, no_NO talesyntese). Kan byttes ut med innspilt stemme.', filer }, null, 0)};\n`);
+  + `window.BB_LYD = ${JSON.stringify({ aktiv, stemme, filer }, null, 0)};\n`);
 fs.writeFileSync(path.join(lyd, 'replikker.csv'), 'fil;tekst\n' + poster.map((p) => `${p.fil}.mp3;${p.tekst}`).join('\n') + '\n');
-console.log(`${poster.length} setninger, ${mangler.length} nye lydfiler`);
+console.log(`${poster.length} setninger, ${mangler.length} nye lydfiler, aktiv: ${aktiv}`);

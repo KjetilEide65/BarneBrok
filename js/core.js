@@ -85,7 +85,8 @@ window.BB = (() => {
   /* til en lydfil. Mangler en setning, brukes enhetens norske             */
   /* talesyntese. Finnes ingen av delene, vises replikken som tekst        */
   /* øverst, så den voksne kan si den.                                     */
-  const LYD = (window.BB_LYD && window.BB_LYD.filer) || {};
+  /* Lydfilene brukes bare når lyd/indeks.js sier «aktiv». Slik kan en stemme ligge klar uten å være tatt i bruk. */
+  const LYD = (window.BB_LYD && window.BB_LYD.aktiv && window.BB_LYD.filer) || {};
   let lydAv = !Object.keys(LYD).length;       // settes også hvis lydfilene ikke lar seg hente
   const lydMangler = new Set();               // setninger uten lydfil (til testing)
   const setninger = (t) => (t.match(/[^.!?]+[.!?]*/g) || [t]).map((x) => x.trim()).filter(Boolean);

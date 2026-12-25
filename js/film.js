@@ -8,7 +8,7 @@
   const D = window.BBS, A = BB.art;
   const $ = (s, r = document) => r.querySelector(s);
   const main = $('main');
-  const LYD = (window.BB_LYD && window.BB_LYD.filer) || {};
+  const LYD = (window.BB_LYD && window.BB_LYD.aktiv && window.BB_LYD.filer) || {};
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const vent = (ms) => new Promise((r) => setTimeout(r, ms));
 
