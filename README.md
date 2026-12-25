@@ -53,6 +53,20 @@ Lekene, filmene og tallbøkene har fire faste figurer: bamsen **Balder**, kanine
 - Hjemme gjør barnets egne kosedyr samme nytte. Aktivitetskortene sier derfor
   «bamse» og «kosedyr», ikke navnene.
 
+Vennene bor i **Eplehagen**: et lite hus med fire faste steder. Hver venn har ett
+sted, en del av matematikken, og én ting barnet kan hjelpe til med.
+
+| Venn | Sted | Matematikken | Trenger hjelp med |
+|---|---|---|---|
+| Balder | Kjøkkenbordet | Dele likt, hel og halv | Tar gjerne den største biten |
+| Iver | Stien med ti heller | Telle, tallrekka, én om gangen | Teller for fort, og hopper over en |
+| Mille | Hylla der alt har sin plass | Sammenligne, sortere, mønster, plassord | Gjemmer seg: oppi, under eller bak? |
+| Saga | Hagen | Hente så mange, flere og færre, en til | Kommer med hele haugen når dere ba om tre |
+
+Siden `vennene.html` viser stedet, rollene og hvordan den voksne bruker dem.
+Tekstene ligger i `data/vennene.js`. Rollene sier hva vennen liker og hvor den
+trenger hjelp. Ved bordet er alle fire gjester som får.
+
 ## Barnets lek
 
 | Lek | Fra | Hva barnet øver på |
@@ -96,13 +110,14 @@ Ingen avhengigheter og ikke noe byggesteg. `lek.html#halv`, `#enhver`, `#tell`,
 ## Innhold og filer
 
 ```
-index.html, mentor.html, ting.html, bruk.html, hefte.html, utskrift.html
+index.html, mentor.html, ting.html, bruk.html, vennene.html, hefte.html, utskrift.html
 site.css            stilark for sidene til den voksne
 js/site.js          tegner sidene fra innholdet i data/
 js/ark.js           arkene til utskrift, tegnet i millimeter
 data/kurs.js        del 1: mentorkurset
 data/ting.js        del 3: tingene, trinnene, sporene og de seks reglene
 data/aktiviteter.js del 4: aktivitetene
+data/vennene.js     vennene, Eplehagen og reglene for bruk
 
 lek.html, style.css barnets lek
 js/core.js          lyd, stemme, skalering, dra-og-slipp, øktflyt
@@ -115,7 +130,7 @@ film.html, js/film.js   filmspilleren
 data/filmer.js      manusene til filmene
 film/*.mp4          filmene som video
 
-utskrift/*.pdf      ferdige PDF-er: ni ark, instruksjonshefte og mentorkurs
+utskrift/*.pdf      ferdige PDF-er: ti ark, instruksjonshefte og mentorkurs
 tools/lag-pdf.js    lager PDF-ene på nytt fra sidene
 tools/lag-forskning.sh  lager forskning*.html fra rapportene i docs/
 tools/replikker.js  alle replikkene lekene og filmene kan si

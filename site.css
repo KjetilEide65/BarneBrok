@@ -197,6 +197,46 @@ details.post .inn { padding: 2px 18px 18px; display: grid; gap: 16px; border-top
 .fot { border-top: 1px solid var(--strek); padding: 22px 0 40px; color: var(--dempet); font-size: 15px; }
 .fot .wrap { display: flex; gap: 8px 22px; flex-wrap: wrap; justify-content: space-between; }
 
+/* ---------- Vennene og Eplehagen ---------- */
+.fjes { display: inline-block; width: 40px; height: 40px; flex: none; }
+.fjes svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.slag { color: var(--dempet); font-size: 15.5px; }
+.liten { color: var(--dempet); font-size: 16px; }
+.eplehagen { margin: 0; }
+.eplehagen svg { width: 100%; height: auto; display: block; border-radius: 24px; }
+.eplehagen figcaption { color: var(--dempet); font-size: 15.5px; margin-top: 8px; }
+.sted, .venn { scroll-margin-top: 84px; }
+.sted-hode { display: flex; align-items: center; gap: 12px; }
+.sted-hode .fjes { width: 48px; height: 48px; }
+.sted .hjemme { background: #eef7ea; border-radius: 10px; padding: 8px 12px; font-size: 16px; margin-top: auto; }
+.venner { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
+.venner > * { min-width: 0; }
+.venn { display: grid; grid-template-columns: 112px 1fr; gap: 18px; align-items: start; }
+.venn-bilde { border-radius: 18px; padding: 12px; aspect-ratio: 1; }
+.venn-bilde svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.venn .hjelp { background: #fff7df; border-left: 5px solid var(--sol); border-radius: 8px; padding: 10px 14px; font-size: 16px; }
+.venn .spill { color: var(--dempet); }
+.lenker { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 16px; }
+.lenker span { color: var(--dempet); }
+.eplehage-rad { display: grid; gap: 20px; grid-template-columns: 1.45fr 1fr; align-items: center; }
+.eplehage-rad > * { min-width: 0; }
+a.eplehagen { display: block; }
+.roller { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.roller a { display: flex; align-items: center; gap: 12px; padding: 8px 14px 8px 10px; background: var(--kort); border: 1px solid var(--strek); border-radius: var(--r); text-decoration: none; color: var(--blekk); }
+.roller a:hover { background: #fafdff; border-color: #b9d2e4; }
+.roller .fjes { width: 46px; height: 46px; }
+.roller span { display: grid; line-height: 1.25; }
+.roller b { font-family: var(--display); font-weight: 800; font-size: 17.5px; }
+.roller small { color: var(--dempet); font-size: 15px; }
+.regler.to { grid-template-columns: repeat(2, 1fr); }
+.regelliste ul { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
+.vennelapp { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; padding: 3px 12px 3px 4px; background: var(--kort); border: 1px solid var(--strek); border-radius: 999px;
+  font-family: var(--display); font-weight: 800; font-size: 14.5px; color: var(--blekk); text-decoration: none; align-self: center; }
+.vennelapp .fjes { width: 26px; height: 26px; }
+.les-hoyt { margin: 0; background: var(--kort); border: 1px solid var(--strek); border-left: 6px solid var(--sol); border-radius: var(--r); padding: 16px 20px; font-size: 19px; max-width: 70ch; }
+@media (max-width: 800px) { .venner, .regler.to, .eplehage-rad { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .venn { grid-template-columns: 76px 1fr; gap: 12px; } .venn-bilde { padding: 8px; border-radius: 14px; } }
+
 .bare-utskrift { display: none; }
 
 @media (max-width: 800px) {
@@ -219,6 +259,13 @@ details.post .inn { padding: 2px 18px 18px; display: grid; gap: 16px; border-top
   .wrap { max-width: none; padding: 0; }
   .kurs { display: block; }
   .kort, details.post, .regel, .prov { break-inside: avoid; box-shadow: none; }
+  .venner { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .venn { grid-template-columns: 22mm 1fr; gap: 4mm; }
+  .venn-bilde, .sted .hjemme, .venn .hjelp, .vennelapp { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fjes { width: 9mm; height: 9mm; } .vennelapp .fjes { width: 5mm; height: 5mm; }
+  .venn .hjelp, .sted .hjemme, .slag, .liten, .eplehagen figcaption, .vennelapp { font-size: 9.5pt; }
+  .eplehagen { break-inside: avoid; }
+  .eplehagen svg { border-radius: 4mm; }
   details.post > summary .tittel::after, details.post[open] > summary .tittel::after { content: ""; }
   details.post > summary { padding: 9px 12px 6px; gap: 3px; }
   details.post .inn { padding: 8px 12px 10px; gap: 8px; }
