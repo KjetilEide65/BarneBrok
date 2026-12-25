@@ -17,7 +17,7 @@ require(path.join(rot, 'data/filmer.js'));
 const alle = Object.keys(global.BBS.filmer);
 const valgt = process.argv.slice(2).length ? process.argv.slice(2) : alle;
 
-const TYPER = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp3': 'audio/mpeg', '.ttf': 'font/ttf' };
+const TYPER = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp3': 'audio/mpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   const fil = path.join(rot, decodeURIComponent(req.url.split('?')[0].split('#')[0]));
   if (!fil.startsWith(rot) || !fs.existsSync(fil) || fs.statSync(fil).isDirectory()) { res.writeHead(404); res.end(); return; }
@@ -27,8 +27,9 @@ const server = http.createServer((req, res) => {
 
 const REN = `.topp, .fot, .sidehode, .stegprikker, main section, .merker, #filmstart { display: none !important; }
   main { padding: 0 !important; } .wrap { max-width: none !important; padding: 0 !important; } .stack, .stack-l { gap: 0 !important; }
-  body { background: #17324a !important; } .filmramme { border: none !important; border-radius: 0 !important; max-width: none !important; }
-  .filmtekst { color: #fff; text-align: center; margin: 0 auto; padding: 0 40px; height: 100px; min-height: 0; max-width: none; font-size: 29px; display: grid; place-items: center; }`;
+  body { background: #212c60 !important; } .filmramme { border: none !important; max-width: none !important; }
+  .filmtekst { color: #fff; text-align: center; margin: 0 !important; width: 100% !important; box-sizing: border-box; padding: 0 262px; height: 100px; min-height: 0; max-width: none; font-size: 28px; display: grid; place-items: center;
+    background: url(logo/akademiet-realfagsskole-liggende-hvit.svg) no-repeat 32px center / 200px auto; }`;
 
 (async () => {
   await new Promise((ok) => server.listen(0, ok));

@@ -12,6 +12,7 @@ lag() {  # $1 = markdown-fil, $2 = html-fil, $3 = tittel
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$3</title>
 <link rel="stylesheet" href="site.css">
+<link rel="icon" href="logo/akademiet-symbol-oransje.svg" type="image/svg+xml">
 </head>
 <body data-side="forskning">
 <main><div class="wrap">$VALG<article class="artikkel">

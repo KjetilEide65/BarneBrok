@@ -326,7 +326,7 @@ window.BB = (() => {
 
   function confetti() {
     const box = $('#confetti'); box.innerHTML = '';
-    const colors = ['#e3342f', '#ffd60a', '#3ba55d', '#3b82f6', '#f6a5c0', '#ff9f1c'];
+    const colors = ['#f08920', '#fecf05', '#212c60', '#347d76', '#77240e', '#b0aeb7'];   // Akademiets profilfarger
     for (let i = 0; i < 50; i++) {
       const s = el('span');
       s.style.left = Math.random() * 100 + '%';

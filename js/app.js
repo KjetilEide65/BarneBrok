@@ -123,7 +123,7 @@
         </ul>
         <h2>Figurene</h2>
         <p>Øverst i menyen kan barnet velge mellom dyr og mat eller biler. Matematikken er den samme. Figurene gir oppgaven mening, mens tingene som telles og deles er enkle og like, så det er antallet og størrelsen barnet ser.</p>
-        <p class="muted">Stemmen bruker enhetens norske talesyntese. Mangler enheten norsk stemme, vises replikkene som tekst øverst, så du kan si dem selv.</p>`;
+        <p class="muted">Replikkene er lest inn på forhånd. Mangler en lydfil, brukes enhetens norske talesyntese. Finnes det ingen norsk stemme, vises replikkene som tekst øverst, så du kan si dem selv.</p>`;
     }
     $('#infoBody').innerHTML = h;
     $('#subsToggle').checked = BB.subsOn();

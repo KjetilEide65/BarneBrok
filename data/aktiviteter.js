@@ -77,7 +77,7 @@ BBS.aktiviteter = [
     spm: ['«Hvor mange så du?»', '«Hvordan så du det?»'],
     se: ['Svarer barnet med en gang, eller teller det i hodet?', 'Hvilke antall kjennes igjen sikkert?'],
     lettere: 'Bare én og to. La kortet ligge framme.',
-    vanskeligere: 'Kortene med to farger: «Tre røde og to blå. Hvor mange?» Eller legg brikker i samme mønster etter hukommelsen.' },
+    vanskeligere: 'Kortene med to farger: «Tre oransje og to blå. Hvor mange?» Eller legg brikker i samme mønster etter hukommelsen.' },
 
   { id: 'eggekartongen', navn: 'Eggekartongen', spor: 'antall', trinn: ['t3', 't4'], tid: '5 min', ting: ['eggekartong', 'tiramme', 'tellebrikker'],
     maal: 'Mengder opp til ti, sett som fem og noen til.',

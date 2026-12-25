@@ -6,15 +6,20 @@
 (() => {
   'use strict';
   const D = window.BBS;
-  const BLEKK = '#17324a', ROD = '#e0483f', BLA = '#163f78', GRA = '#8aa0b2', LYS = '#eaf5fd', GUL = '#fff4cc';
-  const TALL = 'Nunito, sans-serif', TEKST = 'Nunito, sans-serif';
+  // Akademiets profil: svart tekst, oransje og blå som de to fargene i materiellet, grå klippelinjer.
+  const BLEKK = '#000000', ROD = '#f08920', BLA = '#212c60', GRA = '#b0aeb7', LYS = '#e9eaef', GUL = '#fff3c1', DEMPET = '#55545b';
+  const TALL = 'Roboto, Arial, sans-serif', TEKST = 'Roboto, Arial, sans-serif', TITTEL = "Oswald, 'Arial Narrow', Arial, sans-serif";
+  const AVSENDER = 'Akademiet Realfagsskole';
 
   const svg = (w, h, inn) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm">${inn}</svg>`;
-  const fot = (w, h, t) => `<text x="${w / 2}" y="${h - 5}" text-anchor="middle" font-family="${TEKST}" font-size="2.9" fill="#556b7d">MatteGYM · ${t} · Skriv ut i 100 % størrelse, uten «tilpass til siden»</text>`;
+  const fot = (w, h, t) => `<text x="${w / 2}" y="${h - 5}" text-anchor="middle" font-family="${TEKST}" font-size="2.9" fill="${DEMPET}">MatteGYM · ${AVSENDER} · ${t} · Skriv ut i 100 % størrelse, uten «tilpass til siden»</text>`;
   const kort = (x, y, s, inn) => `<g transform="translate(${x} ${y})"><rect width="${s}" height="${s}" rx="5" fill="#fff" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>${inn}</g>`;
   const tekst = (x, y, linjer, str = 4.2, farge = BLEKK, vekt = 400, anker = 'start') =>
     `<text x="${x}" y="${y}" text-anchor="${anker}" font-family="${TEKST}" font-size="${str}" font-weight="${vekt}" fill="${farge}">${linjer.map((l, i) => `<tspan x="${x}" dy="${i ? str * 1.45 : 0}">${l}</tspan>`).join('')}</text>`;
-  const tittel = (x, y, t, str = 7) => `<text x="${x}" y="${y}" font-family="${TALL}" font-weight="800" font-size="${str}" fill="${BLEKK}">${t}</text>`;
+  const tittel = (x, y, t, str = 7.6) => `<text x="${x}" y="${y}" font-family="${TITTEL}" font-weight="600" letter-spacing=".1" font-size="${str}" fill="${BLEKK}">${t}</text>`;
+  // Logoen i liggende format, i den størrelsen som trengs. Høyden følger av bredden.
+  const logo = (x, y, w, variant = 'liggende-oransje') => `<image href="logo/akademiet-realfagsskole-${variant}.svg" x="${x}" y="${y}" width="${w}" height="${(w * (variant.startsWith('liggende') ? 153.392 / 1000 : 468.2408 / 1000)).toFixed(2)}"/>`;
+  const hode = (w, y) => logo(w - 15 - 50, y - 7.2, 50);      // logoen øverst til høyre, på linje med arkets tittel
 
   // Seks kort per side: to kolonner, tre rader.
   const S = 86, PLASS = [[16, 10], [108, 10], [16, 102], [108, 102], [16, 194], [108, 194]];
@@ -51,17 +56,17 @@
   function tiramme() {
     const C = 36, x0 = 15;
     const rute = (x, y) => `<rect x="${x}" y="${y}" width="${C}" height="${C}" fill="#fff" stroke="${BLEKK}" stroke-width="1.1"/>`;
-    let b = tittel(x0, 22, 'Femramme') + tittel(x0, 104, 'Tiramme');
+    let b = tittel(x0, 22, 'Femramme') + hode(210, 22) + tittel(x0, 104, 'Tiramme');
     for (let i = 0; i < 5; i++) b += rute(x0 + i * C, 30);
     for (let r = 0; r < 2; r++) for (let i = 0; i < 5; i++) b += rute(x0 + i * C, 112 + r * C);
-    b += `<line x1="${x0}" y1="262" x2="${x0 + 100}" y2="262" stroke="${BLEKK}" stroke-width=".6"/><line x1="${x0}" y1="259.500" x2="${x0}" y2="264.500" stroke="${BLEKK}" stroke-width=".6"/><line x1="${x0 + 100}" y1="259.500" x2="${x0 + 100}" y2="264.500" stroke="${BLEKK}" stroke-width=".6"/>` + tekst(x0, 270, ['Kontrollmål: streken skal være 10 cm. Er den kortere, er arket skrevet ut forminsket.'], 3.4, '#556b7d');
+    b += `<line x1="${x0}" y1="262" x2="${x0 + 100}" y2="262" stroke="${BLEKK}" stroke-width=".6"/><line x1="${x0}" y1="259.500" x2="${x0}" y2="264.500" stroke="${BLEKK}" stroke-width=".6"/><line x1="${x0 + 100}" y1="259.500" x2="${x0 + 100}" y2="264.500" stroke="${BLEKK}" stroke-width=".6"/>` + tekst(x0, 270, ['Kontrollmål: streken skal være 10 cm. Er den kortere, er arket skrevet ut forminsket.'], 3.4, DEMPET);
     b += tekst(x0, 206, ['Én brikke i hver rute. Begynn til venstre, og fyll øverste rad først.', 'Spør: «Hvor mange er det?» og «Hvor mange ruter er tomme?»', 'Sju ser ut som en full rad og to til. La barnet oppdage det selv.'], 4.4);
     return [svg(210, 297, b + fot(210, 297, 'Femramme og tiramme'))];
   }
 
   function tallsti() {
     const C = 27, x0 = 13.5, y0 = 26;
-    let b = tittel(x0, 17, 'Tallstien');
+    let b = tittel(x0, 17, 'Tallstien') + hode(297, 17);
     for (let i = 0; i < 10; i++) {
       b += `<rect x="${x0 + i * C}" y="${y0}" width="${C}" height="${C}" fill="${i % 2 ? GUL : LYS}" stroke="${BLEKK}" stroke-width=".9"/>`;
       b += `<text x="${x0 + i * C + C / 2}" y="${y0 + 18.5}" text-anchor="middle" font-family="${TALL}" font-weight="800" font-size="15" fill="${BLEKK}">${i + 1}</text>`;
@@ -90,7 +95,7 @@
   function broksirkler() {
     const R = 42, klipp = `stroke="#fff" stroke-width="1.4"`;
     const skive = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${ROD}"/>`;
-    let b = tittel(16, 20, 'Brøksirkler');
+    let b = tittel(16, 20, 'Brøksirkler') + hode(210, 20);
     b += skive(60, 72) + skive(150, 72) + skive(60, 172);
     b += `<line x1="150" y1="${72 - R}" x2="150" y2="${72 + R}" ${klipp}/>`;
     b += `<line x1="60" y1="${172 - R}" x2="60" y2="${172 + R}" ${klipp}/><line x1="${60 - R}" y1="172" x2="${60 + R}" y2="172" ${klipp}/>`;
@@ -116,8 +121,8 @@
 
   function delematte() {
     const tallerken = (cx, cy, r) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${BLEKK}" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${r * 0.76}" fill="none" stroke="${GRA}" stroke-width=".6"/>`;
-    const s1 = tittel(14, 18, 'Delematte for to') + tallerken(82, 108, 60) + tallerken(215, 108, 60);
-    const s2 = tittel(14, 18, 'Delematte for tre og fire') + tallerken(84, 66, 42) + tallerken(213, 66, 42) + tallerken(84, 156, 42) + tallerken(213, 156, 42)
+    const s1 = tittel(14, 18, 'Delematte for to') + hode(297, 18) + tallerken(82, 108, 60) + tallerken(215, 108, 60);
+    const s2 = tittel(14, 18, 'Delematte for tre og fire') + hode(297, 18) + tallerken(84, 66, 42) + tallerken(213, 66, 42) + tallerken(84, 156, 42) + tallerken(213, 156, 42)
       + tekst(148.5, 108, ['Skal tre dele?', 'Dekk til en tallerken.'], 4.2, BLEKK, 400, 'middle');
     return [svg(297, 210, s1 + fot(297, 210, 'Delematte for to')), svg(297, 210, s2 + fot(297, 210, 'Delematte for tre og fire'))];
   }
@@ -131,7 +136,7 @@
         b += `<rect x="${x}" y="${bunn - (k + 1) * L}" width="${B}" height="${L}" fill="${k % 2 ? BLA : ROD}" stroke="#fff" stroke-width=".5"/>`;
       }
     }
-    b += tittel(x0, 14, 'Tallstaver', 6);
+    b += tittel(x0, 14, 'Tallstaver', 6) + hode(210, 14);
     return [svg(210, 297, b + fot(210, 297, 'Tallstaver 1–10. Lim på kartong og klipp ut hver stav'))];
   }
 
@@ -142,7 +147,7 @@
     if (!A) return [];
     const TING = {
       eple: [A.food('apple'), 'ett eple', 'epler'], gulrot: [A.carrot(), 'en gulrot', 'gulrøtter'],
-      jordbaer: [A.strawberry(), 'ett jordbær', 'jordbær'], bil: [A.car('#163f78'), 'en bil', 'biler'],
+      jordbaer: [A.strawberry(), 'ett jordbær', 'jordbær'], bil: [A.car('#212c60'), 'en bil', 'biler'],
     };
     const ORD = ['', 'en', 'to', 'tre', 'fire', 'fem', 'seks'];
     const stor = (t) => t.charAt(0).toUpperCase() + t.slice(1);
@@ -151,7 +156,7 @@
       const [tegning, en, flere] = TING[hva];
       const bred = hva === 'bil' ? 38 : 30, hoy = hva === 'bil' ? 22 : 30;
       const perRad = n <= 3 ? n : n === 4 ? 2 : 3, rader = Math.ceil(n / perRad);
-      let b = ramme(y) + tekst(105, y + 24, [linje], 5.2, '#556b7d', 600, 'middle');
+      let b = ramme(y) + tekst(105, y + 24, [linje], 5.2, DEMPET, 600, 'middle');
       for (let i = 0; i < n; i++) {
         const r = Math.floor(i / perRad), k = i % perRad, iRad = Math.min(perRad, n - r * perRad);
         const x = 105 + (k - (iRad - 1) / 2) * (bred + 16) - bred / 2;
@@ -162,8 +167,8 @@
       return b + tekst(105, y + 124, [replikk], n >= 5 ? 6.2 : 7, BLEKK, 800, 'middle');
     };
     const tekstside = (y, t, u, fyll) => ramme(y, fyll)
-      + `<text text-anchor="middle" font-family="${TALL}" font-weight="900" font-size="12" fill="${BLEKK}">${t.map((l, i) => `<tspan x="105" y="${y + 62 + i * 15 - (t.length - 1) * 7}">${l}</tspan>`).join('')}</text>`
-      + tekst(105, y + 92, u, 4.6, '#556b7d', 500, 'middle');
+      + `<text text-anchor="middle" font-family="${TITTEL}" font-weight="600" font-size="13.5" fill="${BLEKK}">${t.map((l, i) => `<tspan x="105" y="${y + 62 + i * 15 - (t.length - 1) * 7}">${l}</tspan>`).join('')}</text>`
+      + tekst(105, y + 92, u, 4.6, DEMPET, 500, 'middle');
     const klipp = `<line x1="0" y1="148.5" x2="210" y2="148.5" stroke="${GRA}" stroke-width=".3" stroke-dasharray="1.5 1.5"/>`;
     const tips = ['Les fortellingen. Pek på én om gangen, og si antallet før og etter.', 'Ti minutter, noen ganger i uka. Skriv gjerne dato bak for hver gang.'];
     const bok = (navn, sider) => {
@@ -196,13 +201,13 @@
   }
 
   function observasjon() {
-    let b = tittel(15, 20, 'Dette ser jeg', 8);
-    b += tekst(15, 28, ['Skriv dato når du har sett det to ganger, i to ulike situasjoner. Arket er til deg, ikke til barnet.'], 3.6, '#556b7d');
-    b += tekst(150, 37, ['Første gang'], 3, '#556b7d') + tekst(178, 37, ['Andre gang'], 3, '#556b7d');
+    let b = tittel(15, 20, 'Dette ser jeg', 8) + hode(210, 20);
+    b += tekst(15, 28, ['Skriv dato når du har sett det to ganger, i to ulike situasjoner. Arket er til deg, ikke til barnet.'], 3.6, DEMPET);
+    b += tekst(150, 37, ['Første gang'], 3, DEMPET) + tekst(178, 37, ['Andre gang'], 3, DEMPET);
     let y = 44;
     for (const t of D.trinn) {
-      b += `<rect x="15" y="${y - 6}" width="180" height="9" rx="2" fill="${LYS}"/>`;
-      b += `<text x="18" y="${y}" font-family="${TALL}" font-weight="800" font-size="4.6" fill="${BLEKK}">Trinn ${t.nr} · ${t.navn}</text>`;
+      b += `<rect x="15" y="${y - 6}" width="180" height="9" fill="${LYS}"/><rect x="15" y="${y - 6}" width="1.6" height="9" fill="${ROD}"/>`;
+      b += `<text x="19.500" y="${y + .3}" font-family="${TITTEL}" font-weight="500" letter-spacing=".15" font-size="5" fill="${BLEKK}">Trinn ${t.nr} · ${t.navn}</text>`;
       y += 11;
       for (const s of t.tegn) {
         b += `<text x="18" y="${y}" font-family="${TEKST}" font-size="3.7" fill="${BLEKK}">${s}</text>`;
@@ -211,7 +216,7 @@
       }
       y += 6;
     }
-    b += tekst(15, y + 4, ['Barn er ofte på ulike trinn i ulike spor. Bruk arket til å velge neste aktivitet, aldri til å sammenligne barn.'], 3.6, '#556b7d');
+    b += tekst(15, y + 4, ['Barn er ofte på ulike trinn i ulike spor. Bruk arket til å velge neste aktivitet, aldri til å sammenligne barn.'], 3.6, DEMPET);
     return [svg(210, 297, b + fot(210, 297, 'Observasjonsark'))];
   }
 
