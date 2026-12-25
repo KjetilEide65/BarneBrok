@@ -17,7 +17,7 @@
   const LEKER = { halv: 'Hel og halv', enhver: 'En til hver', tell: 'Gi så mange', storrelse: 'Stor og liten', delelikt: 'Del likt' };
   const NAV = [
     ['index.html', 'Forside', 'forside'], ['mentor.html', '1 Mentorkurs', 'mentor'], ['lek.html', '2 Barnets lek', 'lek'],
-    ['ting.html', '3 Tingene', 'ting'], ['bruk.html', '4 Bruken', 'bruk'], ['utskrift.html', 'Utskrift', 'utskrift'],
+    ['ting.html', '3 Tingene', 'ting'], ['bruk.html', '4 Bruken', 'bruk'], ['film.html', 'Filmer', 'film'], ['utskrift.html', 'Utskrift', 'utskrift'],
   ];
   const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 9C10 5 3 9 3.5 17S10 29 15 27Z" fill="#cf3830"/><path d="M17 9c5-4 12 0 11.500 8S22 29 17 27Z" fill="#cf3830"/><path d="M15 12c-4-2-8 1-7.800 6s4 8 7.800 7Z" fill="#fff3c4"/><path d="M17 12c4-2 8 1 7.800 6s-4 8-7.800 7Z" fill="#fff3c4"/><path d="M16 8c.400-3 1.500-4.500 3-5.500" stroke="#5b3a1e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
@@ -67,7 +67,7 @@
     return `<details class="post" id="${a.id}"${open ? ' open' : ''}>
       <summary><span class="tittel"><h3>${esc(a.navn)}</h3></span>
         <span class="merker">${sporLapp(a.spor)}${a.trinn.map(trinnLapp).join('')}<span class="merkelapp">${esc(a.tid)}</span>${
-          a.lek ? `<span class="merkelapp lek">Lek: ${LEKER[a.lek]}</span>` : ''}</span>
+          a.lek ? `<span class="merkelapp lek">Lek: ${LEKER[a.lek]}</span>` : ''}${D.filmer && D.filmer[a.id] ? '<span class="merkelapp utskrift">Film</span>' : ''}</span>
         <span class="kortfattet">${esc(a.maal)}</span></summary>
       <div class="inn">
         <div class="to-kol">
@@ -84,6 +84,7 @@
           ${blokk('Vanskeligere', `<p>${esc(a.vanskeligere)}</p>`)}
         </div>
         ${a.trygt ? `<div class="trygt"><b>Trygt.</b> ${esc(a.trygt)}</div>` : ''}
+        ${D.filmer && D.filmer[a.id] ? `<p class="ikke-utskrift"><a class="knapp gronn" href="film.html#${a.id}">Se filmen som viser aktiviteten</a></p>` : ''}
         <div class="lenkeliste ikke-utskrift">${ting.map((t) => `<a href="ting.html#${t.id}">${esc(t.navn)}</a>`).join('')}${
           a.lek ? `<a href="lek.html#${a.lek}">Spill «${LEKER[a.lek]}» sammen</a>` : ''}</div>
       </div></details>`;

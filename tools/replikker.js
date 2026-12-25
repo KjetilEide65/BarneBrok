@@ -103,9 +103,18 @@ function alleReplikker() {
   return T;
 }
 
+/* Fortellerstemmen i filmene (data/filmer.js). */
+function filmReplikker() {
+  global.window = global;
+  require('../data/filmer.js');
+  const ut = [];
+  for (const f of Object.values(global.BBS.filmer)) for (const s of f.steg) ut.push(s.si || s.tekst);
+  return ut;
+}
+
 function alleSetninger() {
   const sett = new Set();
-  for (const t of alleReplikker()) for (const s of setninger(t)) sett.add(s);
+  for (const t of [...alleReplikker(), ...filmReplikker()]) for (const s of setninger(t)) sett.add(s);
   return [...sett];
 }
 
