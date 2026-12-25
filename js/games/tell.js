@@ -180,7 +180,7 @@ BB.games.tell = {
         on.forEach((t) => t.classList.add('gone'));
         await wait(Math.max(900, on.length * 300));
         holder.face('happy');
-        await say('Mmm! Takk!');
+        await say('Nam, nam! Takk!');
       }
       sfx.fanfare();
       await wait(1400);
