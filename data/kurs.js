@@ -1,4 +1,4 @@
-/* BarneBrøk – del 1: mentorkurset.
+/* MatteGYM – del 1: mentorkurset.
    Åtte korte moduler som lærer den voksne å være lærer for de minste.
    Hver modul har en kort forklaring, konkrete grep, én ting å prøve i dag
    og to situasjoner å tenke gjennom. */

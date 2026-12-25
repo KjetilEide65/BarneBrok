@@ -18,7 +18,7 @@ const path = require('path');
   // Ett ark per PDF, og alle arkene samlet.
   await page.goto(url('utskrift.html')); await klar();
   const ark = await page.evaluate(() => BBS.ark.map((a) => a.id));
-  await pdf('BarneBrok-alle-ark.pdf');
+  await pdf('MatteGYM-alle-ark.pdf');
   for (const id of ark) {
     await page.goto(url('utskrift.html') + '#' + id);
     await page.reload(); await klar();
@@ -27,7 +27,7 @@ const path = require('path');
 
   // Instruksjonsheftet: del 3 og 4.
   await page.goto(url('hefte.html')); await klar();
-  await pdf('BarneBrok-instruksjonshefte.pdf');
+  await pdf('MatteGYM-instruksjonshefte.pdf');
 
   // Mentorkurset: alle modulene, med svarene åpne.
   await page.goto(url('mentor.html')); await klar();
@@ -35,7 +35,7 @@ const path = require('path');
     document.querySelectorAll('[data-modul]').forEach((m) => { m.hidden = false; });
     document.querySelectorAll('details').forEach((d) => { d.open = true; });
   });
-  await pdf('BarneBrok-mentorkurs.pdf');
+  await pdf('MatteGYM-mentorkurs.pdf');
 
   await browser.close();
   console.log('Laget', ark.length + 3, 'PDF-er i utskrift/');

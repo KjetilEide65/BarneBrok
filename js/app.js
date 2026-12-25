@@ -1,4 +1,4 @@
-/* BarneBrøk – meny, voksenmodus og avslutning av økter. */
+/* MatteGYM – meny, voksenmodus og avslutning av økter. */
 
 (() => {
   'use strict';
@@ -111,7 +111,7 @@
       h += `<h2>Uten skjerm</h2><p>${g.off}</p>`;
     } else {
       h += `<h1>Til den voksne</h1>
-        <p>BarneBrøk er fem korte leker for barn fra to til fire år. De øver på det brøk og regning bygger på: å koble én til én, å vite hvor mange, å sammenligne størrelser, å dele likt, og å se at en hel kan bli to halve.</p>
+        <p>MatteGYM er fem korte leker for barn fra to til fire år. De øver på det brøk og regning bygger på: å koble én til én, å vite hvor mange, å sammenligne størrelser, å dele likt, og å se at en hel kan bli to halve.</p>
         <h2>Slik får barnet mest ut av det</h2>
         <ul>
           <li><strong>Sitt sammen.</strong> Små barn lærer av skjermen når en voksen er med og snakker om det som skjer.</li>

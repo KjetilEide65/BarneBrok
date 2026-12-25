@@ -1,4 +1,4 @@
-/* BarneBrøk – del 3 og 4: tingene.
+/* MatteGYM – del 3 og 4: tingene.
    Hva man kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert,
    og hvordan hver ting brukes best mulig.
    kilde: hjem | utskrift | kjop | produser */
@@ -27,7 +27,7 @@ BBS.trinn = [
 BBS.spor = [
   { id: 'antall',    navn: 'Antall',            kort: 'Telle, vite hvor mange, sammenligne mengder' },
   { id: 'storrelse', navn: 'Størrelse og måling', kort: 'Stor og liten, lang og kort, full og tom' },
-  { id: 'form',      navn: 'Sortering og mønster', kort: 'Like og ulike, rekkefølge, form' },
+  { id: 'form',      navn: 'Form, rom og mønster', kort: 'Like og ulike, former, plass og rekkefølge' },
   { id: 'dele',      navn: 'Dele, del og hel',   kort: 'Dele likt, hel, halv og kvart' },
   { id: 'regne',     navn: 'Legge til og ta bort', kort: 'En til, til sammen, tallvenner' },
 ];
@@ -74,7 +74,7 @@ BBS.ting = [
       'Si «en til hver» og «like mange» mens barnet dekker.',
       'Tell stolene først, og hent så koppene: da må barnet huske et antall.',
     ],
-    akt: ['dekke-bordet', 'hent-to', 'gi-meg-tre', 'en-til-deg'] },
+    akt: ['dekke-bordet', 'hent-to', 'gi-meg-tre', 'en-til-deg', 'mer-og-ingen'] },
 
   { id: 'stort-smatt', navn: 'Ting i tre størrelser', kilde: 'hjem', trinn: ['t1', 't2', 't3'], spor: ['storrelse'],
     hva: 'Tre skjeer, tre skåler, tre kasseroller med lokk, tre par sko. Samme slags ting i ulik størrelse lar barnet se nettopp størrelsen.',
@@ -85,7 +85,20 @@ BBS.ting = [
       'Bruk alle ordene: stor, liten, større, mindre, størst, minst, mellomst.',
       'Kasseroller med lokk retter seg selv: lokket passer bare på én.',
     ],
-    akt: ['stor-og-liten', 'tre-bjorner', 'taarnet'] },
+    akt: ['stor-og-liten', 'tre-bjorner', 'taarnet', 'lokk-paa-boks'] },
+
+  { id: 'bokser', navn: 'Bokser med lokk', kilde: 'hjem', trinn: ['t1', 't2', 't3'], spor: ['storrelse', 'form'],
+    hva: 'Tre bokser i ulik størrelse, hver med sitt lokk. Lokket passer bare på én boks, så barnet ser selv om det ble riktig. Lokk er også de enkleste runde og firkantede formene i huset.',
+    skaff: 'Tre matbokser eller bokser fra kjøkkenskapet, av samme slag og i tydelig ulik størrelse. Velg lokk som er lette å legge eller trykke på. Syltetøyglass med skrulokk passer fra rundt fire år, ved bordet.',
+    bruk: [
+      'Begynn med to bokser, en stor og en liten. Legg til den mellomste når det går lett.',
+      'Boksene bør være like i alt annet enn størrelse. Da er det bare størrelsen som skiller dem.',
+      'Si «passer», «for stort» og «for lite» idet barnet prøver.',
+      'La barnet ta av og sette på mange ganger. Det er øvingen.',
+      'Fra trinn 2: bruk lokkene som forbilder for rund og firkant, og tegn rundt dem på et ark.',
+    ],
+    trygt: 'Bruk plast eller metall uten skarpe kanter til de yngste, ikke glass. Lokk som går gjennom en dorull, er for små for barn under tre år.',
+    akt: ['lokk-paa-boks', 'formjakt', 'tegn-rundt'] },
 
   { id: 'sokker', navn: 'Sokker, votter og sko', kilde: 'hjem', trinn: ['t1', 't2'], spor: ['form', 'antall'],
     hva: 'Par er barnets første møte med «to som hører sammen». Klesvasken er en ferdig sorteringsoppgave.',
@@ -95,7 +108,7 @@ BBS.ting = [
       'Si «to like» og «et par». «En til hver fot.»',
       'La barnet finne ut hvem som eier dem: de store til pappa, de små til barnet.',
     ],
-    akt: ['sortere'] },
+    akt: ['sortere', 'finn-makkeren'] },
 
   { id: 'tellebrikker', navn: 'Tellebrikker: klosser, korker, knapper', kilde: 'hjem', trinn: ['t1', 't2', 't3', 't4'], spor: ['antall', 'regne', 'dele'],
     hva: 'Noe likt som kan telles, flyttes og deles ut. Dette er det viktigste materiellet i hele opplegget.',
@@ -107,7 +120,7 @@ BBS.ting = [
       'To farger er nyttig fra trinn 3: tre røde og to blå er fem.',
     ],
     trygt: 'Barn under tre år skal ikke ha smådeler. Det gjelder også korker og tørket pasta. Tommelfingerregel: det som går gjennom en dorull, er for lite. Bruk store klosser, skjeer og kopper.',
-    akt: ['hent-to', 'gi-meg-tre', 'eggekartongen', 'tall-og-mengde', 'en-til-deg', 'del-til-flere', 'halvparten-av-haugen', 'en-til', 'skjul-og-finn', 'tallvenner', 'butikken'] },
+    akt: ['hent-to', 'gi-meg-tre', 'eggekartongen', 'tall-og-mengde', 'en-til-deg', 'del-til-flere', 'halvparten-av-haugen', 'en-til', 'skjul-og-finn', 'tallvenner', 'butikken', 'mer-og-ingen', 'ti-og-noen', 'gjett-og-tell', 'regnefortellinger', 'tell-videre'] },
 
   { id: 'eggekartong', navn: 'Eggekartong', kilde: 'hjem', trinn: ['t3', 't4'], spor: ['antall', 'regne'],
     hva: 'En kartong til ti egg er en ferdig tiramme: to rader med fem. Den viser ti som fem og fem, og hvor mange som mangler.',
@@ -117,8 +130,9 @@ BBS.ting = [
       'Spør «hvor mange er det plass til?» før dere spør «hvor mange er det?».',
       'Sju ser ut som en full rad og to til. La barnet oppdage det.',
       'Bruk samme kartong til tallvenner: «Seks er fylt. Hvor mange tomme?»',
+      'Fra trinn 4: to kartonger viser tallene over ti. En full kartong og tre til er tretten.',
     ],
-    akt: ['eggekartongen', 'tallvenner'] },
+    akt: ['eggekartongen', 'tallvenner', 'ti-og-noen', 'gjett-og-tell'] },
 
   { id: 'muffinsform', navn: 'Muffinsform og isbitbrett', kilde: 'hjem', trinn: ['t1', 't2'], spor: ['form', 'antall'],
     hva: 'Rom som skal fylles. Én ting i hvert rom er én-til-én-kobling, og hvert sitt slag i hvert rom er sortering.',
@@ -133,15 +147,29 @@ BBS.ting = [
 
   { id: 'mugge', navn: 'Mugge, glass og vann', kilde: 'hjem', trinn: ['t1', 't2', 't3'], spor: ['storrelse'],
     hva: 'Å helle gir barnet full, halvfull og tom i hendene. Det er første møte med mengder som ikke kan telles, og med «halv» som et nivå.',
-    skaff: 'En liten mugge barnet klarer å løfte, to like gjennomsiktige glass, et brett som tar søl, en klut. Ris eller tørre linser kan brukes i stedet for vann.',
+    skaff: 'En liten mugge barnet klarer å løfte, to like gjennomsiktige glass, et brett som tar søl, en klut. Havregryn kan brukes i stedet for vann. Ris bare til barn over tre år.',
     bruk: [
+      'De yngste begynner med å øse med skje fra én skål til en annen. Å helle fra mugge kommer etterpå.',
       'To like glass gjør det mulig å sammenligne: «Like mye? Hvem har mest?»',
       'Sett en strikk rundt glasset på midten. «Hell til strikken. Nå er det halvfullt.»',
       'Fra trinn 3: hell det samme vannet over i et høyt, smalt glass. Snakk om det dere ser, uten å forklare.',
     ],
-    akt: ['full-halv-tom'] },
+    akt: ['ose-og-helle', 'full-halv-tom'] },
 
-  { id: 'papir', navn: 'Papir og saks', kilde: 'hjem', trinn: ['t3', 't4'], spor: ['dele', 'form'],
+  { id: 'trolldeig', navn: 'Trolldeig eller modelleire', kilde: 'hjem', trinn: ['t2', 't3'], spor: ['dele'],
+    hva: 'En klump som kan deles, rulles og trykkes sammen igjen. Deig kan ikke telles, så barnet må sammenligne størrelsen på delene for å se om de er like.',
+    skaff: 'Trolldeig: bland to kopper hvetemel og én kopp salt. Rør inn én kopp vann og en spiseskje matolje, og elt til deigen er jevn og ikke klisser. Den holder seg noen dager i en tett boks i kjøleskapet. Modelleire fra lekebutikken gjør samme nytte.',
+    bruk: [
+      'Bruk én farge. Da er det bare størrelsen som skiller delene.',
+      'Del med hendene først. Smørkniv eller barnekniv kan komme senere.',
+      'Rull delene til kuler eller pølser før dere sammenligner. Like former er lettere å sammenligne.',
+      'Ble delene ulike, flytter dere litt fra den store til den lille, og sammenligner på nytt.',
+      'Trykk delene sammen igjen til slutt: «En hel klump.»',
+    ],
+    trygt: 'Trolldeig inneholder så mye salt at den kan være farlig å spise, også i små mengder. Sitt ved siden av, bruk den ikke sammen med barn som putter ting i munnen, og oppbevar den utenfor rekkevidde for barn og dyr. Har barnet spist av deigen, ring Giftinformasjonen på 22 59 13 00. Deigen inneholder hvete: bruk modelleire hvis et barn har cøliaki eller hveteallergi.',
+    akt: ['del-deigen'] },
+
+  { id: 'papir', navn: 'Papir og saks', kilde: 'hjem', trinn: ['t2', 't3', 't4'], spor: ['dele', 'form'],
     hva: 'Et ark som brettes kant mot kant, blir to like deler. Barnet kan legge delene oppå hverandre og se at de er like store.',
     skaff: 'Vanlige ark, gjerne fargede. Barnesaks fra rundt fire år.',
     bruk: [
@@ -149,10 +177,11 @@ BBS.ting = [
       'Åpne og tell delene. «To like deler. Hver del er en halv.»',
       'Brett en gang til: fire like deler, fire kvarte.',
       'Klipp langs bretten, og legg delene oppå hverandre for å sjekke at de er like.',
+      'Papir er også til form og rom: klipp ut former, tegn rundt ting, og tegn et kart over rommet.',
     ],
-    akt: ['brett-i-to'] },
+    akt: ['brett-i-to', 'formjakt', 'puslespill', 'tegn-rundt', 'skattekart', 'speilbilde'] },
 
-  { id: 'hyssing', navn: 'Hyssing, teip og skjeer å måle med', kilde: 'hjem', trinn: ['t3', 't4'], spor: ['storrelse'],
+  { id: 'hyssing', navn: 'Hyssing, teip og skjeer å måle med', kilde: 'hjem', trinn: ['t3', 't4'], spor: ['storrelse', 'antall'],
     hva: 'Måling begynner med å sammenligne direkte, og fortsetter med å telle hvor mange like enheter som får plass.',
     skaff: 'En hyssingbit, malerteip til gulvet, og ti like skjeer, klosser eller klesklyper som måleenhet.',
     bruk: [
@@ -160,10 +189,11 @@ BBS.ting = [
       'Mål med hyssing det som ikke kan flyttes: «Er døra bredere enn bordet?»',
       'Legg enhetene tett i tett uten mellomrom, og tell dem.',
       'Mål det samme med en større enhet. «Hvorfor ble det færre?»',
+      'Teip en tallinje på gulvet, med like langt mellom stripene. Barnet tar ett hopp for hvert tall.',
     ],
-    akt: ['hvor-mange-skjeer', 'tallstavene'] },
+    akt: ['hvor-mange-skjeer', 'tallstavene', 'hopp-paa-tallinja'] },
 
-  { id: 'klosser', navn: 'Klosser', kilde: 'hjem', trinn: ['t1', 't2', 't3', 't4'], spor: ['storrelse', 'form', 'regne'],
+  { id: 'klosser', navn: 'Klosser', kilde: 'hjem', trinn: ['t1', 't2', 't3', 't4'], spor: ['storrelse', 'form', 'regne', 'antall'],
     hva: 'Tårn, rekker og mønstre. Like klosser som settes sammen i staver, viser at fire er én lengre enn tre.',
     skaff: 'Duplo eller treklosser. Minst tjue like, i to farger.',
     bruk: [
@@ -171,7 +201,20 @@ BBS.ting = [
       'Lag et mønster med to farger og la barnet fortsette.',
       'Bygg to tårn. «Hvilket er høyest? Hvor mange flere?»',
     ],
-    akt: ['monsterrekka', 'en-til', 'taarnet'] },
+    akt: ['monsterrekka', 'en-til', 'taarnet', 'rydde-paa-plass', 'bygg-som-meg', 'trappemonster', 'telle-baklengs', 'regnefortellinger'] },
+
+  { id: 'pappeske', navn: 'Pappeske og en bamse', kilde: 'hjem', trinn: ['t1', 't2', 't3'], spor: ['form'],
+    hva: 'En eske bamsen får plass i, gir plassordene noe å handle om: oppi, oppå, under, bak, foran og ved siden av. Esker er også ryddekasser, og forsiden av en eske frokostblanding blir et puslespill.',
+    skaff: 'En skoeske eller en annen pappeske uten stifter. En bamse eller dukke barnet kjenner. Ta vare på tomme esker fra frokostblanding.',
+    bruk: [
+      'Sitt på samme side som barnet. Da er bak og foran det samme for dere begge.',
+      'Ett nytt ord om gangen. Begynn med oppi, oppå og under.',
+      'La barnet flytte bamsen selv. Det er ikke nok å se på.',
+      'Én eske til hvert slag gjør rydding til sortering. Fest et bilde av innholdet på esken.',
+      'Klipp forsiden av en eske frokostblanding i to biter, senere i fire og seks.',
+    ],
+    trygt: 'Fjern stifter og løs plast fra esken. Barn under tre år får en bamse uten løse øyne eller knapper. Du klipper.',
+    akt: ['oppi-under-bak', 'rydde-paa-plass', 'puslespill'] },
 
   { id: 'fingre', navn: 'Fingrene', kilde: 'hjem', trinn: ['t2', 't3', 't4'], spor: ['antall', 'regne'],
     hva: 'Ti tellebrikker barnet alltid har med seg. Fingermønstre lar barnet se og kjenne tall som deler av fem og ti.',
@@ -181,7 +224,7 @@ BBS.ting = [
       'Vis samme tall på flere måter: fire kan være to og to, eller tre og en.',
       '«Vis meg fem. Skjul to. Hvor mange ser du?»',
     ],
-    akt: ['fingrene-mine'] },
+    akt: ['fingrene-mine', 'telle-baklengs'] },
 
   { id: 'natur', navn: 'Kongler, steiner og pinner', kilde: 'hjem', trinn: ['t1', 't2', 't3', 't4'], spor: ['antall', 'storrelse', 'dele', 'form'],
     hva: 'Alt som gjøres ved kjøkkenbordet, kan gjøres ute. Naturen har tellebrikker, lengder og ting å dele i store mengder.',
@@ -190,9 +233,10 @@ BBS.ting = [
       'Samle, sortere og dele likt. Velg store kongler og pinner til de minste.',
       'Legg pinner fra kortest til lengst.',
       'Lag mønster: kongle, stein, kongle, stein.',
+      'Tell trappetrinn, og steinene og stubbene dere går på: ett tallord for hvert steg.',
     ],
     trygt: 'Pass på småstein og bær med de minste.',
-    akt: ['en-til-deg', 'monsterrekka', 'stor-og-liten'] },
+    akt: ['en-til-deg', 'monsterrekka', 'stor-og-liten', 'telle-i-trappa'] },
 
   /* ----------------------------- Skriv ut ----------------------------- */
   { id: 'tallbok', navn: 'Tallbok med få ting på hver side', kilde: 'utskrift', ark: 'tallbok', trinn: ['t1', 't2', 't3'], spor: ['antall'],
@@ -226,7 +270,7 @@ BBS.ting = [
       'La barnet følge tallet med to fingre i den retningen det skrives.',
       'Null: kortet som ikke får noen brikker. «Null er ingen.»',
     ],
-    akt: ['tall-og-mengde', 'flest-vinner'] },
+    akt: ['tall-og-mengde', 'flest-vinner', 'hopp-paa-tallinja'] },
 
   { id: 'tiramme', navn: 'Femramme og tiramme', kilde: 'utskrift', ark: 'tiramme', trinn: ['t3', 't4'], spor: ['antall', 'regne'],
     hva: 'Fem ruter på rekke, og ti ruter i to rader. Rammene viser tall som «fem og noen til» og «ti uten noen».',
@@ -236,7 +280,7 @@ BBS.ting = [
       'Begynn med femramma. Gå til tiramma når fem sitter.',
       'Spør både «hvor mange?» og «hvor mange tomme?».',
     ],
-    akt: ['eggekartongen', 'tallvenner'] },
+    akt: ['eggekartongen', 'tallvenner', 'ti-og-noen'] },
 
   { id: 'tallsti', navn: 'Tallsti-spill', kilde: 'utskrift', ark: 'tallsti', trinn: ['t3', 't4'], spor: ['antall', 'regne'],
     hva: 'Et brettspill med ti like store ruter på rekke, nummerert fra 1 til 10. Spillet lærer barnet at tall ligger på rekke, og at større tall ligger lenger borte.',

@@ -1,4 +1,4 @@
-/* BarneBrøk – felles motor.
+/* MatteGYM – felles motor.
    Lyd, stemme, scene, dra-og-slipp og øktflyt som alle lekene bruker.
    Ingen avhengigheter. Alt ligger i det globale objektet BB. */
 
@@ -81,8 +81,45 @@ window.BB = (() => {
   };
 
   /* ------------------------------------------------------------------ */
-  /* Stemme: enhetens norske talesyntese. Finnes ingen norsk stemme,      */
-  /* vises replikken som tekst nederst, så den voksne kan si den.         */
+  /* Stemme. Først innleste replikker: lyd/indeks.js kobler hver setning   */
+  /* til en lydfil. Mangler en setning, brukes enhetens norske             */
+  /* talesyntese. Finnes ingen av delene, vises replikken som tekst        */
+  /* øverst, så den voksne kan si den.                                     */
+  /* Lydfilene brukes bare når lyd/indeks.js sier «aktiv». Slik kan en stemme ligge klar uten å være tatt i bruk. */
+  const LYD = (window.BB_LYD && window.BB_LYD.aktiv && window.BB_LYD.filer) || {};
+  let lydAv = !Object.keys(LYD).length;       // settes også hvis lydfilene ikke lar seg hente
+  const lydMangler = new Set();               // setninger uten lydfil (til testing)
+  const setninger = (t) => (t.match(/[^.!?]+[.!?]*/g) || [t]).map((x) => x.trim()).filter(Boolean);
+  const buffere = new Map();
+  function hentLyd(fil) {
+    if (!buffere.has(fil)) {
+      buffere.set(fil, fetch(`lyd/${fil}.mp3`)
+        .then((r) => { if (!r.ok) throw new Error('lyd ' + r.status); return r.arrayBuffer(); })
+        .then((data) => new Promise((ok, feil) => { const c = audio(); if (!c) feil(new Error('ingen lyd')); else c.decodeAudioData(data, ok, feil); })));
+    }
+    return buffere.get(fil);
+  }
+  function forhaandslast(tekster) {
+    if (lydAv) return;
+    for (const t of tekster) for (const x of setninger(t)) if (LYD[x]) hentLyd(LYD[x]).catch(() => { lydAv = true; });
+  }
+  let stoppLyd = null;                        // stopper setningen som spilles nå
+  function spillBuffer(buf) {
+    return new Promise((ferdig) => {
+      const c = audio(); if (!c) { ferdig(); return; }
+      const kilde = c.createBufferSource(); const g = c.createGain();
+      kilde.buffer = buf; g.gain.value = 0.95;
+      kilde.connect(g).connect(c.destination);
+      let vakt = null;
+      const slutt = () => { clearTimeout(vakt); if (stoppLyd === stopp) stoppLyd = null; ferdig(); };
+      const stopp = () => { kilde.onended = null; try { kilde.stop(); } catch (e) { /* ok */ } slutt(); };
+      kilde.onended = slutt; stoppLyd = stopp;
+      kilde.start();
+      // Sikkerhetsnett: går ikke lyden (for eksempel fordi enheten har stoppet lydmotoren), skal leken likevel gå videre.
+      vakt = setTimeout(slutt, buf.duration * 1000 + 1500);
+    });
+  }
+
   let voice = null;
   function pickVoice() {
     if (!('speechSynthesis' in window)) return;
@@ -94,8 +131,8 @@ window.BB = (() => {
     pickVoice();
     speechSynthesis.addEventListener('voiceschanged', pickVoice);
   }
-  const hasVoice = () => !!voice;
-  const subsOn = () => settings.subs === 'on' || (settings.subs === 'auto' && !voice);
+  const hasVoice = () => !lydAv || !!voice;
+  const subsOn = () => settings.subs === 'on' || (settings.subs === 'auto' && !hasVoice());
 
   let sayNo = 0, subTimer = null;
   function showSub(text) {
@@ -108,34 +145,64 @@ window.BB = (() => {
     clearTimeout(subTimer);
     subTimer = setTimeout(() => subEl.classList.remove('show'), ms);
   }
+  function stillStemme() {
+    if (stoppLyd) stoppLyd();
+    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ok */ }
+  }
   /* say() gir et løfte som innfris når replikken er ferdig. Byttes leken
      mens stemmen snakker, innfris løftet aldri, så gammel kode stopper. */
   function say(text) {
+    stillStemme();
     const my = ++sayNo; const run = alive;
     showSub(text);
     return new Promise((resolve) => {
       let done = false;
       const finish = () => {
         if (done) return; done = true;
-        if (my === sayNo) hideSub(voice ? 700 : 1600);
+        if (my === sayNo) hideSub(hasVoice() ? 700 : 1600);
         if (run === alive) resolve();
       };
       const est = Math.max(650, text.length * 78);
-      if (!('speechSynthesis' in window) || !voice) { setTimeout(finish, Math.min(est, 2400)); return; }
-      try {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = voice.lang || 'nb-NO'; u.voice = voice;
-        u.rate = 0.86; u.pitch = 1.1;
-        u.onend = finish; u.onerror = finish;
-        speechSynthesis.speak(u);
-        setTimeout(finish, est + 2500);
-      } catch (e) { setTimeout(finish, 300); }
+      const syntese = () => {
+        if (my !== sayNo) { finish(); return; }
+        showSub(text);
+        if (!('speechSynthesis' in window) || !voice) { setTimeout(finish, Math.min(est, 2400)); return; }
+        try {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = voice.lang || 'nb-NO'; u.voice = voice;
+          u.rate = 0.86; u.pitch = 1.1;
+          u.onend = finish; u.onerror = finish;
+          speechSynthesis.speak(u);
+          setTimeout(finish, est + 2500);
+        } catch (e) { setTimeout(finish, 300); }
+      };
+      const filer = setninger(text).map((x) => LYD[x]);
+      if (lydAv || !filer.every(Boolean)) {
+        if (!lydAv) lydMangler.add(text);
+        syntese();
+        return;
+      }
+      (async () => {
+        try {
+          for (let i = 0; i < filer.length; i++) {
+            const buf = await hentLyd(filer[i]);
+            if (my !== sayNo) break;
+            await spillBuffer(buf);
+            if (my !== sayNo) break;
+            if (i < filer.length - 1) await new Promise((r) => setTimeout(r, 110));
+          }
+          finish();
+        } catch (e) {
+          // Lydfilene lar seg ikke hente (for eksempel når siden åpnes rett fra disk). Bruk talesyntese heretter.
+          lydAv = true;
+          syntese();
+        }
+      })();
     });
   }
   function hush() {
     sayNo++;
-    try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch (e) { /* ok */ }
+    stillStemme();
     clearTimeout(subTimer); subEl.classList.remove('show');
   }
 
@@ -288,6 +355,7 @@ window.BB = (() => {
     stage.dataset.scene = game.scene ? game.scene(settings.theme) : 'table';
     stage.dataset.game = game.id;
     fit();
+    forhaandslast(['en', 'to', 'tre', 'fire', 'fem', 'seks']);
     game.start(settings.theme);
     fit();
   }
@@ -297,7 +365,7 @@ window.BB = (() => {
 
   return {
     $, el, stage, layer, settings, save,
-    audio, sfx, say, hush, hasVoice, subsOn, pickVoice, tall, stor,
+    audio, sfx, say, hush, hasVoice, subsOn, pickVoice, tall, stor, forhaandslast, lydMangler,
     S, fit, place, jump, setEdge, item, size, toStage,
     draggable, isDragging, hit,
     later, wait, setHint, touch, confetti,

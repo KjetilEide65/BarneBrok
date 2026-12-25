@@ -1,4 +1,4 @@
-# BarneBrøk
+# MatteGYM
 
 Et læresystem i matematikk for barn fra to år til skolestart. Det meste av læringen
 skjer med ekte ting, i samtale med en voksen. Skjermen er et lite tillegg.
@@ -10,7 +10,7 @@ Systemet har fire deler:
 | **1 Mentorkurs** | `mentor.html` | Åtte korte moduler som lærer den voksne å være lærer for de minste |
 | **2 Barnets lek** | `lek.html` | Fem korte leker på skjerm, laget for at barn og voksen sitter sammen |
 | **3 Tingene** | `ting.html` | Hva man kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert |
-| **4 Slik bruker du tingene** | `bruk.html` | Seks regler og 29 aktiviteter steg for steg |
+| **4 Slik bruker du tingene** | `bruk.html` | Seks regler og 50 aktiviteter steg for steg |
 
 I tillegg kommer ark til utskrift (`utskrift.html`) og et samlet instruksjonshefte
 (`hefte.html`). Forsiden er `index.html`.
@@ -26,7 +26,7 @@ Forskningen systemet bygger på, ligger i [`docs/`](docs/).
 | 3 Sette sammen | 4–5 år | Mengder til ti. Tallene 1–10. Hel og halv. |
 | 4 Regne | 5–6 år | Legge til og ta bort med ting. Tallvenner. Halv og kvart. Måle. |
 
-Fem spor går gjennom alle trinnene: antall, størrelse og måling, sortering og
+Fem spor går gjennom alle trinnene: antall, størrelse og måling, form, rom og
 mønster, dele og del–hel, og å legge til og ta bort.
 
 ## Slik er det tenkt
@@ -56,8 +56,19 @@ til neste gang. Alt som kan dras, kan også
 trykkes på (trykkhjelpen kan slås av i voksenveiledningen). Barnet kan velge mellom
 dyr og mat eller biler. Matematikken er den samme.
 
-Stemmen bruker nettleserens norske talesyntese. Uten norsk stemme vises replikkene
-som tekst øverst, så den voksne kan si dem.
+Replikkene er lest inn som lydfiler i `lyd/` og er like på alle enheter. Stemmen er
+laget av en åpen talemodell som etterligner et kort referanseopptak av en norsk stemme.
+Stemmen kan byttes, enten med et eget referanseopptak eller med en innspilt
+menneskestemme, uten å endre koden. Se `lyd/README.md`. Mangler en lydfil, brukes
+nettleserens norske talesyntese, og uten norsk stemme vises replikken som tekst øverst.
+
+## Filmene
+
+`film.html` viser korte animerte filmer til den voksne: en voksenhånd og en barnehånd
+gjør aktiviteten steg for steg, mens en fortellerstemme sier hva du gjør og sier. Det
+finnes fire filmer så langt (eplet i to, en til deg og en til meg, gi bamsen så mange,
+de tre bjørnene). De ligger også som MP4 i `film/`. Et nytt manus legges i
+`data/filmer.js`, og filmen lages med `tools/lag-lyd.js` og `tools/lag-film.js`.
 
 ## Kjøre
 
@@ -86,10 +97,19 @@ js/core.js          lyd, stemme, skalering, dra-og-slipp, øktflyt
 js/art.js           tegninger (SVG i koden)
 js/app.js           meny, voksenveiledning, avslutning av økter
 js/games/*.js       én fil per lek
+lyd/                replikkene som lydfiler, med indeks og innspillingsliste
+
+film.html, js/film.js   filmspilleren
+data/filmer.js      manusene til filmene
+film/*.mp4          filmene som video
 
 utskrift/*.pdf      ferdige PDF-er: ni ark, instruksjonshefte og mentorkurs
 tools/lag-pdf.js    lager PDF-ene på nytt fra sidene
 tools/lag-forskning.sh  lager forskning*.html fra rapportene i docs/
+tools/replikker.js  alle replikkene lekene og filmene kan si
+tools/lag-lyd.js    lager lydfilene (krever Chatterbox eller Piper, og ffmpeg)
+tools/sjekk_lyd.py  hører gjennom lydfilene med talegjenkjenning og sier fra om avvik
+tools/lag-film.js   lagrer filmene som MP4 (krever Playwright og ffmpeg)
 fonts/              Nunito (SIL Open Font License)
 docs/               forskningsrapportene
 ```
@@ -111,10 +131,13 @@ forskningsgjennomgangen, men selve opplegget er ikke evaluert.
 
 Kjente svakheter, hentet fra vurderingen i `docs/forskning-laeresystem.md`:
 
-- Aktivitetskortene har bare tekst. Et bilde av oppsettet og en kort film av
-  presentasjonen ville gjort dem lettere å følge.
-- Trinn 1 har få aktiviteter, og rom og form (klosser, puslespill, plassord) mangler.
-- Ingenting går forbi ti: telling til tjue og tretti mangler på trinn 4.
+- De fleste aktivitetskortene har bare tekst. Fire av femti har film så langt, og
+  ingen har bilde av oppsettet.
+- Stemmen er en maskinstemme som etterligner modellutgiverens demoklipp for norsk.
+  Klippene er sjekket av en talegjenkjenner, men ingen har hørt gjennom alle. Før
+  bredere bruk bør referansen byttes til et eget opptak fra en som har sagt ja.
+- Tall forbi ti stopper rundt tjue på trinn 4. En tallsti til 100 med telling videre
+  mangler.
 - «Gi så mange» godkjenner svaret selv etter et par sekunder. Et barn som legger
   sakte, får derfor alltid riktig.
 - Tallformene i tallkortene er ikke sjekket mot skriveopplæringen i første klasse.
@@ -124,10 +147,10 @@ Kjente svakheter, hentet fra vurderingen i `docs/forskning-laeresystem.md`:
 ## Veien videre
 
 - Utprøving med barn og voksne, hjemme og i barnehage.
-- Innspilt, varm stemme i stedet for talesyntese, og mer realistiske tegninger for
+- Innspilt, varm stemme i stedet for maskinstemmen, og mer realistiske tegninger for
   de yngste.
-- Korte filmer som viser presentasjonene i mentorkurset.
+- Film til flere av aktivitetene, og til presentasjonene i mentorkurset.
 - En anbefalt rekkefølge gjennom lekene.
-- Flere aktiviteter på trinn 1, rom og form, og tall forbi ti.
+- En tallsti til 100 med telling videre.
 - Bilder på aktivitetskortene, og kortene oversatt til flere språk.
 - Et materiellsett som kan bestilles, i én utgave for 2–3 år og én for 3–6 år.

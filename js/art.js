@@ -1,4 +1,4 @@
-/* BarneBrøk – tegninger og figurer.
+/* MatteGYM – tegninger og figurer.
    All grafikk er SVG tegnet i koden, så den er lett å bytte ut med tegnet
    grafikk senere. Hver tegning er et objekt { vb, body } som kan brukes
    alene (svg) eller settes inn i et større bilde (nest). */

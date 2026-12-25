@@ -153,7 +153,7 @@ BB.games.halv = {
       await say('Begge fikk en halv. Like mye!');
       A.face('happy'); B.face('happy');
       sfx.fanfare();
-      await say('Mmm! Takk for maten!');
+      await say('Nam, nam! Takk for maten!');
       await wait(900);
       round++;
       if (round >= ROUNDS) BB.finish(); else startRound(false);

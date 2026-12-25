@@ -30,6 +30,6 @@ FOT
 }
 VALG=""
 [ -f docs/forskning-laeresystem.md ] && VALG='<p class="ikke-utskrift rapportvalg"><a href="forskning.html">Rapport 1: spill og programmer</a> · <a href="forskning-laeresystem.html">Rapport 2: læresystemet</a></p>'
-lag docs/forskning.md forskning.html "BarneBrøk forskning: spill og programmer"
-[ -f docs/forskning-laeresystem.md ] && lag docs/forskning-laeresystem.md forskning-laeresystem.html "BarneBrøk forskning: læresystemet"
+lag docs/forskning.md forskning.html "MatteGYM forskning: spill og programmer"
+[ -f docs/forskning-laeresystem.md ] && lag docs/forskning-laeresystem.md forskning-laeresystem.html "MatteGYM forskning: læresystemet"
 echo ferdig

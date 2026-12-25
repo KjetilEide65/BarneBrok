@@ -1,4 +1,4 @@
-/* BarneBrøk – sidene for den voksne.
+/* MatteGYM – sidene for den voksne.
    Leser innholdet fra data/*.js og tegner forside, mentorkurs, tingene,
    bruksveiledningen og det samlede heftet. Hvilken side som tegnes,
    styres av <body data-side="...">. */
@@ -17,7 +17,7 @@
   const LEKER = { halv: 'Hel og halv', enhver: 'En til hver', tell: 'Gi så mange', storrelse: 'Stor og liten', delelikt: 'Del likt' };
   const NAV = [
     ['index.html', 'Forside', 'forside'], ['mentor.html', '1 Mentorkurs', 'mentor'], ['lek.html', '2 Barnets lek', 'lek'],
-    ['ting.html', '3 Tingene', 'ting'], ['bruk.html', '4 Bruken', 'bruk'], ['utskrift.html', 'Utskrift', 'utskrift'],
+    ['ting.html', '3 Tingene', 'ting'], ['bruk.html', '4 Bruken', 'bruk'], ['film.html', 'Filmer', 'film'], ['utskrift.html', 'Utskrift', 'utskrift'],
   ];
   const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 9C10 5 3 9 3.5 17S10 29 15 27Z" fill="#cf3830"/><path d="M17 9c5-4 12 0 11.500 8S22 29 17 27Z" fill="#cf3830"/><path d="M15 12c-4-2-8 1-7.800 6s4 8 7.800 7Z" fill="#fff3c4"/><path d="M17 12c4-2 8 1 7.800 6s-4 8-7.800 7Z" fill="#fff3c4"/><path d="M16 8c.400-3 1.500-4.500 3-5.500" stroke="#5b3a1e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
@@ -25,12 +25,12 @@
   function ramme() {
     const t = document.createElement('header');
     t.className = 'topp';
-    t.innerHTML = `<div class="wrap"><a class="merke" href="index.html">${LOGO}BarneBrøk</a><nav class="meny" aria-label="Deler">${
+    t.innerHTML = `<div class="wrap"><a class="merke" href="index.html">${LOGO}MatteGYM</a><nav class="meny" aria-label="Deler">${
       NAV.map(([href, navn, id]) => `<a href="${href}"${id === side ? ' aria-current="page"' : ''}>${navn}</a>`).join('')}</nav></div>`;
     document.body.prepend(t);
     const f = document.createElement('footer');
     f.className = 'fot';
-    f.innerHTML = `<div class="wrap"><span>BarneBrøk. Tall, mengder og deling fra to år til skolestart.</span><span><a href="hefte.html">Hele heftet på ett sted</a> · <a href="forskning.html">Forskningen bak</a></span></div>`;
+    f.innerHTML = `<div class="wrap"><span>MatteGYM. Tall, mengder og deling fra to år til skolestart.</span><span><a href="hefte.html">Hele heftet på ett sted</a> · <a href="forskning.html">Forskningen bak</a></span></div>`;
     document.body.append(f);
   }
 
@@ -67,7 +67,7 @@
     return `<details class="post" id="${a.id}"${open ? ' open' : ''}>
       <summary><span class="tittel"><h3>${esc(a.navn)}</h3></span>
         <span class="merker">${sporLapp(a.spor)}${a.trinn.map(trinnLapp).join('')}<span class="merkelapp">${esc(a.tid)}</span>${
-          a.lek ? `<span class="merkelapp lek">Lek: ${LEKER[a.lek]}</span>` : ''}</span>
+          a.lek ? `<span class="merkelapp lek">Lek: ${LEKER[a.lek]}</span>` : ''}${D.filmer && D.filmer[a.id] ? '<span class="merkelapp utskrift">Film</span>' : ''}</span>
         <span class="kortfattet">${esc(a.maal)}</span></summary>
       <div class="inn">
         <div class="to-kol">
@@ -84,6 +84,7 @@
           ${blokk('Vanskeligere', `<p>${esc(a.vanskeligere)}</p>`)}
         </div>
         ${a.trygt ? `<div class="trygt"><b>Trygt.</b> ${esc(a.trygt)}</div>` : ''}
+        ${D.filmer && D.filmer[a.id] ? `<p class="ikke-utskrift"><a class="knapp gronn" href="film.html#${a.id}">Se filmen som viser aktiviteten</a></p>` : ''}
         <div class="lenkeliste ikke-utskrift">${ting.map((t) => `<a href="ting.html#${t.id}">${esc(t.navn)}</a>`).join('')}${
           a.lek ? `<a href="lek.html#${a.lek}">Spill «${LEKER[a.lek]}» sammen</a>` : ''}</div>
       </div></details>`;
@@ -264,7 +265,7 @@
     /* ------------------- Heftet: del 3 og 4 samlet, for papir ------------------- */
     hefte() {
       main.innerHTML = `<div class="wrap stack-l">
-        <section class="forside-ark"><span class="del-nr">Instruksjonshefte</span><h1>BarneBrøk: tingene og hvordan du bruker dem</h1>
+        <section class="forside-ark"><span class="del-nr">Instruksjonshefte</span><h1>MatteGYM: tingene og hvordan du bruker dem</h1>
           <p class="ingress">Hva du kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert, og aktiviteter steg for steg for barn fra to år til skolestart.</p>
           <p class="ikke-utskrift"><button class="knapp hoved" id="skriv">Skriv ut heftet</button></p></section>
         <section class="stack ny-side"><h2>Fire trinn</h2><div class="rute fire">${D.trinn.map((t) => `<div class="kort trinnkort stack"><div><span class="tnr">Trinn ${t.nr} · ${esc(t.alder)}</span><h3>${esc(t.navn)}</h3></div><p>${esc(t.kort)}</p>${ul(t.tegn)}<p><b>Videre når:</b> ${esc(t.videre)}</p></div>`).join('')}</div></section>
