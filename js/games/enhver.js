@@ -1,5 +1,6 @@
 /* En til hver
-   Én-til-én-kobling: hver kanin skal ha én gulrot (hver garasje én bil).
+   Én-til-én-kobling: hver venn skal ha én gulrot (hver garasje én bil).
+   Vennene kommer én om gangen: først Balder og Iver, så Mille, så Saga.
    Til slutt telles begge mengdene høyt, og barnet hører «like mange».
    I siste runde er det én for mye, så barnet møter «til overs» og «flere enn». */
 
@@ -14,6 +15,7 @@ BB.games.enhver = {
     const biler = theme === 'biler';
 
     const ROUNDS = [{ n: 2, extra: 0 }, { n: 3, extra: 0 }, { n: 4, extra: 0 }, { n: 3, extra: 1 }];
+    const VENNER = [['bear', 'rabbit'], ['bear', 'rabbit', 'cat'], ['bear', 'rabbit', 'cat', 'dog'], ['dog', 'cat', 'rabbit']];
     const ROOFS = ['#c0392b', '#2f7fd1', '#e0a100', '#2f9e58'];
     const CARS = ['#3b82f6', '#e3342f', '#3ba55d', '#f59e0b', '#8b5cf6'];
 
@@ -58,7 +60,7 @@ BB.games.enhver = {
         const miss = empty();
         miss.forEach((m) => m.glow(true));
         later(() => miss.forEach((m) => m.glow(false)), 1600);
-        say(biler ? 'Den garasjen er full. Hvilken garasje er tom?' : 'Den kaninen har fått en gulrot. Hvem har ikke fått?');
+        say(biler ? 'Den garasjen er full. Hvilken garasje er tom?' : `${h.name} har fått en gulrot. Hvem har ikke fått?`);
         return;
       }
       where.set(t, h);
@@ -72,7 +74,7 @@ BB.games.enhver = {
       holders.forEach((h) => h.remove()); things.forEach((t) => t.remove());
       holders = []; things = []; where.clear();
       const r = ROUNDS[round];
-      for (let i = 0; i < r.n; i++) holders.push(biler ? art.garage(ROOFS[round % ROOFS.length]) : art.friend('rabbit', { pw: 1.0 }));
+      for (let i = 0; i < r.n; i++) holders.push(biler ? art.garage(ROOFS[round % ROOFS.length]) : art.friend(VENNER[round][i], { pw: 1.0 }));
       for (let i = 0; i < r.n + r.extra; i++) {
         const t = item(art.svg(biler ? art.car(CARS[round % CARS.length]) : art.carrot()), 10);
         things.push(t); where.set(t, null);
@@ -88,13 +90,14 @@ BB.games.enhver = {
       phase = 'play';
       const first = round === 0;
       if (biler) say(first ? 'Bilene skal hjem. Kan du kjøre en bil inn i hver garasje?' : `Nå er det ${tall(r.n)} garasjer. En bil i hver!`);
-      else say(first ? 'Kaninene er sultne. Kan du gi en gulrot til hver kanin?' : `Nå er det ${tall(r.n)} kaniner. En gulrot til hver!`);
+      else say(first ? 'Her er Balder og Iver. De er sultne. Kan du gi en gulrot til hver?'
+        : `${round === 1 ? 'Her kommer Mille. ' : round === 2 ? 'Her kommer Saga. ' : ''}Nå er det ${tall(r.n)} venner. En gulrot til hver!`);
     }
 
     async function done() {
       phase = 'done';
       const n = holders.length;
-      await say(biler ? 'Alle garasjene fikk en bil. En i hver garasje!' : 'Alle kaninene fikk en gulrot. En til hver!');
+      await say(biler ? 'Alle garasjene fikk en bil. En i hver garasje!' : 'Alle vennene fikk en gulrot. En til hver!');
       // Tell høyt, én for én, og gi mengden navn etterpå.
       for (let i = 0; i < n; i++) {
         bump(holders[i].el); bump(thingOn(holders[i]));
@@ -102,11 +105,11 @@ BB.games.enhver = {
         await say(tall(i + 1));
         await wait(140);
       }
-      await say(biler ? `${stor(tall(n))} garasjer og ${tall(n)} biler. Like mange!` : `${stor(tall(n))} kaniner og ${tall(n)} gulrøtter. Like mange!`);
+      await say(biler ? `${stor(tall(n))} garasjer og ${tall(n)} biler. Like mange!` : `${stor(tall(n))} venner og ${tall(n)} gulrøtter. Like mange!`);
       const over = things.filter((t) => !where.get(t));
       if (over.length) {
         over.forEach((t) => t.classList.add('pulse'));
-        await say(biler ? 'Oi, det ble en bil til overs! Det var flere biler enn garasjer.' : 'Oi, det ble en gulrot til overs! Det var flere gulrøtter enn kaniner.');
+        await say(biler ? 'Oi, det ble en bil til overs! Det var flere biler enn garasjer.' : 'Oi, det ble en gulrot til overs! Det var flere gulrøtter enn venner.');
       }
       if (biler) { sfx.honk(); }
       else {
@@ -129,7 +132,7 @@ BB.games.enhver = {
       later(() => miss.forEach((m) => m.glow(false)), 1600);
       const t = things.find((x) => !where.get(x));
       if (t) { t.classList.remove('pulse'); void t.offsetWidth; t.classList.add('pulse'); }
-      say(biler ? 'Dra en bil til en tom garasje.' : 'Dra en gulrot til en kanin som ikke har fått.');
+      say(biler ? 'Dra en bil til en tom garasje.' : 'Dra en gulrot til en venn som ikke har fått.');
     });
 
     build();

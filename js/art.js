@@ -206,7 +206,7 @@ BB.art = (() => {
     </g>` });
 
   const VENN = { bear, rabbit, cat, dog };
-  const VENNENAVN = { bear: 'bamsen', rabbit: 'kaninen', cat: 'katten', dog: 'hunden' };
+  const VENNENAVN = { bear: 'Balder', rabbit: 'Iver', cat: 'Mille', dog: 'Saga' };   // bamsen, kaninen, katten og hunden
 
   /* ---------- Knappesymboler ---------- */
   const icon = {
@@ -230,7 +230,7 @@ BB.art = (() => {
     const f = {
       type: 'friend', kind, el: node, plate, x: 0, y: 0, s: 100,
       pw: opt.pw || 1.2, ph: opt.ph || 0.27, perRow: opt.perRow || 5,
-      name: opt.name || VENNENAVN[kind] || 'kaninen',
+      name: opt.name || VENNENAVN[kind] || 'vennen',
       set(x, y, s) {
         f.x = x; f.y = y; f.s = s;
         size(node, s); jump(node, x, y);

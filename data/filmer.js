@@ -45,14 +45,14 @@ BBS.filmer = {
   'en-til-deg': {
     utsnitt: [130, 150, 700, 394],
     ting: [
-      ['bamse', 'bamse', 280, 250], ['kanin', 'kanin', 680, 250],
+      ['saga', 'hund', 280, 250], ['mille', 'katt', 680, 250],
       ['t1', 'tallerken', 280, 420, { s: 1.15 }], ['t2', 'tallerken', 680, 420, { s: 1.15 }],
       ['k1', 'kloss', 430, 450], ['k2', 'kloss', 480, 450], ['k3', 'kloss', 530, 450],
       ['k4', 'kloss', 430, 500], ['k5', 'kloss', 480, 500], ['k6', 'kloss', 530, 500],
     ],
     steg: [
-      { tekst: 'En bamse ved hver tallerken, og seks like klosser.', si: 'Sett en bamse ved hver tallerken, og legg fram seks like klosser. Si: De vil ha like mange.',
-        gjor: [['puls', 'bamse'], ['puls', 'kanin'], ['pause', 600]] },
+      { tekst: 'Saga og Mille ved hver sin tallerken, og seks like klosser.', si: 'Sett et kosedyr ved hver tallerken, og legg fram seks like klosser. Her er det Saga og Mille. Si: De vil ha like mange.',
+        gjor: [['puls', 'saga'], ['puls', 'mille'], ['pause', 600]] },
       { tekst: 'Vis de to første. «En til deg. En til deg.»', si: 'Vis de to første selv. En til deg. En til deg.',
         gjor: [['baer', 'voksen', 'k3', 230, 410], ['baer', 'voksen', 'k6', 630, 410], ['bort', 'voksen']] },
       { tekst: 'La barnet dele ut resten.', si: 'La så barnet dele ut resten. Ikke hjelp.',
@@ -60,28 +60,28 @@ BBS.filmer = {
       { tekst: 'Tell hver tallerken sammen. «En, to, tre. En, to, tre.»', si: 'Tell hver tallerken sammen. Pek på én om gangen. En, to, tre. En, to, tre.',
         gjor: [['pause', 2300], ['pek', 'voksen', 'k3'], ['pek', 'voksen', 'k1'], ['pek', 'voksen', 'k4'], ['pause', 250], ['pek', 'voksen', 'k6'], ['pek', 'voksen', 'k2'], ['pek', 'voksen', 'k5'], ['bort', 'voksen']] },
       { tekst: '«Tre og tre. Like mange.» Spør: «Ble det rettferdig?»', si: 'Si til slutt: Tre og tre. Like mange. Og spør: Ble det rettferdig?',
-        gjor: [['sammen', ['fjes', 'bamse', 'happy'], ['fjes', 'kanin', 'happy']], ['puls', 't1'], ['puls', 't2'], ['pause', 500]] },
+        gjor: [['sammen', ['fjes', 'saga', 'happy'], ['fjes', 'mille', 'happy']], ['puls', 't1'], ['puls', 't2'], ['pause', 500]] },
     ],
   },
 
   'gi-meg-tre': {
     utsnitt: [200, 140, 720, 405],
     ting: [
-      ['bamse', 'bamse', 400, 240], ['t1', 'tallerken', 400, 420, { s: 1.5 }],
+      ['balder', 'bamse', 400, 240], ['t1', 'tallerken', 400, 420, { s: 1.5 }],
       ['bolle', 'bolle', 780, 450],
       ['k1', 'kloss', 745, 425], ['k2', 'kloss', 790, 418], ['k3', 'kloss', 830, 428], ['k4', 'kloss', 765, 392], ['k5', 'kloss', 812, 390],
     ],
     steg: [
-      { tekst: '«Bamsen er sulten. Han vil ha tre.»', si: 'Sett bamsen ved tallerkenen. Si: Bamsen er sulten. Han vil ha tre.',
-        gjor: [['puls', 'bamse'], ['pause', 700]] },
+      { tekst: '«Balder er sulten. Han vil ha tre.»', si: 'Sett et kosedyr ved tallerkenen. Her er det Balder. Si: Balder er sulten. Han vil ha tre.',
+        gjor: [['puls', 'balder'], ['pause', 700]] },
       { tekst: 'La barnet legge på tallerkenen. Ikke hjelp.', si: 'La barnet legge på tallerkenen. Ikke hjelp, og ikke tell for barnet.',
         gjor: [['baer', 'barn', 'k4', 330, 408], ['baer', 'barn', 'k5', 385, 408], ['baer', 'barn', 'k2', 440, 408], ['baer', 'barn', 'k1', 495, 408], ['bort', 'barn']] },
       { tekst: 'For mange? Si det du ser. «Nå har han fire. Han ville ha tre.»', si: 'Ble det for mange, sier du bare det du ser. Nå har han fire. Han ville ha tre. Og så venter du.',
         gjor: [['pause', 4200], ['baer', 'barn', 'k1', 745, 425], ['bort', 'barn']] },
-      { tekst: 'Pek og tell sammen. «En, to, tre. Tre til bamsen.»', si: 'Pek og tell sammen når barnet er ferdig. En, to, tre. Tre til bamsen.',
-        gjor: [['pause', 2500], ['pek', 'voksen', 'k4'], ['pek', 'voksen', 'k5'], ['pek', 'voksen', 'k2'], ['bort', 'voksen'], ['fjes', 'bamse', 'happy']] },
+      { tekst: 'Pek og tell sammen. «En, to, tre. Tre til Balder.»', si: 'Pek og tell sammen når barnet er ferdig. En, to, tre. Tre til Balder.',
+        gjor: [['pause', 2500], ['pek', 'voksen', 'k4'], ['pek', 'voksen', 'k5'], ['pek', 'voksen', 'k2'], ['bort', 'voksen'], ['fjes', 'balder', 'happy']] },
       { tekst: 'Det høyeste antallet barnet treffer to ganger, kan det.', si: 'Det høyeste antallet barnet treffer to ganger, kan det. Neste tall er det dere jobber med.',
-        gjor: [['puls', 'bamse'], ['pause', 600]] },
+        gjor: [['puls', 'balder'], ['pause', 600]] },
     ],
   },
 

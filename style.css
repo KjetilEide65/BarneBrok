@@ -254,6 +254,7 @@ button { font: inherit; color: inherit; }
 }
 .end-card { text-align: center; max-width: 720px; }
 .end-pic { width: min(46vmin, 300px); margin: 0 auto 2vmin; }
+.end-pic.venner { width: min(86vmin, 520px); }
 .end-pic svg { width: 100%; display: block; overflow: visible; }
 .end-pic .mouth { display: none; }
 .end-pic .mouth-happy { display: block; }

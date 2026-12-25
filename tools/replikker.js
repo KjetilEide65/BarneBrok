@@ -18,25 +18,26 @@ function alleReplikker() {
 
   // Hel og halv
   for (const f of ['eplet', 'appelsinen', 'brødskiva', 'pæra']) {
-    T.push(`Hei! Bamsen og kaninen er sultne. Kan du dele ${f}, så begge får like mye?`,
+    T.push(`Hei! Balder og Iver er sultne. Kan du dele ${f}, så begge får like mye?`,
       `To halve blir en hel! Kan du dele ${f}, så begge får like mye?`, `Trykk på ${f} for å dele.`);
   }
   T.push('Snitt! Nå er det to halve. De er like store. Gi en halv til hver.', 'Begge fikk en halv. Like mye!',
     'Nam, nam! Takk for maten!', 'Dra en halv til hver av vennene.');
-  for (const [a, b] of [['bamsen', 'kaninen'], ['kaninen', 'bamsen']]) {
+  for (const [a, b] of [['Balder', 'Iver'], ['Iver', 'Balder']]) {
     T.push(`Å nei, ${b} fikk ingenting! Kan du gi en halv til ${b}?`, `${stor(a)} fikk en halv. Og ${b}?`);
   }
 
   // En til hver
-  T.push('Den garasjen er full. Hvilken garasje er tom?', 'Den kaninen har fått en gulrot. Hvem har ikke fått?',
+  for (const v of ['Balder', 'Iver', 'Mille', 'Saga']) T.push(`${v} har fått en gulrot. Hvem har ikke fått?`);
+  T.push('Den garasjen er full. Hvilken garasje er tom?',
     'En bil i garasjen.', 'En til deg!', 'Bilene skal hjem. Kan du kjøre en bil inn i hver garasje?',
-    'Kaninene er sultne. Kan du gi en gulrot til hver kanin?', 'Alle garasjene fikk en bil. En i hver garasje!',
-    'Alle kaninene fikk en gulrot. En til hver!', 'Oi, det ble en bil til overs! Det var flere biler enn garasjer.',
-    'Oi, det ble en gulrot til overs! Det var flere gulrøtter enn kaniner.', 'Dra en bil til en tom garasje.',
-    'Dra en gulrot til en kanin som ikke har fått.');
+    'Her er Balder og Iver. De er sultne. Kan du gi en gulrot til hver?', 'Her kommer Mille.', 'Her kommer Saga.', 'Alle garasjene fikk en bil. En i hver garasje!',
+    'Alle vennene fikk en gulrot. En til hver!', 'Oi, det ble en bil til overs! Det var flere biler enn garasjer.',
+    'Oi, det ble en gulrot til overs! Det var flere gulrøtter enn venner.', 'Dra en bil til en tom garasje.',
+    'Dra en gulrot til en venn som ikke har fått.');
   for (const n of [2, 3, 4]) {
-    T.push(`Nå er det ${tall(n)} garasjer. En bil i hver!`, `Nå er det ${tall(n)} kaniner. En gulrot til hver!`,
-      `${stor(tall(n))} garasjer og ${tall(n)} biler. Like mange!`, `${stor(tall(n))} kaniner og ${tall(n)} gulrøtter. Like mange!`);
+    T.push(`Nå er det ${tall(n)} garasjer. En bil i hver!`, `Nå er det ${tall(n)} venner. En gulrot til hver!`,
+      `${stor(tall(n))} garasjer og ${tall(n)} biler. Like mange!`, `${stor(tall(n))} venner og ${tall(n)} gulrøtter. Like mange!`);
   }
   for (let n = 1; n <= 6; n++) T.push(tall(n));
 
@@ -44,25 +45,25 @@ function alleReplikker() {
   for (const biler of [false, true]) {
     const noun = (k) => (biler ? (k === 1 ? 'kasse' : 'kasser') : (k === 1 ? 'eple' : 'epler'));
     const num = (k) => tall(k, !biler);
-    const who = biler ? 'Lastebilen' : 'Bamsen';
+    const who = biler ? 'Lastebilen' : 'Balder';
     for (let n = 1; n <= 5; n++) {
       for (const first of [true, false]) {
         T.push(biler ? `${first ? 'Lastebilen skal ha' : 'Nå skal lastebilen ha'} ${num(n)} ${noun(n)}. Kan du gi den ${num(n)}?`
-          : `${first ? 'Bamsen vil ha' : 'Nå vil bamsen ha'} ${num(n)} ${noun(n)}. Kan du gi ham ${num(n)}?`);
+          : `${first ? 'Balder vil ha' : 'Nå vil Balder ha'} ${num(n)} ${noun(n)}. Kan du gi ham ${num(n)}?`);
       }
       for (const helped of [true, false]) {
-        T.push(`${stor(num(n))} ${noun(n)}! ${helped ? 'Nå ble det riktig.' : (biler ? 'Akkurat så mange skulle den ha.' : 'Akkurat så mange ville bamsen ha.')}`);
+        T.push(`${stor(num(n))} ${noun(n)}! ${helped ? 'Nå ble det riktig.' : (biler ? 'Akkurat så mange skulle den ha.' : 'Akkurat så mange ville Balder ha.')}`);
       }
       for (let len = n + 1; len <= 6; len++) {
-        T.push(biler ? `Oi, nå ble det ${tall(len)}. Lastebilen skulle bare ha ${num(n)}.` : `Oi, nå ble det ${tall(len)}. Bamsen ville bare ha ${num(n)}.`);
+        T.push(biler ? `Oi, nå ble det ${tall(len)}. Lastebilen skulle bare ha ${num(n)}.` : `Oi, nå ble det ${tall(len)}. Balder ville bare ha ${num(n)}.`);
       }
-      T.push(`${who} ${biler ? 'skal' : 'vil'} ha ${num(n)} ${noun(n)}. Dra ${biler ? 'en kasse' : 'et eple'} bort til ${biler ? 'lastebilen' : 'bamsen'}.`);
+      T.push(`${who} ${biler ? 'skal' : 'vil'} ha ${num(n)} ${noun(n)}. Dra ${biler ? 'en kasse' : 'et eple'} bort til ${biler ? 'lastebilen' : 'Balder'}.`);
       for (let k = 1; k < n; k++) T.push(`${who} har fått ${num(k)}. ${biler ? 'Den skal' : 'Han vil'} ha ${num(n)}.`);
     }
     for (let m = 2; m <= 4; m++) T.push(`${stor(num(m - 1))} og ${biler ? 'en' : 'ett'} til blir ${tall(m)}. ${stor(tall(m))} ${noun(m)}!`);
   }
-  T.push('Vent! Lastebilen har plass til en til. Kan du gi den en kasse til?', 'Bamsen er fortsatt sulten! Kan du gi ham ett eple til?',
-    'Nam, nam! Takk!', 'Lastebilen vil ha en kasse til.', 'Bamsen vil ha ett eple til.');
+  T.push('Vent! Lastebilen har plass til en til. Kan du gi den en kasse til?', 'Balder er fortsatt sulten! Kan du gi ham ett eple til?',
+    'Nam, nam! Takk!', 'Lastebilen vil ha en kasse til.', 'Balder vil ha ett eple til.');
 
   // Stor og liten
   const SIZE = { 2: ['store', 'lille'], 3: ['store', 'mellomste', 'lille'] };
@@ -84,9 +85,9 @@ function alleReplikker() {
 
   // Del likt
   for (const biler of [false, true]) {
-    const A = biler ? 'den røde lastebilen' : 'bamsen', B = biler ? 'den blå lastebilen' : 'kaninen';
+    const A = biler ? 'den røde lastebilen' : 'Saga', B = biler ? 'den blå lastebilen' : 'Mille';
     const one = biler ? 'en kasse' : 'ett jordbær', many = biler ? 'kasser' : 'jordbær';
-    const num = (k) => tall(k, !biler), who = biler ? 'lastebilene' : 'bamsen og kaninen';
+    const num = (k) => tall(k, !biler), who = biler ? 'lastebilene' : 'Saga og Mille';
     for (const m of [2, 4, 6]) {
       for (let lo = 0; lo < m / 2; lo++) {
         const hi = m - lo;
