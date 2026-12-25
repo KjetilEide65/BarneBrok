@@ -314,5 +314,58 @@ BB.art = (() => {
     return `<svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
   }
 
-  return { svg, nest, food, carrot, strawberry, box, bowl, car, truckArt, garageArt, bear, rabbit, cat, dog, icon, friend, truck, garage, card };
+  /* ---------- Eplehagen: huset, stien med ti heller og hagen ---------- */
+  /* Hver venn står på sitt faste sted: Balder ved kjøkkenbordet, Mille ved hylla,
+     Iver på stien og Saga i hagen. Brukes på sidene for den voksne. */
+  function eplehagen() {
+    const tre = (x, y, s) => {
+      const epler = [[-26, -112], [18, -126], [34, -84], [-40, -74], [2, -92]];
+      return `<rect x="${x - 8 * s}" y="${y - 62 * s}" width="${16 * s}" height="${64 * s}" rx="${4 * s}" fill="#8a5a2b"/>`
+        + `<circle cx="${x - 32 * s}" cy="${y - 82 * s}" r="${36 * s}" fill="#2f9e58"/><circle cx="${x + 34 * s}" cy="${y - 84 * s}" r="${38 * s}" fill="#46b56a"/>`
+        + `<circle cx="${x}" cy="${y - 108 * s}" r="${50 * s}" fill="#3ba55d"/>`
+        + epler.map(([dx, dy]) => `<circle cx="${x + dx * s}" cy="${y + dy * s}" r="${7.5 * s}" fill="#e3342f"/><circle cx="${x + (dx - 2.5) * s}" cy="${y + (dy - 2.5) * s}" r="${2.2 * s}" fill="#ff9a92"/>`).join('');
+    };
+    const eple = (x, y, r = 7) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e3342f"/><circle cx="${x - r * 0.33}" cy="${y - r * 0.33}" r="${r * 0.3}" fill="#ff9a92"/>`;
+    // Ti heller langs en bue fra døra til hagen.
+    const heller = [];
+    for (let i = 0; i < 10; i++) {
+      const t = i / 9, u = 1 - t;
+      heller.push({ x: u * u * 432 + 2 * u * t * 560 + t * t * 668, y: u * u * 346 + 2 * u * t * 340 + t * t * 432, r: 14 + 5 * t });
+    }
+    const h = heller[4];
+    const body = `<defs><linearGradient id="eh-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#eef8ff"/></linearGradient></defs>
+      <rect width="960" height="470" fill="url(#eh-himmel)"/>
+      <circle cx="884" cy="64" r="36" fill="#ffd95a"/>
+      <g fill="#fff" opacity=".85"><ellipse cx="520" cy="70" rx="46" ry="15"/><ellipse cx="552" cy="58" rx="30" ry="14"/><ellipse cx="690" cy="118" rx="34" ry="11"/></g>
+      <path d="M0 326 Q240 300 480 316 T960 306 V470 H0Z" fill="#c4e6ad"/>
+      <path d="M0 392 Q300 364 600 384 T960 376 V470 H0Z" fill="#aad88f"/>
+      ${tre(930, 322, 0.62)}${tre(640, 310, 0.6)}
+      <rect x="302" y="74" width="28" height="56" rx="3" fill="#b5302a"/>
+      <path d="M36 160 L230 58 L424 160 Z" fill="#cf3830" stroke="#cf3830" stroke-width="10" stroke-linejoin="round"/>
+      <rect x="60" y="154" width="340" height="182" rx="8" fill="#fff6e6" stroke="#e6cfa6" stroke-width="3"/>
+      <rect x="76" y="168" width="308" height="152" rx="6" fill="#fdf1dc"/>
+      <rect x="76" y="296" width="308" height="24" fill="#d9a066"/>
+      <rect x="262" y="204" width="86" height="6" rx="2" fill="#b37a3a"/><rect x="262" y="242" width="86" height="6" rx="2" fill="#b37a3a"/>
+      <g fill="#2f7fd1"><rect x="268" y="194" width="10" height="10" rx="2"/><rect x="284" y="190" width="14" height="14" rx="2"/><rect x="304" y="185" width="19" height="19" rx="3"/></g>
+      <g fill="#e3342f"><circle cx="273" cy="235" r="7"/><circle cx="289" cy="235" r="7"/></g>
+      <g fill="#ffc93c"><circle cx="320" cy="235" r="7"/><circle cx="336" cy="235" r="7"/></g>
+      ${nest(cat(), 276, 250, 58, 58)}
+      <rect x="352" y="226" width="28" height="70" rx="3" fill="#a56b2e"/><circle cx="358" cy="264" r="2.6" fill="#ffd23f"/>
+      ${nest(bear(), 134, 178, 74, 74)}
+      <rect x="86" y="262" width="170" height="10" rx="4" fill="#b37a3a"/><rect x="98" y="272" width="8" height="26" fill="#a56b2e"/><rect x="236" y="272" width="8" height="26" fill="#a56b2e"/>
+      <ellipse cx="111" cy="260" rx="21" ry="5.5" fill="#fff" stroke="#e3d5bd" stroke-width="1.5"/><ellipse cx="231" cy="260" rx="21" ry="5.5" fill="#fff" stroke="#e3d5bd" stroke-width="1.5"/>
+      ${nest(food('apple', 'left'), 95, 231, 32, 32)}${nest(food('apple', 'right'), 215, 231, 32, 32)}
+      ${heller.map((p) => `<ellipse cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" rx="${p.r.toFixed(1)}" ry="${(p.r * 0.46).toFixed(1)}" fill="#efe9dc" stroke="#cfc6b3" stroke-width="2"/>`).join('')}
+      <ellipse cx="${h.x.toFixed(1)}" cy="${(h.y - 1).toFixed(1)}" rx="11" ry="3.5" fill="#000" opacity=".14"/>
+      ${nest(rabbit(), h.x - 31, h.y - 76, 62, 62)}
+      ${tre(800, 330, 1)}
+      ${eple(716, 420)}${eple(900, 398, 6)}${eple(752, 372, 6)}
+      <path d="M826 386 h52 l-7 30 h-38 z" fill="#c98a3c" stroke="#a56b2e" stroke-width="3" stroke-linejoin="round"/>
+      ${eple(840, 384)}${eple(853, 379)}${eple(866, 384)}
+      <path d="M826 386 h52" stroke="#a56b2e" stroke-width="4" stroke-linecap="round"/>
+      ${nest(dog(), 742, 338, 78, 78)}`;
+    return { vb: '0 0 960 470', body };
+  }
+
+  return { svg, nest, food, carrot, strawberry, box, bowl, car, truckArt, garageArt, bear, rabbit, cat, dog, eplehagen, icon, friend, truck, garage, card };
 })();

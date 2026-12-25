@@ -146,6 +146,7 @@ BBS.kurs = [
       { h: 'Ett brett, én aktivitet', p: 'Legg alt som hører til en aktivitet på et brett eller i en kurv: tallerkenene, bærene og ingenting annet. Barnet ser hva oppgaven er, kan bære den til bordet selv, og kan rydde den tilbake.' },
       { h: 'Ekte ting foran bilder', p: 'Et ekte eple slår et tegnet eple, og en tegning slår et tall. Bruk arkene til utskrift når dere trenger noe huset ikke har, som prikkekort og tallsti. Bruk ekte ting til alt som kan holdes.' },
       { h: 'Enkle, like ting å telle', p: 'Det dere teller, bør være likt og kjedelig: ti like knapper, ikke ti forskjellige dyr. Da ser barnet antallet og ikke figurene. Bamser og dukker gjør nytte som de som skal få noe, ikke som det som telles.' },
+      { h: 'Vennene i Eplehagen', p: 'Balder, Iver, Mille og Saga er faste venner i lekene, filmene og tallbøkene. De er de som får det barnet teller og deler, og hver av dem har én ting barnet kan hjelpe til med: Iver teller for fort, og Saga henter for mange. Barnets egne kosedyr gjør samme nytte. Siden «Vennene» viser hvordan du bruker dem.' },
       { h: 'Rydding hører med', p: 'Å legge fem skjeer tilbake i skuffen, sortere bestikk og stable bokser etter størrelse er matematikk. La det ta tid.' },
       { h: 'Trygt', ul: [
         'Barn under tre år skal ikke ha smådeler. Det gjelder også korker, tørket pasta, knapper, bønner, perler og mynter. Tommelfingerregel: det som går gjennom en dorull, er for lite. Bruk store klosser, skjeer, kopper og sokker.',

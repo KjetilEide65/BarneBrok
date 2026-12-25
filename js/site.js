@@ -17,7 +17,7 @@
   const LEKER = { halv: 'Hel og halv', enhver: 'En til hver', tell: 'Gi så mange', storrelse: 'Stor og liten', delelikt: 'Del likt' };
   const NAV = [
     ['index.html', 'Forside', 'forside'], ['mentor.html', '1 Mentorkurs', 'mentor'], ['lek.html', '2 Barnets lek', 'lek'],
-    ['ting.html', '3 Tingene', 'ting'], ['bruk.html', '4 Bruken', 'bruk'], ['film.html', 'Filmer', 'film'], ['utskrift.html', 'Utskrift', 'utskrift'],
+    ['ting.html', '3 Tingene', 'ting'], ['bruk.html', '4 Bruken', 'bruk'], ['vennene.html', 'Vennene', 'vennene'], ['film.html', 'Filmer', 'film'], ['utskrift.html', 'Utskrift', 'utskrift'],
   ];
   const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 9C10 5 3 9 3.5 17S10 29 15 27Z" fill="#cf3830"/><path d="M17 9c5-4 12 0 11.500 8S22 29 17 27Z" fill="#cf3830"/><path d="M15 12c-4-2-8 1-7.800 6s4 8 7.800 7Z" fill="#fff3c4"/><path d="M17 12c4-2 8 1 7.800 6s-4 8-7.800 7Z" fill="#fff3c4"/><path d="M16 8c.400-3 1.500-4.500 3-5.500" stroke="#5b3a1e" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 
@@ -40,6 +40,35 @@
   const ul = (a) => `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
   const ol = (a) => `<ol>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>`;
   const blokk = (tittel, inn) => `<div class="blokk"><h4>${tittel}</h4>${inn}</div>`;
+
+  /* ---------- Vennene og Eplehagen ---------- */
+  const fjes = (v) => (art && art[v.tegning] ? `<span class="fjes figur" aria-hidden="true">${art.svg(art[v.tegning]())}</span>` : '');
+  // Merkelapp på et spor: hvilken venn som hører til der.
+  const venneLapp = (sporId, lenke = true) => {
+    const vs = D.vennespor && D.vennespor[sporId]; if (!vs) return '';
+    const v = by(D.vennene, vs[0]);
+    return lenke ? `<a class="vennelapp" href="vennene.html#${v.id}">${fjes(v)}${esc(vs[1])}</a>` : `<span class="vennelapp">${fjes(v)}${esc(vs[1])}</span>`;
+  };
+  const stedKort = (st) => {
+    const v = by(D.vennene, st.venn);
+    return `<div class="kort sted stack" id="${st.id}"><div class="sted-hode">${fjes(v)}<div><h3>${esc(st.navn)}</h3><span class="slag">${esc(v.navn)} ${esc(v.gjor)}</span></div></div>
+      <p>${esc(st.tekst)}</p><p class="hjemme"><b>Hjemme hos dere:</b> ${esc(st.hjemme)}</p></div>`;
+  };
+  const venneKort = (v, lenker = true) => {
+    const akt = v.akt.map((id) => by(D.aktiviteter, id)).filter(Boolean);
+    return `<article class="kort venn" id="${v.id}">
+      <div class="venn-bilde figur" style="background:${v.farge}" aria-hidden="true">${art ? art.svg(art[v.tegning]()) : ''}</div>
+      <div class="stack">
+        <div><h3>${esc(v.navn)}</h3><span class="slag">${esc(v.slag)} · ${esc(v.gjor)}</span></div>
+        <p>${esc(v.hvem)}</p>
+        <div class="merker">${v.matte.map((m) => `<span class="merkelapp">${esc(m)}</span>`).join('')}</div>
+        <div class="hjelp"><b>Her trenger ${esc(v.navn)} hjelp.</b> ${esc(v.hjelp)}<br><span class="spill">${esc(v.spill)}</span></div>
+        ${lenker ? `<div class="lenker"><span>Med ekte ting:</span> ${akt.map((a) => `<a href="bruk.html#${a.id}">${esc(a.navn)}</a>`).join('')}</div>
+        <div class="lenker"><span>På skjerm:</span> ${v.leker.map((l) => `<a href="lek.html">${esc(LEKER[l])}</a>`).join('')}</div>`
+        : `<p class="liten"><b>Aktiviteter:</b> ${akt.map((a) => esc(a.navn)).join(', ')}</p>`}
+      </div></article>`;
+  };
+  const venneRegler = () => `<div class="regler to">${D.venneregler.map((r) => `<div class="regel"><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div>`).join('')}</div>`;
 
   /* ---------- En ting ---------- */
   function tingPost(t, open) {
@@ -134,6 +163,15 @@
           </div>
           <div class="hero-bilde figur">${bilde}</div>
         </section>
+
+        ${D.vennene ? `<section class="stack">
+          <div class="gruppe-tittel"><h2>Vennene i Eplehagen</h2><small>De som får det barnet teller og deler</small></div>
+          <div class="eplehage-rad">
+            ${art ? `<a class="eplehagen figur" href="vennene.html" aria-label="Eplehagen: et lite hus med kjøkkenbord og hylle, en sti med ti heller, og en hage med epletrær.">${art.svg(art.eplehagen())}</a>` : ''}
+            <ul class="roller">${D.vennene.map((v) => `<li><a href="vennene.html#${v.id}">${fjes(v)}<span><b>${esc(v.navn)} ${esc(v.gjor)}</b><small>${esc(v.hvor)}</small></span></a></li>`).join('')}</ul>
+          </div>
+          <p>Fire faste venner i lekene, filmene og tallbøkene. Hver av dem har sitt sted i Eplehagen, og én ting barnet kan hjelpe til med. <a href="vennene.html">Møt vennene</a></p>
+        </section>` : ''}
 
         <section class="stack">
           <h2>Fire deler</h2>
@@ -256,7 +294,7 @@
         $('#liste').innerHTML = D.spor.filter((s) => !v.spor || s.id === v.spor).map((s) => {
           const akt = D.aktiviteter.filter((a) => a.spor === s.id && (!v.trinn || a.trinn.includes(v.trinn)));
           n += akt.length;
-          return akt.length ? `<section class="stack"><div class="gruppe-tittel"><h2>${esc(s.navn)}</h2><small>${esc(s.kort)}</small></div>${akt.map((a) => aktPost(a)).join('')}</section>` : '';
+          return akt.length ? `<section class="stack"><div class="gruppe-tittel"><h2>${esc(s.navn)}</h2><small>${esc(s.kort)}</small>${venneLapp(s.id)}</div>${akt.map((a) => aktPost(a)).join('')}</section>` : '';
         }).join('');
         $('#antall').textContent = `${n} aktiviteter`;
         aapneFraAdresse();
@@ -272,10 +310,43 @@
           <p class="ikke-utskrift"><button class="knapp hoved" id="skriv">Skriv ut heftet</button></p></section>
         <section class="stack ny-side"><h2>Fire trinn</h2><div class="rute fire">${D.trinn.map((t) => `<div class="kort trinnkort stack"><div><span class="tnr">Trinn ${t.nr} · ${esc(t.alder)}</span><h3>${esc(t.navn)}</h3></div><p>${esc(t.kort)}</p>${ul(t.tegn)}<p><b>Videre når:</b> ${esc(t.videre)}</p></div>`).join('')}</div></section>
         <section class="stack"><h2>Seks regler for bruk av tingene</h2><div class="regler">${D.regler.map((r) => `<div class="regel"><h3>${esc(r.h)}</h3><p>${esc(r.p)}</p></div>`).join('')}</div></section>
+        ${D.vennene ? `<section class="stack ny-side"><h2>Vennene i Eplehagen</h2>
+          <p>Fire faste venner i lekene, filmene og tallbøkene. De gir tellingen og delingen en grunn: noen skal ha, og noen trenger hjelp. Hver venn har sitt sted i Eplehagen, og det samme stedet finnes hjemme hos dere.</p>
+          ${art ? `<figure class="eplehagen figur">${art.svg(art.eplehagen())}<figcaption>Balder ved kjøkkenbordet, Mille ved hylla, Iver på stien med ti heller og Saga i hagen.</figcaption></figure>` : ''}
+          <div class="venner">${D.eplehagen.map(stedKort).join('')}</div></section>
+        <section class="stack ny-side"><h2>De fire vennene</h2><div class="venner">${D.vennene.map((v) => venneKort(v, false)).join('')}</div>
+          <div class="kort stack regelliste"><h3>Fire regler for vennene</h3><ul>${D.venneregler.map((r) => `<li><b>${esc(r.h)}.</b> ${esc(r.p)}</li>`).join('')}</ul></div></section>` : ''}
         ${D.kilder.map((k) => `<section class="stack ny-side"><div class="gruppe-tittel"><h2>Tingene: ${esc(k.navn.toLowerCase())}</h2><small>${esc(k.kort)}</small></div>${k.merk ? `<div class="spec">${esc(k.merk)}</div>` : ''}${D.ting.filter((t) => t.kilde === k.id).map((t) => tingPost(t, true)).join('')}</section>`).join('')}
-        ${D.spor.map((s) => `<section class="stack ny-side"><div class="gruppe-tittel"><h2>Aktiviteter: ${esc(s.navn.toLowerCase())}</h2><small>${esc(s.kort)}</small></div>${D.aktiviteter.filter((a) => a.spor === s.id).map((a) => aktPost(a, true)).join('')}</section>`).join('')}
+        ${D.spor.map((s) => `<section class="stack ny-side"><div class="gruppe-tittel"><h2>Aktiviteter: ${esc(s.navn.toLowerCase())}</h2><small>${esc(s.kort)}</small>${venneLapp(s.id, false)}</div>${D.aktiviteter.filter((a) => a.spor === s.id).map((a) => aktPost(a, true)).join('')}</section>`).join('')}
       </div>`;
       const b = $('#skriv'); if (b) b.addEventListener('click', () => { try { window.print(); } catch (e) { /* ok */ } });
+    },
+
+    /* ------------------------------ Vennene ------------------------------ */
+    vennene() {
+      main.innerHTML = `<div class="wrap stack-l">
+        <div class="sidehode"><span class="del-nr">Vennene</span><h1>Vennene i Eplehagen</h1>
+          <p class="ingress">Fire venner i et lite hus med eplehage. De gir tellingen og delingen en grunn: noen skal ha, og noen trenger hjelp. Hjelperen er barnet.</p></div>
+        ${art ? `<figure class="eplehagen figur">${art.svg(art.eplehagen())}
+          <figcaption>Balder ved kjøkkenbordet, Mille ved hylla, Iver på stien med ti heller og Saga i hagen.</figcaption></figure>` : ''}
+        <section class="stack"><div class="gruppe-tittel"><h2>Fire faste steder</h2><small>Hvert sted finnes hjemme hos dere også</small></div>
+          <div class="venner">${D.eplehagen.map(stedKort).join('')}</div></section>
+        <section class="stack"><div class="gruppe-tittel"><h2>De fire vennene</h2><small>Hva de liker, og hva de trenger hjelp til</small></div>
+          <div class="venner">${D.vennene.map((v) => venneKort(v)).join('')}</div></section>
+        <section class="stack"><h2>Slik presenterer du vennene</h2>
+          <blockquote class="les-hoyt">«${esc(D.venneintro)}»</blockquote>
+          <p class="liten">Si det med dine egne ord, og vis fram én venn om gangen. Barnets egne kosedyr kan spille rollene. Da heter de det barnet vil.</p></section>
+        <section class="stack"><h2>Fire regler for vennene</h2>${venneRegler()}</section>
+        <section class="stack"><h2>Ut av skjermen</h2>
+          <div class="rute">
+            <div class="kort stack"><h3>Bordfigurer</h3><p>Skriv ut de fire vennene, klipp og brett. Da kan de sitte ved kjøkkenbordet deres.</p><p><a href="utskrift.html#vennene">Arket «Vennene»</a></p></div>
+            <div class="kort stack"><h3>Tallbøkene</h3><p>«Balder og Iver pakker sekken» og «Mille har fest» har få, like ting på hver side.</p><p><a href="utskrift.html#tallbok">Arket «Tallbok»</a></p></div>
+            <div class="kort stack"><h3>Lekene og filmene</h3><p>Vennene er de som får i lekene på skjerm, og i filmene som viser aktivitetene.</p><p><a href="lek.html">Barnets lek</a> · <a href="film.html">Filmer</a></p></div>
+          </div></section>
+      </div>`;
+      // Lenker hit peker på en venn eller et sted. Siden tegnes etter at adressen er lest, så vi blar dit selv.
+      const til = document.getElementById(decodeURIComponent((location.hash || '').slice(1)));
+      if (til) til.scrollIntoView({ block: 'start' });
     },
 
     utskrift() { /* tegnes av js/ark.js */ },
