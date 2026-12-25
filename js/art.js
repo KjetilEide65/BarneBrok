@@ -314,6 +314,18 @@ BB.art = (() => {
     return `<svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
   }
 
+  /* ---------- Et epletre, til forsiden ---------- */
+  function epletre() {
+    const krone = [[150, 122, 92, '#2f9e58'], [84, 150, 62, '#2f9e58'], [220, 152, 64, '#3ba55d'], [112, 92, 62, '#3ba55d'], [194, 88, 64, '#46b56a'], [150, 136, 74, '#46b56a'], [150, 70, 50, '#58c27a']];
+    const epler = [[92, 118], [138, 76], [196, 104], [236, 150], [156, 150], [70, 166], [114, 176], [206, 182], [182, 52]];
+    const body = `<path d="M134 318 C 140 276, 140 240, 132 196 L150 208 L170 194 C 162 240, 162 276, 170 318 Z" fill="#8a5a2b"/>
+      <path d="M144 318 C 148 280, 148 246, 144 214" stroke="#a9743a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+      ${krone.map(([x, y, r, f]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`).join('')}
+      <g fill="#6fd08d" opacity=".55"><circle cx="118" cy="62" r="16"/><circle cx="196" cy="66" r="13"/><circle cx="70" cy="128" r="12"/></g>
+      ${epler.map(([x, y]) => `<path d="M${x} ${y - 11} q2 -6 6 -7" stroke="#6b4320" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="12" fill="#e3342f"/><circle cx="${x - 4}" cy="${y - 4}" r="3.6" fill="#ff9a92"/>`).join('')}`;
+    return { vb: '0 0 300 320', body };
+  }
+
   /* ---------- Eplehagen: huset, stien med ti heller og hagen ---------- */
   /* Hver venn står på sitt faste sted: Balder ved kjøkkenbordet, Mille ved hylla,
      Iver på stien og Saga i hagen. Brukes på sidene for den voksne. */
@@ -367,5 +379,5 @@ BB.art = (() => {
     return { vb: '0 0 960 470', body };
   }
 
-  return { svg, nest, food, carrot, strawberry, box, bowl, car, truckArt, garageArt, bear, rabbit, cat, dog, eplehagen, icon, friend, truck, garage, card };
+  return { svg, nest, food, carrot, strawberry, box, bowl, car, truckArt, garageArt, bear, rabbit, cat, dog, eplehagen, epletre, icon, friend, truck, garage, card };
 })();
