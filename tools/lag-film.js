@@ -17,7 +17,7 @@ require(path.join(rot, 'data/filmer.js'));
 const alle = Object.keys(global.BBS.filmer);
 const valgt = process.argv.slice(2).length ? process.argv.slice(2) : alle;
 
-const TYPER = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp3': 'audio/mpeg', '.ttf': 'font/ttf' };
+const TYPER = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mp3': 'audio/mpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
   const fil = path.join(rot, decodeURIComponent(req.url.split('?')[0].split('#')[0]));
   if (!fil.startsWith(rot) || !fs.existsSync(fil) || fs.statSync(fil).isDirectory()) { res.writeHead(404); res.end(); return; }

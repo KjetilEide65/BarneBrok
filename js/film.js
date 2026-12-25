@@ -77,6 +77,8 @@
     tallerken: () => '<ellipse rx="104" ry="29" fill="#ffffff"/><ellipse rx="78" ry="19" fill="none" stroke="#d9e2ec" stroke-width="3"/>',
     bamse: () => `<g class="figur" data-face="neutral">${A.nest(A.bear(), -75, -75, 150, 150)}</g>`,
     kanin: () => `<g class="figur" data-face="neutral">${A.nest(A.rabbit(), -75, -75, 150, 150)}</g>`,
+    katt: () => `<g class="figur" data-face="neutral">${A.nest(A.cat(), -75, -75, 150, 150)}</g>`,
+    hund: () => `<g class="figur" data-face="neutral">${A.nest(A.dog(), -75, -75, 150, 150)}</g>`,
     kloss: () => '<rect x="-21" y="-21" width="42" height="42" rx="8" fill="#163f78"/><rect x="-21" y="-21" width="42" height="13" rx="7" fill="#2f66ab"/>',
     skaal: () => A.nest(A.bowl(), -62, -50, 124, 100),
     bolle: () => '<path d="M-100 -14 C -96 52, -56 74, 0 74 C 56 74, 96 52, 100 -14 Z" fill="#e4eaf1"/><ellipse cy="-14" rx="100" ry="22" fill="#f6f9fc" stroke="#c9d4e0" stroke-width="3"/>',

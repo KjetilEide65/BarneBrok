@@ -122,10 +122,10 @@ BB.art = (() => {
   /* ---------- Vennene ---------- */
   const bear = () => ({ vb: '0 0 120 120', body:
     `<g class="head">
-      <circle cx="28" cy="34" r="17" fill="#a5682a"/><circle cx="28" cy="34" r="9" fill="#e0b47a"/>
-      <circle cx="92" cy="34" r="17" fill="#a5682a"/><circle cx="92" cy="34" r="9" fill="#e0b47a"/>
-      <circle cx="60" cy="66" r="42" fill="#a5682a"/>
-      <ellipse cx="60" cy="80" rx="20" ry="14" fill="#e0b47a"/>
+      <circle cx="28" cy="34" r="17" fill="#d79a4c"/><circle cx="28" cy="34" r="9" fill="#f7e1b8"/>
+      <circle cx="92" cy="34" r="17" fill="#d79a4c"/><circle cx="92" cy="34" r="9" fill="#f7e1b8"/>
+      <circle cx="60" cy="66" r="42" fill="#d79a4c"/>
+      <ellipse cx="60" cy="80" rx="20" ry="14" fill="#f7e1b8"/>
       <ellipse cx="60" cy="73" rx="7" ry="5" fill="#3b2416"/>
       <circle class="eye" cx="45" cy="58" r="4.5" fill="#222"/><circle class="eye" cx="75" cy="58" r="4.5" fill="#222"/>
       <circle cx="46.5" cy="56.5" r="1.4" fill="#fff"/><circle cx="76.5" cy="56.5" r="1.4" fill="#fff"/>
@@ -157,6 +157,57 @@ BB.art = (() => {
       <circle cx="34" cy="78" r="6" fill="#f7b7c4" opacity=".7"/><circle cx="86" cy="78" r="6" fill="#f7b7c4" opacity=".7"/>
     </g>` });
 
+  // Katten: gråstripet, med grønne øyne.
+  const cat = () => ({ vb: '0 0 120 120', body:
+    `<g class="head">
+      <path d="M24 50 L29 15 L57 35 Z" fill="#7f8b9a" stroke="#7f8b9a" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M31.500 41 L34 24 L47 34 Z" fill="#f7b7c4"/>
+      <path d="M96 50 L91 15 L63 35 Z" fill="#7f8b9a" stroke="#7f8b9a" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M88.500 41 L86 24 L73 34 Z" fill="#f7b7c4"/>
+      <ellipse cx="60" cy="69" rx="43" ry="38" fill="#7f8b9a"/>
+      <g stroke="#5d6978" stroke-width="3.6" stroke-linecap="round" fill="none">
+        <path d="M60 33 L60 45"/><path d="M49 35 L51 45"/><path d="M71 35 L69 45"/>
+      </g>
+      <circle cx="51" cy="83" r="11.5" fill="#f5f6f8"/><circle cx="69" cy="83" r="11.5" fill="#f5f6f8"/>
+      <ellipse cx="60" cy="93" rx="9" ry="7" fill="#f5f6f8"/>
+      <ellipse cx="43" cy="62" rx="6.4" ry="6.8" fill="#9ccc5f"/><ellipse cx="77" cy="62" rx="6.4" ry="6.8" fill="#9ccc5f"/>
+      <ellipse class="eye" cx="43" cy="62" rx="2.9" ry="5.2" fill="#222"/><ellipse class="eye" cx="77" cy="62" rx="2.9" ry="5.2" fill="#222"/>
+      <circle cx="44.6" cy="59.600" r="1.4" fill="#fff"/><circle cx="78.600" cy="59.600" r="1.4" fill="#fff"/>
+      <path d="M55.500 74 L64.500 74 L60 79.500 Z" fill="#f28c9f"/>
+      <g stroke="#f5f6f8" stroke-width="1.6" stroke-linecap="round">
+        <line x1="20" y1="77" x2="40" y2="81"/><line x1="20" y1="87" x2="40" y2="85"/>
+        <line x1="100" y1="77" x2="80" y2="81"/><line x1="100" y1="87" x2="80" y2="85"/>
+      </g>
+      <path class="mouth mouth-neutral" d="M53 86 Q56.500 90.500 60 86 Q63.500 90.500 67 86" stroke="#555" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="mouth mouth-happy" d="M51 85 Q60 99 69 85 Z" fill="#c2455f"/>
+      <path class="mouth mouth-sad" d="M53 93 Q60 86 67 93" stroke="#555" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse class="mouth mouth-chew" cx="60" cy="90" rx="8" ry="6" fill="#c2455f"/>
+      <circle cx="29" cy="74" r="6" fill="#f7b7c4" opacity=".6"/><circle cx="91" cy="74" r="6" fill="#f7b7c4" opacity=".6"/>
+    </g>` });
+
+  // Hunden: sjokoladebrun labrador med ravgule øyne, brun snute og rosa halsbånd.
+  const dog = () => ({ vb: '0 0 120 120', body:
+    `<g class="head">
+      <path d="M35 100 Q60 113 85 100" stroke="#e0607e" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <circle cx="60" cy="110" r="4.5" fill="#f2c94c"/>
+      <ellipse cx="60" cy="62" rx="42" ry="40" fill="#5e3b2b"/>
+      <path d="M33 25 C 16 24, 7 41, 9 60 C 10.500 75, 21 82, 27 73 C 31 65, 33 49, 43 35 Z" fill="#47291c"/>
+      <path d="M87 25 C 104 24, 113 41, 111 60 C 109.500 75, 99 82, 93 73 C 89 65, 87 49, 77 35 Z" fill="#47291c"/>
+      <ellipse cx="60" cy="82" rx="23" ry="17" fill="#74493a"/>
+      <ellipse cx="60" cy="73" rx="10" ry="7.2" fill="#93695b"/>
+      <ellipse cx="57" cy="71" rx="3" ry="1.6" fill="#b08b7e"/>
+      <circle cx="45" cy="57" r="6.4" fill="#dfa53a"/><circle cx="75" cy="57" r="6.4" fill="#dfa53a"/>
+      <circle class="eye" cx="45" cy="57" r="3.6" fill="#241510"/><circle class="eye" cx="75" cy="57" r="3.6" fill="#241510"/>
+      <circle cx="46.500" cy="55.300" r="1.4" fill="#fff"/><circle cx="76.500" cy="55.300" r="1.4" fill="#fff"/>
+      <path class="mouth mouth-neutral" d="M52 88 Q60 92.500 68 88" stroke="#2c1810" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <g class="mouth mouth-happy"><path d="M49 85 Q60 100 71 85 Z" fill="#2c1810"/><ellipse cx="60" cy="93" rx="5.500" ry="4.200" fill="#f28c9f"/></g>
+      <path class="mouth mouth-sad" d="M52 93 Q60 86 68 93" stroke="#2c1810" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse class="mouth mouth-chew" cx="60" cy="90" rx="9" ry="6" fill="#2c1810"/>
+    </g>` });
+
+  const VENN = { bear, rabbit, cat, dog };
+  const VENNENAVN = { bear: 'Balder', rabbit: 'Iver', cat: 'Mille', dog: 'Saga' };   // bamsen, kaninen, katten og hunden
+
   /* ---------- Knappesymboler ---------- */
   const icon = {
     home: `<svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10.5V20h4.5v-5h3v5H18v-9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -173,13 +224,13 @@ BB.art = (() => {
 
   function friend(kind, opt = {}) {
     const node = el('div', 'friend'); node.dataset.face = 'neutral';
-    node.innerHTML = `<div class="body">${svg(kind === 'bear' ? bear() : rabbit())}</div>`;
+    node.innerHTML = `<div class="body">${svg((VENN[kind] || rabbit)())}</div>`;
     const plate = el('div', 'plate');
     layer.append(plate, node);
     const f = {
       type: 'friend', kind, el: node, plate, x: 0, y: 0, s: 100,
       pw: opt.pw || 1.2, ph: opt.ph || 0.27, perRow: opt.perRow || 5,
-      name: opt.name || (kind === 'bear' ? 'bamsen' : 'kaninen'),
+      name: opt.name || VENNENAVN[kind] || 'vennen',
       set(x, y, s) {
         f.x = x; f.y = y; f.s = s;
         size(node, s); jump(node, x, y);
@@ -263,5 +314,5 @@ BB.art = (() => {
     return `<svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
   }
 
-  return { svg, nest, food, carrot, strawberry, box, bowl, car, truckArt, garageArt, bear, rabbit, icon, friend, truck, garage, card };
+  return { svg, nest, food, carrot, strawberry, box, bowl, car, truckArt, garageArt, bear, rabbit, cat, dog, icon, friend, truck, garage, card };
 })();

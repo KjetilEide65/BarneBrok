@@ -1,5 +1,5 @@
 /* Gi så mange
-   Bamsen ber om et bestemt antall (lastebilen skal ha et bestemt antall kasser).
+   Balder, bamsen, ber om et bestemt antall (lastebilen skal ha et bestemt antall kasser).
    Hvert eple telles høyt idet det legges på, og mengden får navn til slutt:
    «en, to, tre – tre epler!». Antallet øker når barnet treffer uten hjelp,
    og går ned igjen når det blir for mange. */
@@ -85,7 +85,7 @@ BB.games.tell = {
       holder.face('neutral');
       renderBubble();
       if (biler) say(`${first ? 'Lastebilen skal ha' : 'Nå skal lastebilen ha'} ${num(n)} ${noun(n)}. Kan du gi den ${num(n)}?`);
-      else say(`${first ? 'Bamsen vil ha' : 'Nå vil bamsen ha'} ${num(n)} ${noun(n)}. Kan du gi ham ${num(n)}?`);
+      else say(`${first ? 'Balder vil ha' : 'Nå vil Balder ha'} ${num(n)} ${noun(n)}. Kan du gi ham ${num(n)}?`);
     }
 
     function schedule() {
@@ -127,7 +127,7 @@ BB.games.tell = {
       phase = 'fix'; clean = false;
       holder.face('sad');
       await say(biler ? `Oi, nå ble det ${tall(on.length)}. Lastebilen skulle bare ha ${num(n)}.`
-                      : `Oi, nå ble det ${tall(on.length)}. Bamsen ville bare ha ${num(n)}.`);
+                      : `Oi, nå ble det ${tall(on.length)}. Balder ville bare ha ${num(n)}.`);
       while (on.length > n) {
         const t = on.pop(); const pt = posOf(t); place(t, pt.x, pt.y); sfx.pick();
         await wait(480);
@@ -143,7 +143,7 @@ BB.games.tell = {
       phase = 'done';
       holder.face('happy');
       sfx.yes();
-      await say(`${stor(num(n))} ${noun(n)}! ${helped ? 'Nå ble det riktig.' : (biler ? 'Akkurat så mange skulle den ha.' : 'Akkurat så mange ville bamsen ha.')}`);
+      await say(`${stor(num(n))} ${noun(n)}! ${helped ? 'Nå ble det riktig.' : (biler ? 'Akkurat så mange skulle den ha.' : 'Akkurat så mange ville Balder ha.')}`);
       // Litt regning med hendene: «en til» gir neste tall. Bare med små antall, og bare noen ganger.
       if (!helped && n <= 3 && (round === 1 || round === 3)) { askOneMore(); return; }
       wrapUp();
@@ -154,7 +154,7 @@ BB.games.tell = {
       const d = el('div', 'dot more', art.svg(thingArt()));
       bubble.style.gridTemplateColumns = `repeat(${n + 1 <= 3 ? n + 1 : n + 1 === 4 ? 2 : 3}, auto)`;
       bubble.append(d);
-      say(biler ? 'Vent! Lastebilen har plass til en til. Kan du gi den en kasse til?' : 'Bamsen er fortsatt sulten! Kan du gi ham ett eple til?');
+      say(biler ? 'Vent! Lastebilen har plass til en til. Kan du gi den en kasse til?' : 'Balder er fortsatt sulten! Kan du gi ham ett eple til?');
     }
     async function addOneMore(t) {
       phase = 'done';
@@ -216,15 +216,15 @@ BB.games.tell = {
       if (phase === 'more') {
         const x = things.find((y) => on.indexOf(y) < 0);
         if (x) { x.classList.remove('pulse'); void x.offsetWidth; x.classList.add('pulse'); }
-        say(biler ? 'Lastebilen vil ha en kasse til.' : 'Bamsen vil ha ett eple til.');
+        say(biler ? 'Lastebilen vil ha en kasse til.' : 'Balder vil ha ett eple til.');
         return;
       }
       if (phase !== 'play') return;
       const k = on.length;
       const t = things.find((x) => on.indexOf(x) < 0);
       if (t && k < n) { t.classList.remove('pulse'); void t.offsetWidth; t.classList.add('pulse'); }
-      const who = biler ? 'Lastebilen' : 'Bamsen';
-      if (k === 0) say(`${who} ${biler ? 'skal' : 'vil'} ha ${num(n)} ${noun(n)}. Dra ${biler ? 'en kasse' : 'et eple'} bort til ${biler ? 'lastebilen' : 'bamsen'}.`);
+      const who = biler ? 'Lastebilen' : 'Balder';
+      if (k === 0) say(`${who} ${biler ? 'skal' : 'vil'} ha ${num(n)} ${noun(n)}. Dra ${biler ? 'en kasse' : 'et eple'} bort til ${biler ? 'lastebilen' : 'Balder'}.`);
       else if (k < n) say(`${who} har fått ${num(k)}. ${biler ? 'Den skal' : 'Han vil'} ha ${num(n)}.`);
     });
 

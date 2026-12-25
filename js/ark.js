@@ -135,6 +135,23 @@
     return [svg(210, 297, b + fot(210, 297, 'Tallstaver 1–10. Lim på kartong og klipp ut hver stav'))];
   }
 
+  /* Vennene som bordfigurer: fire kort som brettes på midten og står på bordet.
+     Den øverste halvdelen er snudd, så figuren vises riktig vei på begge sider. */
+  function vennene() {
+    const A = window.BB && BB.art;
+    if (!A) return [];
+    const VENNER = [['bear', 'Balder'], ['rabbit', 'Iver'], ['cat', 'Mille'], ['dog', 'Saga']];
+    const B = 99, H = 68;                                    // én side av figuren, i millimeter
+    const flate = (k, navn) => `<g class="figur">${A.nest(A[k](), (B - 50) / 2, 3, 50, 50)}</g>`
+      + `<text x="${B / 2}" y="${H - 5}" text-anchor="middle" font-family="${TALL}" font-weight="900" font-size="9" fill="${BLEKK}">${navn}</text>`;
+    const figur = (x, y, [k, navn]) => `<g transform="translate(${x} ${y})">`
+      + `<rect width="${B}" height="${H * 2}" rx="3" fill="#fff" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>`
+      + `<g transform="rotate(180 ${B / 2} ${H / 2})">${flate(k, navn)}</g><g transform="translate(0 ${H})">${flate(k, navn)}</g>`
+      + `<line x1="0" y1="${H}" x2="${B}" y2="${H}" stroke="${GRA}" stroke-width=".3" stroke-dasharray="1 1.4"/></g>`;
+    const inn = VENNER.map((v, i) => figur(4 + (i % 2) * 103, 6 + Math.floor(i / 2) * 140, v)).join('');
+    return [svg(210, 297, inn + fot(210, 297, 'Vennene. Klipp ut, og brett på den prikkete linja'))];
+  }
+
   /* Tallbok: to boksider per ark. En liten fortelling med et mål, to eksempler på hvert antall,
      få og like ting på hver side, og replikken den voksne sier. */
   function tallbok() {
@@ -161,9 +178,11 @@
       const replikk = n === 1 ? `${navn}.` : `${navn}. ${stor(ORD.slice(1, n + 1).join(', '))}. ${navn}.`;
       return b + tekst(105, y + 124, [replikk], n >= 5 ? 6.2 : 7, BLEKK, 800, 'middle');
     };
-    const tekstside = (y, t, u, fyll) => ramme(y, fyll)
-      + `<text text-anchor="middle" font-family="${TALL}" font-weight="900" font-size="12" fill="${BLEKK}">${t.map((l, i) => `<tspan x="105" y="${y + 62 + i * 15 - (t.length - 1) * 7}">${l}</tspan>`).join('')}</text>`
-      + tekst(105, y + 92, u, 4.6, '#556b7d', 500, 'middle');
+    // Forsiden kan vise de to vennene boka handler om. Da flyttes teksten ned.
+    const tekstside = (y, t, u, fyll, fjes = []) => { const ned = fjes.length ? 17 : 0; return ramme(y, fyll)
+      + (fjes.length ? `<g class="figur">${fjes.map((k, i) => A.nest(A[k](), 105 + (i - fjes.length / 2) * 38 + 3, y + 15, 32, 32)).join('')}</g>` : '')
+      + `<text text-anchor="middle" font-family="${TALL}" font-weight="900" font-size="12" fill="${BLEKK}">${t.map((l, i) => `<tspan x="105" y="${y + 62 + ned + i * 15 - (t.length - 1) * 7}">${l}</tspan>`).join('')}</text>`
+      + tekst(105, y + 92 + ned, u, 4.6, '#556b7d', 500, 'middle'); };
     const klipp = `<line x1="0" y1="148.5" x2="210" y2="148.5" stroke="${GRA}" stroke-width=".3" stroke-dasharray="1.5 1.5"/>`;
     const tips = ['Les fortellingen. Pek på én om gangen, og si antallet før og etter.', 'Ti minutter, noen ganger i uka. Skriv gjerne dato bak for hver gang.'];
     const bok = (navn, sider) => {
@@ -173,21 +192,21 @@
     };
     return [
       ...bok('Tallbok 1–3', [
-        (y) => tekstside(y, ['Bamsen og kaninen', 'pakker sekken'], tips, LYS),
-        (y) => side(y, 1, 'eple', 'Bamsen skal på tur. Han tar med ett eple.'),
+        (y) => tekstside(y, ['Balder og Iver', 'pakker sekken'], tips, LYS, ['bear', 'rabbit']),
+        (y) => side(y, 1, 'eple', 'Balder skal på tur. Han tar med ett eple.'),
         (y) => side(y, 2, 'gulrot', 'Han tar med to gulrøtter.'),
         (y) => side(y, 3, 'jordbaer', 'Og tre jordbær til.'),
-        (y) => side(y, 1, 'gulrot', 'Kaninen vil også være med. Hun tar med en gulrot.'),
-        (y) => side(y, 2, 'jordbaer', 'Hun tar med to jordbær.'),
+        (y) => side(y, 1, 'gulrot', 'Iver vil også være med. Han tar med en gulrot.'),
+        (y) => side(y, 2, 'jordbaer', 'Han tar med to jordbær.'),
         (y) => side(y, 3, 'eple', 'Og tre epler til.'),
         (y) => tekstside(y, ['Nå er sekkene fulle.', 'God tur!'], ['Hva ville du tatt med? Hvor mange?'], LYS),
       ]),
       ...bok('Tallbok 4–6', [
-        (y) => tekstside(y, ['Kaninen har fest'], tips, LYS),
+        (y) => tekstside(y, ['Mille har fest'], tips, LYS, ['cat', 'dog']),
         (y) => side(y, 4, 'bil', 'Gjestene kommer. Det står fire biler utenfor.'),
-        (y) => side(y, 5, 'eple', 'Kaninen setter fram fem epler.'),
+        (y) => side(y, 5, 'eple', 'Mille setter fram fem epler.'),
         (y) => side(y, 6, 'jordbaer', 'Og seks jordbær.'),
-        (y) => side(y, 4, 'gulrot', 'Bamsen har med seg fire gulrøtter.'),
+        (y) => side(y, 4, 'gulrot', 'Saga har med seg fire gulrøtter.'),
         (y) => side(y, 5, 'jordbaer', 'Og fem jordbær til.'),
         (y) => side(y, 6, 'eple', 'Nå ligger det seks epler på bordet.'),
         (y) => tekstside(y, ['Nå er det nok til alle.', 'Velkommen!'], ['Hvor mange gjester tror du det kom?'], LYS),
@@ -216,6 +235,7 @@
   }
 
   D.ark = [
+    { id: 'vennene',     navn: 'Vennene',              liggende: false, sider: vennene(),     tekst: 'Balder, Iver, Mille og Saga som bordfigurer. De får det barnet deler ut.' },
     { id: 'tallbok',     navn: 'Tallbok',              liggende: false, sider: tallbok(),     tekst: 'To små bøker med en liten fortelling og få, like ting på hver side: en til tre, og fire til seks.' },
     { id: 'prikkekort',  navn: 'Prikkekort',           liggende: false, sider: prikkekort(),  tekst: 'Seks kort med terningmønster, og seks kort der antallet er delt i to farger.' },
     { id: 'tallkort',    navn: 'Tallkort',             liggende: false, sider: tallkort(),    tekst: 'Tallene fra 0 til 10. Brukes sammen med tellebrikker.' },

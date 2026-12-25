@@ -239,6 +239,18 @@ BBS.ting = [
     akt: ['en-til-deg', 'monsterrekka', 'stor-og-liten', 'telle-i-trappa'] },
 
   /* ----------------------------- Skriv ut ----------------------------- */
+  { id: 'vennene', navn: 'Vennene som bordfigurer', kilde: 'utskrift', ark: 'vennene', trinn: ['t1', 't2', 't3', 't4'], spor: ['dele', 'antall'],
+    hva: 'Balder, Iver, Mille og Saga fra lekene, som fire figurer av papir som står på bordet. De gir delingen og tellingen en grunn: noen skal ha. Barnets egne kosedyr gjør samme nytte.',
+    skaff: 'Skriv ut arket «Vennene» på tykt papir, eller lim det på kartong. Klipp ut de fire kortene, og brett hvert kort på den prikkete linja.',
+    bruk: [
+      'Vennene er de som får. De skal aldri telles selv. Det som telles, er like ting: klosser, korker eller eplebiter.',
+      'Sett en venn ved hver tallerken, og la barnet dele ut: «En til Balder, en til Iver.»',
+      'Bruk to venner med de yngste. Ta med alle fire når barnet deler og teller sikkert til to.',
+      'La en venn be om et antall: «Saga vil ha tre.» Vent, og la barnet hente.',
+    ],
+    trygt: 'Figurene er av papir og tåler ikke å bli tygget på. Rydd dem bort etter leken hos de yngste. Du klipper.',
+    akt: ['en-til-deg', 'gi-meg-tre'] },
+
   { id: 'tallbok', navn: 'Tallbok med få ting på hver side', kilde: 'utskrift', ark: 'tallbok', trinn: ['t1', 't2', 't3'], spor: ['antall'],
     hva: 'To små bøker med en fortelling: én med en, to og tre like ting på hver side, og én med fire, fem og seks. Å lese en slik bok sammen noen ganger i uka er noe av det som har best støtte i forskning for barn mellom to og fire år.',
     skaff: 'Skriv ut arket «Tallbok», klipp på midten og stift sammen. Dere kan også lage egne sider med klistremerker eller tegninger.',

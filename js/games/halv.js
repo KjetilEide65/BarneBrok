@@ -72,7 +72,7 @@ BB.games.halv = {
         jump(whole, L.cx, L.cy);
         whole.classList.remove('hide'); whole.classList.add('wiggle');
         phase = 'whole';
-        say(`Hei! Bamsen og kaninen er sultne. Kan du dele ${f.name}, så begge får like mye?`);
+        say(`Hei! ${A.name} og ${B.name} er sultne. Kan du dele ${f.name}, så begge får like mye?`);
         return;
       }
       // «To halve blir en hel»: de nye halvdelene glir sammen til en hel mat.

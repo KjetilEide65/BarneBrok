@@ -20,8 +20,8 @@ BB.games.delelikt = {
     const num = (k) => tall(k, !biler);
 
     let round = 0, phase = 'idle', evalNo = 0, L = null;
-    const A = biler ? art.truck('#e3342f', { name: 'den røde lastebilen' }) : art.friend('bear', { pw: 1.25, ph: 0.46, perRow: 3 });
-    const B = biler ? art.truck('#3b82f6', { name: 'den blå lastebilen' }) : art.friend('rabbit', { pw: 1.25, ph: 0.46, perRow: 3 });
+    const A = biler ? art.truck('#e3342f', { name: 'den røde lastebilen' }) : art.friend('dog', { pw: 1.25, ph: 0.46, perRow: 3 });
+    const B = biler ? art.truck('#3b82f6', { name: 'den blå lastebilen' }) : art.friend('cat', { pw: 1.25, ph: 0.46, perRow: 3 });
     const holders = [A, B];
     const lists = new Map([[A, []], [B, []]]);
     const things = [];
@@ -142,7 +142,7 @@ BB.games.delelikt = {
         jump(t, pt.x, pt.y);
       });
       phase = 'play';
-      const who = biler ? 'lastebilene' : 'bamsen og kaninen';
+      const who = biler ? 'lastebilene' : `${A.name} og ${B.name}`;
       say(round === 0 ? `Her er to ${many}. Kan du dele, så ${who} får like mange?`
         : `Nå er det ${num(m)} ${many}. Del dem, så ${who} får like mange.`);
     }

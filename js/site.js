@@ -118,10 +118,12 @@
     /* ------------------------------ Forside ------------------------------ */
     forside() {
       const n = { m: D.kurs.length, min: D.kurs.reduce((s, m) => s + m.min, 0), t: D.ting.length, a: D.aktiviteter.length };
-      const bilde = art ? `<svg viewBox="0 0 360 232" role="img" aria-label="En bamse og en kanin deler et eple i to halve">
-          ${art.nest(art.bear(), 14, 26, 132, 132)}${art.nest(art.rabbit(), 214, 26, 132, 132)}
-          <ellipse cx="80" cy="192" rx="76" ry="17" fill="#fff"/><ellipse cx="280" cy="192" rx="76" ry="17" fill="#fff"/>
-          ${art.nest(art.food('apple', 'left'), 64, 146, 28, 56)}${art.nest(art.food('apple', 'right'), 268, 146, 28, 56)}
+      // Fire venner ved bordet, og to epler delt i fire halve: en halv til hver.
+      const venner = art ? [['bear', 'Balder'], ['cat', 'Mille'], ['rabbit', 'Iver'], ['dog', 'Saga']] : [];
+      const bilde = art ? `<svg viewBox="0 0 440 230" role="img" aria-label="Balder, Mille, Iver og Saga sitter ved bordet. Hver har fått et halvt eple.">
+          ${venner.map(([k], i) => art.nest(art[k](), 6 + i * 109, 22, 101, 101)).join('')}
+          ${venner.map(([, navn], i) => `<ellipse cx="${56.5 + i * 109}" cy="178" rx="47" ry="12" fill="#fff"/>` + art.nest(art.food('apple', i % 2 ? 'right' : 'left'), 44.5 + i * 109, 138, 24, 48)
+            + `<text x="${56.5 + i * 109}" y="217" text-anchor="middle" font-weight="800" font-size="17" fill="#17324a">${navn}</text>`).join('')}
         </svg>` : '';
       main.innerHTML = `<div class="wrap stack-l">
         <section class="hero">

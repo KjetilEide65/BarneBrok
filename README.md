@@ -41,6 +41,18 @@ mønster, dele og del–hel, og å legge til og ta bort.
 - **Skjermen er krydder.** Lekene varer tre til fem minutter, slutter av seg selv,
   og ender med et forslag til det samme med ekte ting.
 
+## Vennene
+
+Lekene, filmene og tallbøkene har fire faste figurer: bamsen **Balder**, kaninen
+**Iver**, katten **Mille** og hunden **Saga**, en brun labrador. De er tegnet i
+`js/art.js` og finnes som bordfigurer på arket «Vennene».
+
+- Vennene er de som får. De telles aldri selv.
+- Fortelleren snakker. Vennene viser bare med ansiktet om de er fornøyde.
+- Filmen og leken til samme aktivitet viser de samme vennene.
+- Hjemme gjør barnets egne kosedyr samme nytte. Aktivitetskortene sier derfor
+  «bamse» og «kosedyr», ikke navnene.
+
 ## Barnets lek
 
 | Lek | Fra | Hva barnet øver på |
@@ -57,8 +69,8 @@ trykkes på (trykkhjelpen kan slås av i voksenveiledningen). Barnet kan velge m
 dyr og mat eller biler. Matematikken er den samme.
 
 Replikkene er lest inn som lydfiler i `lyd/` og er like på alle enheter. Stemmen er
-laget av en åpen talemodell som etterligner et kort referanseopptak av en norsk stemme.
-Stemmen kan byttes, enten med et eget referanseopptak eller med en innspilt
+laget av en åpen talemodell som etterligner et kort opptak prosjekteieren har lest inn
+selv. Stemmen kan byttes, enten med et annet referanseopptak eller med en innspilt
 menneskestemme, uten å endre koden. Se `lyd/README.md`. Mangler en lydfil, brukes
 nettleserens norske talesyntese, og uten norsk stemme vises replikken som tekst øverst.
 
@@ -133,9 +145,8 @@ Kjente svakheter, hentet fra vurderingen i `docs/forskning-laeresystem.md`:
 
 - De fleste aktivitetskortene har bare tekst. Fire av femti har film så langt, og
   ingen har bilde av oppsettet.
-- Stemmen er en maskinstemme som etterligner modellutgiverens demoklipp for norsk.
-  Klippene er sjekket av en talegjenkjenner, men ingen har hørt gjennom alle. Før
-  bredere bruk bør referansen byttes til et eget opptak fra en som har sagt ja.
+- Stemmen er en maskinstemme som etterligner et opptak av prosjekteieren. Klippene
+  er sjekket av en talegjenkjenner, men ingen har hørt gjennom alle.
 - Tall forbi ti stopper rundt tjue på trinn 4. En tallsti til 100 med telling videre
   mangler.
 - «Gi så mange» godkjenner svaret selv etter et par sekunder. Et barn som legger

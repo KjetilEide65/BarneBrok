@@ -6,9 +6,9 @@ til fil, og `replikker.csv` er den samme lista i lesbar form.
 ## Stemmen
 
 Stemmen er laget av en åpen talemodell (Chatterbox, flerspråklig) som etterligner et kort
-referanseopptak av en norsk stemme. Referansen er modellutgiverens eget demoklipp for norsk.
-Det holder til utprøving. **Til ferdig produkt bør referansen byttes ut med et eget opptak**
-på 15–20 sekunder, lest av en som har sagt ja til at stemmen brukes slik.
+referanseopptak. Referansen er et opptak prosjekteieren har lest inn selv, til dette formålet.
+Opptaket ligger ikke i repoet. Lydfilene ligner derfor på stemmen til en ekte person, og
+skal ikke brukes til annet enn MatteGYM.
 
 Hvert klipp er hørt gjennom av en talegjenkjenner og sammenlignet med teksten
 (`tools/sjekk_lyd.py`). Klipp som ikke stemte, er laget på nytt. Telleordene «en» til «seks»

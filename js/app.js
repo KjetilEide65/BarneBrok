@@ -12,19 +12,19 @@
     halv: {
       goal: 'At en hel kan deles i to like store deler, at hver del heter «en halv», og at to halve blir en hel igjen. De yngste opplever delingen og hører ordene. Forståelsen kommer for de fleste rundt fire–fem år.',
       words: ['hel', 'halv', 'halvparten', 'like mye', 'like store'],
-      ask: ['«Fikk begge like mye?»', '«Hva skjer hvis bamsen får begge bitene?»'],
+      ask: ['«Fikk begge like mye?»', '«Hva skjer hvis Balder får begge bitene?»'],
       off: 'Del en banan, en brødskive eller et eple i to ved bordet, og si «nå får du halvparten». Legg bitene sammen igjen: «to halve blir en hel».',
     },
     enhver: {
       goal: 'Én-til-én-kobling: én ting til hver. Det er grunnlaget for å telle og for å sammenligne mengder. Siste runde har én for mye, så barnet møter «til overs» og «flere enn».',
       words: ['en til hver', 'like mange', 'flere', 'til overs', 'alle'],
-      ask: ['«Har alle fått?»', '«Er det like mange gulrøtter som kaniner?»'],
+      ask: ['«Har alle fått?»', '«Er det like mange gulrøtter som venner?»'],
       off: 'La barnet dekke bordet: én tallerken til hver, én kopp til hver. Spør «har vi like mange kopper som tallerkener?»',
     },
     tell: {
       goal: 'At tallordet forteller hvor mange det er. Hver ting telles høyt idet den legges på, og mengden får navn til slutt: «en, to, tre – tre epler». Antallet øker når barnet treffer, og går ned når det blir for mange.',
       words: ['hvor mange', 'en, to, tre', 'en til', 'for mange', 'akkurat så mange'],
-      ask: ['«Hvor mange har bamsen nå?»', '«Trenger han en til?»'],
+      ask: ['«Hvor mange har Balder nå?»', '«Trenger han en til?»'],
       off: 'Be om et antall i hverdagen: «Kan du hente to skjeer?» Tell sammen, og si antallet til slutt: «en, to – to skjeer».',
     },
     storrelse: {
@@ -85,9 +85,11 @@
     const id = lastId;
     BB.stop();
     played++;
-    $('#endPic').innerHTML = settings.theme === 'biler' && id !== 'halv'
+    const lastebil = settings.theme === 'biler' && id !== 'halv';
+    $('#endPic').classList.toggle('venner', !lastebil);          // fire venner trenger mer bredde enn én lastebil
+    $('#endPic').innerHTML = lastebil
       ? `<svg viewBox="0 0 220 120">${art.nest(art.truckArt(), 0, 0, 220, 120)}</svg>`
-      : `<svg viewBox="0 0 240 120">${art.nest(art.bear(), 0, 0, 120, 120)}${art.nest(art.rabbit(), 120, 0, 120, 120)}</svg>`;
+      : `<svg viewBox="0 0 480 120">${['bear', 'cat', 'rabbit', 'dog'].map((k, i) => art.nest(art[k](), i * 120, 0, 120, 120)).join('')}</svg>`;
     $('#endTip').innerHTML = `<strong>Til den voksne:</strong> ${GUIDE[id].off}`;
     endEl.classList.remove('hidden');
     BB.sfx.fanfare(); BB.confetti();
@@ -123,7 +125,7 @@
         </ul>
         <h2>Figurene</h2>
         <p>Øverst i menyen kan barnet velge mellom dyr og mat eller biler. Matematikken er den samme. Figurene gir oppgaven mening, mens tingene som telles og deles er enkle og like, så det er antallet og størrelsen barnet ser.</p>
-        <p class="muted">Stemmen bruker enhetens norske talesyntese. Mangler enheten norsk stemme, vises replikkene som tekst øverst, så du kan si dem selv.</p>`;
+        <p class="muted">Replikkene er lest inn på forhånd. Mangler en lydfil, brukes enhetens norske talesyntese. Finnes det ingen norsk stemme, vises replikkene som tekst øverst, så du kan si dem selv.</p>`;
     }
     $('#infoBody').innerHTML = h;
     $('#subsToggle').checked = BB.subsOn();
