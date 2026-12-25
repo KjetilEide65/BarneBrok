@@ -7,7 +7,10 @@
 
    Krever Python med pakken chatterbox-tts (eller piper-tts) og ffmpeg. Filer som finnes fra før, lages ikke
    på nytt. Sett LYD_PAA_NYTT=1 for å lage alle på nytt, for eksempel når stemmen byttes.
-   Kjør tools/sjekk_lyd.py etterpå: den hører gjennom klippene og sier fra om noen ikke stemmer med teksten. */
+   Kjør tools/sjekk_lyd.py etterpå: den hører gjennom klippene og sier fra om noen ikke stemmer med teksten.
+
+   LYD_BARE_FERDIGE=1 lager ingen nye lydfiler. Indeksen får da bare setningene som har en fil i lyd/,
+   og resten leses med enhetens talesyntese. Brukes når bare noen av klippene er klare. */
 
 const fs = require('fs');
 const path = require('path');
@@ -22,7 +25,8 @@ fs.mkdirSync(lyd, { recursive: true });
 const poster = alleSetninger().map((tekst) => ({ tekst, fil: crypto.createHash('sha1').update(tekst).digest('hex').slice(0, 10) }));
 const mangler = poster.filter((p) => process.env.LYD_PAA_NYTT === '1' || !fs.existsSync(path.join(lyd, p.fil + '.mp3')));
 
-if (mangler.length) {
+const bareFerdige = process.env.LYD_BARE_FERDIGE === '1';
+if (mangler.length && !bareFerdige) {
   const piper = process.env.LYD_MOTOR === 'piper';
   const py = process.env.LYD_PY, kilde = piper ? process.env.PIPER_MODELL : process.env.LYD_REFERANSE;
   if (!py || !kilde) { console.error(`${mangler.length} lydfiler mangler. Sett LYD_PY og ${piper ? 'PIPER_MODELL' : 'LYD_REFERANSE'} for å lage dem.`); process.exit(1); }
@@ -48,9 +52,10 @@ const aktiv = process.env.LYD_AKTIV ? process.env.LYD_AKTIV === '1' : forrige;
 const stemme = process.env.LYD_STEMME || 'Maskinstemme';
 
 const filer = {};
-for (const p of poster) filer[p.tekst] = p.fil;
+for (const p of poster) if (!bareFerdige || fs.existsSync(path.join(lyd, p.fil + '.mp3'))) filer[p.tekst] = p.fil;
 fs.writeFileSync(path.join(lyd, 'indeks.js'),
   '/* Laget av tools/lag-lyd.js. Kobler hver setning lekene kan si, til en lydfil i denne mappa. */\n'
   + `window.BB_LYD = ${JSON.stringify({ aktiv, stemme, filer }, null, 0)};\n`);
 fs.writeFileSync(path.join(lyd, 'replikker.csv'), 'fil;tekst\n' + poster.map((p) => `${p.fil}.mp3;${p.tekst}`).join('\n') + '\n');
-console.log(`${poster.length} setninger, ${mangler.length} nye lydfiler, aktiv: ${aktiv}`);
+console.log(bareFerdige ? `${poster.length} setninger, ${Object.keys(filer).length} med lydfil, aktiv: ${aktiv}`
+  : `${poster.length} setninger, ${mangler.length} nye lydfiler, aktiv: ${aktiv}`);
