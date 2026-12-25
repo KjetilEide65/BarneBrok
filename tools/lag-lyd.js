@@ -1,11 +1,13 @@
-/* Lager lydfilene til lekene: én MP3 per setning i lyd/, pluss lyd/indeks.js og lyd/replikker.csv.
+/* Lager lydfilene til lekene og filmene: én MP3 per setning i lyd/, pluss lyd/indeks.js og lyd/replikker.csv.
 
-   Kjør fra prosjektmappa:
-     PIPER_PY=/sti/til/python  PIPER_MODELL=/sti/til/no_NO-talesyntese-medium.onnx  node tools/lag-lyd.js
+   Kjør fra prosjektmappa, med stemmen fra et referanseopptak (Chatterbox):
+     LYD_PY=/sti/til/python  LYD_REFERANSE=/sti/til/opptak.wav  node tools/lag-lyd.js
+   eller med den eldre maskinstemmen (Piper):
+     LYD_MOTOR=piper  LYD_PY=/sti/til/python  PIPER_MODELL=/sti/til/no_NO-talesyntese-medium.onnx  node tools/lag-lyd.js
 
-   Krever Python med pakken piper-tts, stemmemodellen (rhasspy/piper-voices på Hugging Face) og ffmpeg.
-   Filer som finnes fra før, lages ikke på nytt. Slik kan en innspilt menneskestemme legges inn:
-   spill inn setningene i lyd/replikker.csv, lagre dem med samme filnavn, og kjør skriptet igjen. */
+   Krever Python med pakken chatterbox-tts (eller piper-tts) og ffmpeg. Filer som finnes fra før, lages ikke
+   på nytt. Sett LYD_PAA_NYTT=1 for å lage alle på nytt, for eksempel når stemmen byttes.
+   Kjør tools/sjekk_lyd.py etterpå: den hører gjennom klippene og sier fra om noen ikke stemmer med teksten. */
 
 const fs = require('fs');
 const path = require('path');
@@ -18,16 +20,19 @@ const lyd = path.join(rot, 'lyd');
 fs.mkdirSync(lyd, { recursive: true });
 
 const poster = alleSetninger().map((tekst) => ({ tekst, fil: crypto.createHash('sha1').update(tekst).digest('hex').slice(0, 10) }));
-const mangler = poster.filter((p) => !fs.existsSync(path.join(lyd, p.fil + '.mp3')));
+const mangler = poster.filter((p) => process.env.LYD_PAA_NYTT === '1' || !fs.existsSync(path.join(lyd, p.fil + '.mp3')));
 
 if (mangler.length) {
-  const { PIPER_PY, PIPER_MODELL } = process.env;
-  if (!PIPER_PY || !PIPER_MODELL) { console.error(`${mangler.length} lydfiler mangler. Sett PIPER_PY og PIPER_MODELL for å lage dem.`); process.exit(1); }
+  const piper = process.env.LYD_MOTOR === 'piper';
+  const py = process.env.LYD_PY, kilde = piper ? process.env.PIPER_MODELL : process.env.LYD_REFERANSE;
+  if (!py || !kilde) { console.error(`${mangler.length} lydfiler mangler. Sett LYD_PY og ${piper ? 'PIPER_MODELL' : 'LYD_REFERANSE'} for å lage dem.`); process.exit(1); }
   const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'barnebrok-lyd-'));
   fs.writeFileSync(path.join(tmp, 'liste.json'), JSON.stringify(mangler));
-  execFileSync(PIPER_PY, ['-I', path.join(__dirname, 'piper_setninger.py'), PIPER_MODELL, path.join(tmp, 'liste.json'), tmp], { stdio: 'inherit' });
+  execFileSync(py, ['-I', path.join(__dirname, piper ? 'piper_setninger.py' : 'chatterbox_setninger.py'), kilde, path.join(tmp, 'liste.json'), tmp], { stdio: 'inherit' });
   for (const p of mangler) {
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, p.fil + '.wav'), '-ac', '1', '-ar', '22050', '-b:a', '48k', path.join(lyd, p.fil + '.mp3')]);
+    // Klipp bort stillhet foran og bak, og hev nivået litt uten at det klipper.
+    const filter = 'silenceremove=start_periods=1:start_silence=0.04:start_threshold=-48dB,areverse,silenceremove=start_periods=1:start_silence=0.10:start_threshold=-48dB,areverse,volume=5dB,alimiter=limit=0.94';
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(tmp, p.fil + '.wav'), '-af', filter, '-ac', '1', '-ar', piper ? '22050' : '24000', '-b:a', '64k', path.join(lyd, p.fil + '.mp3')]);
   }
 }
 

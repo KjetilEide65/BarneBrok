@@ -30,7 +30,7 @@ function alleReplikker() {
   // En til hver
   T.push('Den garasjen er full. Hvilken garasje er tom?', 'Den kaninen har fått en gulrot. Hvem har ikke fått?',
     'En bil i garasjen.', 'En til deg!', 'Bilene skal hjem. Kan du kjøre en bil inn i hver garasje?',
-    'Kaninene er sultne. Kan du gi en gulrot til hver kanin?', 'Alle garasjene fikk en bil. En i hver!',
+    'Kaninene er sultne. Kan du gi en gulrot til hver kanin?', 'Alle garasjene fikk en bil. En i hver garasje!',
     'Alle kaninene fikk en gulrot. En til hver!', 'Oi, det ble en bil til overs! Det var flere biler enn garasjer.',
     'Oi, det ble en gulrot til overs! Det var flere gulrøtter enn kaniner.', 'Dra en bil til en tom garasje.',
     'Dra en gulrot til en kanin som ikke har fått.');

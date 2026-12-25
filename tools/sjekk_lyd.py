@@ -6,9 +6,11 @@ Skriver en rapport med alle klipp som ikke stemmer godt nok, og avslutter med an
 import difflib
 import json
 import re
+import subprocess
 import sys
-import wave
 from pathlib import Path
+
+import numpy as np
 
 from faster_whisper import WhisperModel
 
@@ -30,20 +32,24 @@ for i, p in enumerate(poster, 1):
     if not fil.exists():
         avvik.append({**p, "hort": None, "likhet": 0, "grunn": "mangler"})
         continue
-    with wave.open(str(fil)) as w:
-        sek = w.getnframes() / w.getframerate()
-    deler, _ = modell.transcribe(str(fil), language="no", beam_size=5, condition_on_previous_text=False,
-                                 initial_prompt="Bamsen og kaninen deler epler, jordbær og gulrøtter. En, to, tre, fire, fem, seks.")
+    # ffmpeg gjør om til 16 kHz mono, som talegjenkjenneren vil ha.
+    raa = subprocess.run(["ffmpeg", "-v", "error", "-i", str(fil), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    lyd = np.frombuffer(raa, dtype=np.float32)
+    # Lengden regnes fra første til siste lyd, uten stillheten rundt.
+    hoy = np.flatnonzero(np.abs(lyd) > 0.012)
+    sek = (hoy[-1] - hoy[0]) / 16000 if len(hoy) else 0.0
+    deler, _ = modell.transcribe(lyd, language="no", beam_size=5, condition_on_previous_text=False)
     hort = " ".join(d.text for d in deler).strip()
     a, b = normaliser(p["tekst"]), normaliser(hort)
     likhet = difflib.SequenceMatcher(None, a, b).ratio()
-    tegn_per_sek = len(p["tekst"]) / max(sek, 0.1)
+    if len(a.split()) == 1 and b.split()[:1] == a.split() and len(b.split()) <= 2:
+        likhet = 1.0          # enkeltord: holder at ordet høres først, og nesten alene
     grunn = None
     if likhet < 0.8:
         grunn = "tekst"
-    elif sek > 1.2 and (tegn_per_sek > 26 or tegn_per_sek < 4):
-        grunn = "tempo"
-    elif sek > max(4.0, len(p["tekst"]) * 0.25):
+    elif sek > 0.5 and len(p["tekst"]) / sek > 26:
+        grunn = "for fort"
+    elif sek > max(1.6, len(p["tekst"]) * 0.16 + 1.0):
         grunn = "for lang"
     if grunn:
         avvik.append({**p, "hort": hort, "likhet": round(likhet, 2), "sek": round(sek, 1), "grunn": grunn})

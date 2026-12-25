@@ -94,7 +94,7 @@ BB.games.enhver = {
     async function done() {
       phase = 'done';
       const n = holders.length;
-      await say(biler ? 'Alle garasjene fikk en bil. En i hver!' : 'Alle kaninene fikk en gulrot. En til hver!');
+      await say(biler ? 'Alle garasjene fikk en bil. En i hver garasje!' : 'Alle kaninene fikk en gulrot. En til hver!');
       // Tell høyt, én for én, og gi mengden navn etterpå.
       for (let i = 0; i < n; i++) {
         bump(holders[i].el); bump(thingOn(holders[i]));
