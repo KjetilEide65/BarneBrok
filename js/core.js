@@ -1,4 +1,4 @@
-/* BarneBrøk – felles motor.
+/* MatteGYM – felles motor.
    Lyd, stemme, scene, dra-og-slipp og øktflyt som alle lekene bruker.
    Ingen avhengigheter. Alt ligger i det globale objektet BB. */
 

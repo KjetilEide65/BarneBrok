@@ -1,4 +1,4 @@
-/* BarneBrøk – del 4: aktivitetene.
+/* MatteGYM – del 4: aktivitetene.
    Hver aktivitet er et kort: hva dere trenger, hva du gjør, hva du sier,
    hva du ser etter, og hvordan den gjøres lettere eller vanskeligere.
    lek: tilhørende lek i barnets del, der det finnes en. */

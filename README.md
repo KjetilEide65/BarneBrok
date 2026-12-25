@@ -1,4 +1,4 @@
-# BarneBrøk
+# MatteGYM
 
 Et læresystem i matematikk for barn fra to år til skolestart. Det meste av læringen
 skjer med ekte ting, i samtale med en voksen. Skjermen er et lite tillegg.

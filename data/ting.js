@@ -1,4 +1,4 @@
-/* BarneBrøk – del 3 og 4: tingene.
+/* MatteGYM – del 3 og 4: tingene.
    Hva man kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert,
    og hvordan hver ting brukes best mulig.
    kilde: hjem | utskrift | kjop | produser */

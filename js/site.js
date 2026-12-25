@@ -1,4 +1,4 @@
-/* BarneBrøk – sidene for den voksne.
+/* MatteGYM – sidene for den voksne.
    Leser innholdet fra data/*.js og tegner forside, mentorkurs, tingene,
    bruksveiledningen og det samlede heftet. Hvilken side som tegnes,
    styres av <body data-side="...">. */
@@ -25,12 +25,12 @@
   function ramme() {
     const t = document.createElement('header');
     t.className = 'topp';
-    t.innerHTML = `<div class="wrap"><a class="merke" href="index.html">${LOGO}BarneBrøk</a><nav class="meny" aria-label="Deler">${
+    t.innerHTML = `<div class="wrap"><a class="merke" href="index.html">${LOGO}MatteGYM</a><nav class="meny" aria-label="Deler">${
       NAV.map(([href, navn, id]) => `<a href="${href}"${id === side ? ' aria-current="page"' : ''}>${navn}</a>`).join('')}</nav></div>`;
     document.body.prepend(t);
     const f = document.createElement('footer');
     f.className = 'fot';
-    f.innerHTML = `<div class="wrap"><span>BarneBrøk. Tall, mengder og deling fra to år til skolestart.</span><span><a href="hefte.html">Hele heftet på ett sted</a> · <a href="forskning.html">Forskningen bak</a></span></div>`;
+    f.innerHTML = `<div class="wrap"><span>MatteGYM. Tall, mengder og deling fra to år til skolestart.</span><span><a href="hefte.html">Hele heftet på ett sted</a> · <a href="forskning.html">Forskningen bak</a></span></div>`;
     document.body.append(f);
   }
 
@@ -265,7 +265,7 @@
     /* ------------------- Heftet: del 3 og 4 samlet, for papir ------------------- */
     hefte() {
       main.innerHTML = `<div class="wrap stack-l">
-        <section class="forside-ark"><span class="del-nr">Instruksjonshefte</span><h1>BarneBrøk: tingene og hvordan du bruker dem</h1>
+        <section class="forside-ark"><span class="del-nr">Instruksjonshefte</span><h1>MatteGYM: tingene og hvordan du bruker dem</h1>
           <p class="ingress">Hva du kan bruke hjemmefra, skrive ut, kjøpe inn eller få produsert, og aktiviteter steg for steg for barn fra to år til skolestart.</p>
           <p class="ikke-utskrift"><button class="knapp hoved" id="skriv">Skriv ut heftet</button></p></section>
         <section class="stack ny-side"><h2>Fire trinn</h2><div class="rute fire">${D.trinn.map((t) => `<div class="kort trinnkort stack"><div><span class="tnr">Trinn ${t.nr} · ${esc(t.alder)}</span><h3>${esc(t.navn)}</h3></div><p>${esc(t.kort)}</p>${ul(t.tegn)}<p><b>Videre når:</b> ${esc(t.videre)}</p></div>`).join('')}</div></section>

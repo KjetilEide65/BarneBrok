@@ -1,4 +1,4 @@
-/* BarneBrøk – filmspilleren.
+/* MatteGYM – filmspilleren.
    Spiller manusene i data/filmer.js: en voksenhånd og en barnehånd flytter
    tingene på et bord, mens en fortellerstemme sier hva den voksne gjør og sier.
    Stemmen bruker de samme lydfilene som lekene (lyd/indeks.js). */

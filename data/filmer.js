@@ -1,4 +1,4 @@
-/* BarneBrøk – filmene som viser aktivitetene.
+/* MatteGYM – filmene som viser aktivitetene.
    Hver film hører til en aktivitet (samme id som i aktiviteter.js) og er et manus:
    ting på scenen, og steg med bildetekst, fortellerstemme og bevegelser.
 

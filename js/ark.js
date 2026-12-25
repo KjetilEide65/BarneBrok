@@ -1,4 +1,4 @@
-/* BarneBrøk – ark til utskrift.
+/* MatteGYM – ark til utskrift.
    Hvert ark tegnes som SVG i millimeter, slik at det skrives ut i riktig
    størrelse på A4. Siden utskrift.html viser arkene, og tools/lag-pdf.js
    lager PDF-er av de samme sidene. */
@@ -10,7 +10,7 @@
   const TALL = 'Nunito, sans-serif', TEKST = 'Nunito, sans-serif';
 
   const svg = (w, h, inn) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}mm" height="${h}mm">${inn}</svg>`;
-  const fot = (w, h, t) => `<text x="${w / 2}" y="${h - 5}" text-anchor="middle" font-family="${TEKST}" font-size="2.9" fill="#556b7d">BarneBrøk · ${t} · Skriv ut i 100 % størrelse, uten «tilpass til siden»</text>`;
+  const fot = (w, h, t) => `<text x="${w / 2}" y="${h - 5}" text-anchor="middle" font-family="${TEKST}" font-size="2.9" fill="#556b7d">MatteGYM · ${t} · Skriv ut i 100 % størrelse, uten «tilpass til siden»</text>`;
   const kort = (x, y, s, inn) => `<g transform="translate(${x} ${y})"><rect width="${s}" height="${s}" rx="5" fill="#fff" stroke="${GRA}" stroke-width=".4" stroke-dasharray="2 1.6"/>${inn}</g>`;
   const tekst = (x, y, linjer, str = 4.2, farge = BLEKK, vekt = 400, anker = 'start') =>
     `<text x="${x}" y="${y}" text-anchor="${anker}" font-family="${TEKST}" font-size="${str}" font-weight="${vekt}" fill="${farge}">${linjer.map((l, i) => `<tspan x="${x}" dy="${i ? str * 1.45 : 0}">${l}</tspan>`).join('')}</text>`;
@@ -239,7 +239,7 @@
         <h3>${a.navn}</h3><p>${a.tekst}</p>
         <div class="rad"><a class="knapp" href="utskrift/${a.id}.pdf">Åpne PDF</a><button class="knapp hoved" data-skriv="${a.id}">Skriv ut</button></div>
         <span class="antall">${a.sider.length} ${a.sider.length === 1 ? 'side' : 'sider'} · ${a.liggende ? 'liggende' : 'stående'}</span></div>`).join('')}</div>
-      <p><a class="knapp" href="utskrift/BarneBrok-alle-ark.pdf">Alle arkene i én PDF</a> <button class="knapp" data-skriv="">Skriv ut alle</button></p>
+      <p><a class="knapp" href="utskrift/MatteGYM-alle-ark.pdf">Alle arkene i én PDF</a> <button class="knapp" data-skriv="">Skriv ut alle</button></p>
     </div>
     <div id="arkene"><p class="ikke-utskrift tilbake"><a class="knapp" href="#">Tilbake til alle arkene</a></p>${D.ark.map(sideHtml).join('')}</div>`;
 
