@@ -63,9 +63,11 @@ sted, en del av matematikken, og én ting barnet kan hjelpe til med.
 | Mille | Hylla der alt har sin plass | Sammenligne, sortere, mønster, plassord | Gjemmer seg: oppi, under eller bak? |
 | Saga | Hagen | Hente så mange, flere og færre, en til | Kommer med hele haugen når dere ba om tre |
 
-Hunden er tegnet etter en ekte hund. Forsiden viser et bilde av henne ved et
-epletre (`bilder/saga.jpg`). Bildet tilhører prosjekteieren og skal ikke brukes
-til annet enn MatteGYM.
+Hunden er tegnet etter en ekte hund. Forsiden viser henne i en mer realistisk
+tegneseriestil ved et epletre (`bilder/saga-tegnet.webp`). Tegningen er laget av
+et foto fra prosjekteieren med en åpen bildemodell (DreamShaper 8, lisens
+CreativeML OpenRAIL-M) kjørt lokalt. Fotoet ligger ikke i repoet. Tegningen skal
+ikke brukes til annet enn MatteGYM.
 
 Siden `vennene.html` viser stedet, rollene og hvordan den voksne bruker dem.
 Tekstene ligger i `data/vennene.js`. Rollene sier hva vennen liker og hvor den
@@ -122,7 +124,7 @@ data/kurs.js        del 1: mentorkurset
 data/ting.js        del 3: tingene, trinnene, sporene og de seks reglene
 data/aktiviteter.js del 4: aktivitetene
 data/vennene.js     vennene, Eplehagen og reglene for bruk
-bilder/saga.jpg     bildet av den ekte Saga, til forsiden
+bilder/saga-tegnet.webp  Saga i tegneseriestil, til forsiden
 
 lek.html, style.css barnets lek
 js/core.js          lyd, stemme, skalering, dra-og-slipp, øktflyt
