@@ -96,7 +96,8 @@ main { padding: 28px 0 64px; }
 .hero > * { min-width: 0; }
 .hero-bilde { margin: 0; }
 .hero-bilde svg { width: 100%; height: auto; display: block; border-radius: 24px; }
-.hero-bilde figcaption { color: var(--dempet); font-size: 15.5px; margin-top: 8px; }
+.hero-bilde figcaption { color: var(--dempet); font-size: 15.5px; margin-top: 10px; }
+.hero-bilde figcaption b { display: block; color: var(--blekk); font-size: 17px; line-height: 1.4; margin-bottom: 4px; }
 .dorer { display: grid; gap: 16px; grid-template-columns: repeat(2, 1fr); }
 .dor {
   display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; align-items: start;
