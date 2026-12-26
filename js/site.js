@@ -171,7 +171,7 @@
             <p class="ingress">Et opplegg for deg som vil lære bort matematikk til barn fra to år til skolestart. Med ekte ting fra huset, samtale, og litt skjerm sammen.</p>
             <div class="merker"><a class="knapp hoved" href="mentor.html">Start med mentorkurset</a><a class="knapp" href="bruk.html">Se aktivitetene</a></div>
           </div>
-          <figure class="hero-bilde">${bilde}<figcaption>Saga finnes på ordentlig. Hun er modell for hunden i Eplehagen.</figcaption></figure>
+          <figure class="hero-bilde">${bilde}<figcaption><b>Saga er en tolmodig venn som lytter når du leser og er i MatteGYM.</b> Hun finnes på ordentlig, og er modell for hunden i Eplehagen.</figcaption></figure>
         </section>
 
         ${D.vennene ? `<section class="stack">

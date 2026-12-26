@@ -32,7 +32,7 @@ BBS.vennene = [
     akt: ['oppi-under-bak', 'sortere', 'rydde-paa-plass', 'stor-og-liten'], leker: ['enhver', 'delelikt'] },
   { id: 'saga', tegning: 'dog', navn: 'Saga', slag: 'hunden', farge: '#f3e6de', sted: 'hagen', hvor: 'i hagen',
     gjor: 'henter',
-    hvem: 'Glad og hjelpsom. Elsker å hente og bære, helst ute.',
+    hvem: 'Glad, hjelpsom og tolmodig. Lytter når du leser, og elsker å hente og bære, helst ute.',
     matte: ['Hente så mange', 'Flere og færre', 'En til'],
     hjelp: 'Kommer med hele haugen når dere ba om tre.',
     spill: 'Be Saga hente tre, og la henne komme med en hel haug. Spør: «Vi ba om tre. Ble det tre?»',
