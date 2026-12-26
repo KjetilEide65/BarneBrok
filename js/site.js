@@ -147,22 +147,18 @@
     /* ------------------------------ Forside ------------------------------ */
     forside() {
       const n = { m: D.kurs.length, min: D.kurs.reduce((s, m) => s + m.min, 0), t: D.ting.length, a: D.aktiviteter.length };
-      // Et epletre, og bildet av den ekte Saga. Hun er modell for hunden i Eplehagen.
+      // Et epletre, og Saga tegnet etter et bilde av den ekte hunden.
       const eple = (x, y, r = 9) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#e3342f"/><circle cx="${x - r * 0.33}" cy="${y - r * 0.33}" r="${r * 0.3}" fill="#ff9a92"/>`;
-      const bilde = art ? `<svg viewBox="0 0 440 320" role="img" aria-label="Et epletre med røde epler. Ved siden av er et bilde av Saga, en brun labrador.">
-          <defs><linearGradient id="fs-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#eef8ff"/></linearGradient>
-            <clipPath id="fs-rund"><circle cx="320" cy="176" r="84"/></clipPath></defs>
+      const bilde = art ? `<svg viewBox="0 0 440 320" role="img" aria-label="Et epletre med røde epler. Ved siden av sitter Saga, en brun labrador med rosa halsbånd.">
+          <defs><linearGradient id="fs-himmel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#eef8ff"/></linearGradient></defs>
           <rect width="440" height="320" fill="url(#fs-himmel)"/>
           <circle cx="388" cy="46" r="24" fill="#ffd95a"/>
           <g fill="#fff" opacity=".85"><ellipse cx="282" cy="40" rx="34" ry="11"/><ellipse cx="306" cy="31" rx="22" ry="10"/></g>
           <path d="M0 236 Q110 214 220 226 T440 218 V320 H0Z" fill="#c4e6ad"/>
           <path d="M0 276 Q150 256 300 268 T440 262 V320 H0Z" fill="#aad88f"/>
           ${art.nest(art.epletre(), 0, 12, 270, 288)}
-          ${eple(206, 292)}${eple(42, 286, 8)}${eple(232, 304, 7)}
-          <circle cx="320" cy="176" r="91" fill="#fff"/>
-          <image href="bilder/saga.jpg" x="236" y="92" width="168" height="168" preserveAspectRatio="xMidYMid slice" clip-path="url(#fs-rund)"/>
-          <rect x="282" y="252" width="76" height="32" rx="16" fill="#fff"/>
-          <text x="320" y="274" text-anchor="middle" font-weight="800" font-size="18" fill="#17324a">Saga</text>
+          ${eple(196, 290)}${eple(42, 286, 8)}${eple(220, 304, 7)}
+          <image href="bilder/saga-tegnet.webp" x="196" y="78" width="243" height="243"/>
         </svg>` : '';
       main.innerHTML = `<div class="wrap stack-l">
         <section class="hero">
@@ -171,7 +167,7 @@
             <p class="ingress">Et opplegg for deg som vil lære bort matematikk til barn fra to år til skolestart. Med ekte ting fra huset, samtale, og litt skjerm sammen.</p>
             <div class="merker"><a class="knapp hoved" href="mentor.html">Start med mentorkurset</a><a class="knapp" href="bruk.html">Se aktivitetene</a></div>
           </div>
-          <figure class="hero-bilde">${bilde}<figcaption><b>Saga er en tolmodig venn som lytter når du leser og er i MatteGYM.</b> Hun finnes på ordentlig, og er modell for hunden i Eplehagen.</figcaption></figure>
+          <figure class="hero-bilde">${bilde}<figcaption><b>Saga er en tolmodig venn som lytter når du leser og er i MatteGYM.</b> Hun finnes på ordentlig, og er tegnet etter et bilde.</figcaption></figure>
         </section>
 
         ${D.vennene ? `<section class="stack">
